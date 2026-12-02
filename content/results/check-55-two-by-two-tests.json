@@ -1,6 +1,6 @@
 {
  "check": "55-two-by-two-tests",
- "ranAt": "2026-12-02T01:14:40.062252+00:00",
+ "ranAt": "2026-12-02T01:39:46.336275+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -561,9 +561,9 @@
       null
      ],
      "independent": [
-      Infinity,
+      "infinite",
       0.3700601673910439,
-      Infinity
+      "infinite"
      ],
      "agrees": true
     },
@@ -575,9 +575,9 @@
       null
      ],
      "independent": [
-      Infinity,
+      "infinite",
       0.5604565522580194,
-      Infinity
+      "infinite"
      ],
      "agrees": true
     }

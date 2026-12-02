@@ -187,9 +187,20 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     }
 
 
+def plain(value):
+    """JSON has no infinity: an infinite bound or estimate is written as the word, so the record stays valid JSON."""
+    if isinstance(value, float) and math.isinf(value):
+        return "infinite" if value > 0 else "-infinite"
+    if isinstance(value, dict):
+        return {k: plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [plain(v) for v in value]
+    return value
+
+
 if __name__ == "__main__":
     report = run()
-    RESULT.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    RESULT.write_text(json.dumps(plain(report), indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
     print("AGREES" if report["agrees"] else "DIVERGES")
     for t in report["tables"]:
         print(f"  {t['name']:28} {t['cells']}  tests {sum(r['agrees'] for r in t['tests'])}/{len(t['tests'])}"
