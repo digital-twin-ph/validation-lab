@@ -1,0 +1,60 @@
+{
+ "check": "59-endometrial-pairs",
+ "ranAt": "2026-12-02T21:41:06.745792+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+ },
+ "fixture": {
+  "id": "two-by-two-endometrial-001",
+  "sha256": "b51e31567da085aa494ddcfaa1e32b1fefdcedb89d7488889367adf55e4998fc",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.212.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:two_by_two",
+   "release": "0.9.1",
+   "label": "Two-by-two table: matched pairs, the endometrial cancer example",
+   "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts"
+  }
+ },
+ "criterion": {
+  "pairs": "counted here, equal exactly",
+  "oddsRatio": "1e-12; its exact interval 1e-9 of Clopper-Pearson (scipy)",
+  "tests": "McNemar 1e-9 of statsmodels; exact 1e-9 of scipy; mid-P 1e-9 of the formula here",
+  "book": "Breslow and Day's printed figures, at their printed precision",
+  "breaks": "both rejected"
+ },
+ "pairs": {
+  "both": 27,
+  "caseOnly": 29,
+  "controlOnly": 3,
+  "neither": 4
+ },
+ "sets": 63,
+ "oddsRatio": [
+  9.666666666666666,
+  2.996372082492722,
+  49.58890500484694
+ ],
+ "book": {
+  "odds ratio": true,
+  "lower": true,
+  "upper": true,
+  "p": true
+ },
+ "breaksRejected": {
+  "odds ratio 1% high": true,
+  "discordant pairs swapped": true
+ },
+ "divergences": [],
+ "notEstablished": [
+  "That oestrogen use caused the cancers.",
+  "That one control per case represents the four the study matched, or that the 1:1 subset was drawn without regard to exposure.",
+  "What Fieldwork does with a set that is not one case and one control: every set here is."
+ ],
+ "agrees": true
+}
