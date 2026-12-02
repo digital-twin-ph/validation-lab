@@ -1,0 +1,2748 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "chains-mers-001",
+  "exportedAt": "2026-12-02T01:14:05.379Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.211.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:transmission_chains",
+    "release": "0.1.2",
+    "label": "Transmission chains on the MERS line list",
+    "implementation": "src/transmission-chains.ts#transmissionChains"
+  },
+  "declaredParameters": {
+    "id": "id",
+    "parent": "from",
+    "none": "none recorded",
+    "semantics": "A case's source is the first recorded for it. A chain starts with each case naming no source, a source the table does not hold, or itself; a case that cannot reach such a start by following sources starts a chain of its own. Generation is links from the chain's first case; offspring the cases it is the placed source of; chain size the cases in its chain."
+  },
+  "source": "MERS-CoV, South Korea, 2015: the example repository at bc2d8f31437dc534b275cb5d243ceb46041f7023, workflow \"Did it come in waves?\"",
+  "input": {
+    "table": {
+      "rows": [
+        {
+          "key": {
+            "id": "SK_1",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_2",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_3",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_4",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_5",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_6",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_7",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_8",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_9",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_10",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_11",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_12",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_13",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_14",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_15",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_16",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_17",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_18",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_19",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_20",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_21",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_22",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_23",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_24",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_25",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_26",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_27",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_28",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_29",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_30",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_31",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_32",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_33",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_34",
+            "from": "SK_1"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_35",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_36",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_37",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_38",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_39",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_39",
+            "from": "SK_11"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_39",
+            "from": "SK_12"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_40",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_41",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_42",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_43",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_44",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_45",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_46",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_47",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_48",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_49",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_50",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_51",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_52",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_53",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_54",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_55",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_56",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_57",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_58",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_59",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_60",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_61",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_62",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_63",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_64",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_65",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_66",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_67",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_68",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_69",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_70",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_71",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_72",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_73",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_74",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_75",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_76",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_77",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_78",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_79",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_80",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_81",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_82",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_83",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_84",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_85",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_86",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_87",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_88",
+            "from": "SK_6"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_89",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_90",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_91",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_92",
+            "from": "SK_6"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_93",
+            "from": "SK_15"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_94",
+            "from": "SK_15"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_95",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_96",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_97",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_98",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_99",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_100",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_101",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_102",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_103",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_104",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_105",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_106",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_107",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_107",
+            "from": "SK_87"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_108",
+            "from": "SK_15"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_109",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_110",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_111",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_112",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_113",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_114",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_115",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_116",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_117",
+            "from": "SK_15"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_118",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_119",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_120",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_121",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_122",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_123",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_124",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_125",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_126",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_127",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_128",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_129",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_130",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_131",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_132",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_133",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_134",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_135",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_136",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_137",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_138",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_139",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_140",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_141",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_142",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_143",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_144",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_145",
+            "from": "SK_76"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_146",
+            "from": "SK_14"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_147",
+            "from": "SK_123"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_148",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_149",
+            "from": "SK_16"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_150",
+            "from": "SK_76"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_151",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_152",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_153",
+            "from": "SK_118"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_154",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_155",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_156",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_157",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_158",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_159",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_160",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_161",
+            "from": "none recorded"
+          }
+        },
+        {
+          "key": {
+            "id": "SK_162",
+            "from": "none recorded"
+          }
+        }
+      ]
+    }
+  },
+  "output": {
+    "rows": [
+      {
+        "key": {
+          "id": "SK_1",
+          "from": "none recorded",
+          "chain": "SK_1",
+          "generation": "0",
+          "offspring": "26",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_2",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_3",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_4",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_5",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_6",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "2",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_7",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_8",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_9",
+          "from": "none recorded",
+          "chain": "SK_9",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_10",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_11",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_12",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_13",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_14",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "38",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_15",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "4",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_16",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "21",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_17",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_18",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_19",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_20",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_21",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_22",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_23",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_24",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_25",
+          "from": "none recorded",
+          "chain": "SK_25",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_26",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_27",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_28",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_29",
+          "from": "none recorded",
+          "chain": "SK_29",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_30",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_31",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_32",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_33",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_34",
+          "from": "SK_1",
+          "chain": "SK_1",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_35",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_36",
+          "from": "none recorded",
+          "chain": "SK_36",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_37",
+          "from": "none recorded",
+          "chain": "SK_37",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_38",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_39",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_39",
+          "from": "SK_11",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_39",
+          "from": "SK_12",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_40",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_41",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_42",
+          "from": "none recorded",
+          "chain": "SK_42",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_43",
+          "from": "none recorded",
+          "chain": "SK_43",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_44",
+          "from": "none recorded",
+          "chain": "SK_44",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_45",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_46",
+          "from": "none recorded",
+          "chain": "SK_46",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_47",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_48",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_49",
+          "from": "none recorded",
+          "chain": "SK_49",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_50",
+          "from": "none recorded",
+          "chain": "SK_50",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_51",
+          "from": "none recorded",
+          "chain": "SK_51",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_52",
+          "from": "none recorded",
+          "chain": "SK_52",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_53",
+          "from": "none recorded",
+          "chain": "SK_53",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_54",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_55",
+          "from": "none recorded",
+          "chain": "SK_55",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_56",
+          "from": "none recorded",
+          "chain": "SK_56",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_57",
+          "from": "none recorded",
+          "chain": "SK_57",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_58",
+          "from": "none recorded",
+          "chain": "SK_58",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_59",
+          "from": "none recorded",
+          "chain": "SK_59",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_60",
+          "from": "none recorded",
+          "chain": "SK_60",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_61",
+          "from": "none recorded",
+          "chain": "SK_61",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_62",
+          "from": "none recorded",
+          "chain": "SK_62",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_63",
+          "from": "none recorded",
+          "chain": "SK_63",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_64",
+          "from": "none recorded",
+          "chain": "SK_64",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_65",
+          "from": "none recorded",
+          "chain": "SK_65",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_66",
+          "from": "none recorded",
+          "chain": "SK_66",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_67",
+          "from": "none recorded",
+          "chain": "SK_67",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_68",
+          "from": "none recorded",
+          "chain": "SK_68",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_69",
+          "from": "none recorded",
+          "chain": "SK_69",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_70",
+          "from": "none recorded",
+          "chain": "SK_70",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_71",
+          "from": "none recorded",
+          "chain": "SK_71",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_72",
+          "from": "none recorded",
+          "chain": "SK_72",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_73",
+          "from": "none recorded",
+          "chain": "SK_73",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_74",
+          "from": "none recorded",
+          "chain": "SK_74",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_75",
+          "from": "none recorded",
+          "chain": "SK_75",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_76",
+          "from": "none recorded",
+          "chain": "SK_76",
+          "generation": "0",
+          "offspring": "2",
+          "chain_size": "3"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_77",
+          "from": "none recorded",
+          "chain": "SK_77",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_78",
+          "from": "none recorded",
+          "chain": "SK_78",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_79",
+          "from": "none recorded",
+          "chain": "SK_79",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_80",
+          "from": "none recorded",
+          "chain": "SK_80",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_81",
+          "from": "none recorded",
+          "chain": "SK_81",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_82",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_83",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_84",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_85",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_86",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_87",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_88",
+          "from": "SK_6",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_89",
+          "from": "none recorded",
+          "chain": "SK_89",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_90",
+          "from": "none recorded",
+          "chain": "SK_90",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_91",
+          "from": "none recorded",
+          "chain": "SK_91",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_92",
+          "from": "SK_6",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_93",
+          "from": "SK_15",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_94",
+          "from": "SK_15",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_95",
+          "from": "none recorded",
+          "chain": "SK_95",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_96",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_97",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_98",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_99",
+          "from": "none recorded",
+          "chain": "SK_99",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_100",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_101",
+          "from": "none recorded",
+          "chain": "SK_101",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_102",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_103",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_104",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_105",
+          "from": "none recorded",
+          "chain": "SK_105",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_106",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_107",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_107",
+          "from": "SK_87",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_108",
+          "from": "SK_15",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_109",
+          "from": "none recorded",
+          "chain": "SK_109",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_110",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_111",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_112",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_113",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_114",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_115",
+          "from": "none recorded",
+          "chain": "SK_115",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_116",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_117",
+          "from": "SK_15",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_118",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "1",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_119",
+          "from": "none recorded",
+          "chain": "SK_119",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_120",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_121",
+          "from": "none recorded",
+          "chain": "SK_121",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_122",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_123",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "1",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_124",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_125",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_126",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_127",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_128",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_129",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_130",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_131",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_132",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_133",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_134",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_135",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_136",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_137",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_138",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_139",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_140",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_141",
+          "from": "none recorded",
+          "chain": "SK_141",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_142",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_143",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_144",
+          "from": "none recorded",
+          "chain": "SK_144",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_145",
+          "from": "SK_76",
+          "chain": "SK_76",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "3"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_146",
+          "from": "SK_14",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_147",
+          "from": "SK_123",
+          "chain": "SK_1",
+          "generation": "3",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_148",
+          "from": "none recorded",
+          "chain": "SK_148",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_149",
+          "from": "SK_16",
+          "chain": "SK_1",
+          "generation": "2",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_150",
+          "from": "SK_76",
+          "chain": "SK_76",
+          "generation": "1",
+          "offspring": "0",
+          "chain_size": "3"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_151",
+          "from": "none recorded",
+          "chain": "SK_151",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_152",
+          "from": "none recorded",
+          "chain": "SK_152",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_153",
+          "from": "SK_118",
+          "chain": "SK_1",
+          "generation": "3",
+          "offspring": "0",
+          "chain_size": "94"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_154",
+          "from": "none recorded",
+          "chain": "SK_154",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_155",
+          "from": "none recorded",
+          "chain": "SK_155",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_156",
+          "from": "none recorded",
+          "chain": "SK_156",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_157",
+          "from": "none recorded",
+          "chain": "SK_157",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_158",
+          "from": "none recorded",
+          "chain": "SK_158",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_159",
+          "from": "none recorded",
+          "chain": "SK_159",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_160",
+          "from": "none recorded",
+          "chain": "SK_160",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_161",
+          "from": "none recorded",
+          "chain": "SK_161",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      },
+      {
+        "key": {
+          "id": "SK_162",
+          "from": "none recorded",
+          "chain": "SK_162",
+          "generation": "0",
+          "offspring": "0",
+          "chain_size": "1"
+        }
+      }
+    ],
+    "chainSizes": [
+      94,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unidentified": 0
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "eddce62c914b468e32a8a2a36a07d8fe5afddd344765fdf14ff1585e8083070f"
+  }
+}

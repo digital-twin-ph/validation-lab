@@ -1,0 +1,37 @@
+{
+ "check": "57-rate",
+ "ranAt": "2026-12-02T01:14:11.582106+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "pandas": "2.3.3"
+ },
+ "fixture": {
+  "id": "rate-rio-001",
+  "sha256": "6ffd7654c273677470aa4e1e4d0ef7ccdddfb05f2e8bb663f832a47b9b4712ec",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.211.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:rate",
+   "release": "0.6.1",
+   "label": "Rate with a denominator: dengue per 100,000, Rio de Janeiro, 2024",
+   "implementation": "src/rate.ts#computeRate"
+  }
+ },
+ "criterion": {
+  "counts": "each group's numerator and denominator equal",
+  "rates": "within 1e-12 relative of pandas",
+  "withheld": "no rate where the denominator is zero or below the minimum"
+ },
+ "groups": 92,
+ "withheld": 0,
+ "overall": 2550.596351869932,
+ "divergences": [],
+ "notEstablished": [
+  "That the two columns describe the same place and time: stated as periods, not checked.",
+  "That the denominator is the population at risk."
+ ],
+ "agrees": true
+}

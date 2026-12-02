@@ -1,0 +1,1052 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "rate-rio-001",
+  "exportedAt": "2026-12-02T01:14:06.410Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.211.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:rate",
+    "release": "0.6.1",
+    "label": "Rate with a denominator: dengue per 100,000, Rio de Janeiro, 2024",
+    "implementation": "src/rate.ts#computeRate"
+  },
+  "declaredParameters": {
+    "numeratorField": "casos",
+    "denominatorField": "pop",
+    "groupBy": "municipio",
+    "multiplier": 100000,
+    "minimumDenominator": 20,
+    "rateKind": "ratio",
+    "semantics": "Within each group, the summed numerator over the summed denominator, times the multiplier; no rate where the denominator is zero or below the minimum; the overall rate is the sums over all groups."
+  },
+  "source": "Dengue in Rio de Janeiro state, 2024: the example repository at 948b30e9047c4380150798d7f07607831717ab5c",
+  "input": {
+    "records": [
+      {
+        "casos": 17118,
+        "pop": 181228,
+        "municipio": "Angra dos Reis"
+      },
+      {
+        "casos": 267,
+        "pop": 10893,
+        "municipio": "Aperibé"
+      },
+      {
+        "casos": 3163,
+        "pop": 126726,
+        "municipio": "Araruama"
+      },
+      {
+        "casos": 923,
+        "pop": 11765,
+        "municipio": "Areal"
+      },
+      {
+        "casos": 972,
+        "pop": 39033,
+        "municipio": "Armação dos Búzios"
+      },
+      {
+        "casos": 1102,
+        "pop": 31030,
+        "municipio": "Arraial do Cabo"
+      },
+      {
+        "casos": 2735,
+        "pop": 91025,
+        "municipio": "Barra do Piraí"
+      },
+      {
+        "casos": 7902,
+        "pop": 166654,
+        "municipio": "Barra Mansa"
+      },
+      {
+        "casos": 1766,
+        "pop": 446731,
+        "municipio": "Belford Roxo"
+      },
+      {
+        "casos": 3135,
+        "pop": 28166,
+        "municipio": "Bom Jardim"
+      },
+      {
+        "casos": 1816,
+        "pop": 35797,
+        "municipio": "Bom Jesus do Itabapoana"
+      },
+      {
+        "casos": 1279,
+        "pop": 214057,
+        "municipio": "Cabo Frio"
+      },
+      {
+        "casos": 2444,
+        "pop": 53887,
+        "municipio": "Cachoeiras de Macacu"
+      },
+      {
+        "casos": 443,
+        "pop": 14245,
+        "municipio": "Cambuci"
+      },
+      {
+        "casos": 798,
+        "pop": 13360,
+        "municipio": "Carapebus"
+      },
+      {
+        "casos": 320,
+        "pop": 8769,
+        "municipio": "Comendador Levy Gasparian"
+      },
+      {
+        "casos": 25754,
+        "pop": 474667,
+        "municipio": "Campos dos Goytacazes"
+      },
+      {
+        "casos": 2840,
+        "pop": 19443,
+        "municipio": "Cantagalo"
+      },
+      {
+        "casos": 440,
+        "pop": 12686,
+        "municipio": "Cardoso Moreira"
+      },
+      {
+        "casos": 2040,
+        "pop": 17149,
+        "municipio": "Carmo"
+      },
+      {
+        "casos": 1809,
+        "pop": 45570,
+        "municipio": "Casimiro de Abreu"
+      },
+      {
+        "casos": 159,
+        "pop": 20814,
+        "municipio": "Conceição de Macabu"
+      },
+      {
+        "casos": 1867,
+        "pop": 20843,
+        "municipio": "Cordeiro"
+      },
+      {
+        "casos": 1169,
+        "pop": 11102,
+        "municipio": "Duas Barras"
+      },
+      {
+        "casos": 8480,
+        "pop": 782799,
+        "municipio": "Duque de Caxias"
+      },
+      {
+        "casos": 430,
+        "pop": 11822,
+        "municipio": "Engenheiro Paulo de Frontin"
+      },
+      {
+        "casos": 577,
+        "pop": 50409,
+        "municipio": "Guapimirim"
+      },
+      {
+        "casos": 1740,
+        "pop": 27651,
+        "municipio": "Iguaba Grande"
+      },
+      {
+        "casos": 8500,
+        "pop": 231004,
+        "municipio": "Itaboraí"
+      },
+      {
+        "casos": 508,
+        "pop": 132867,
+        "municipio": "Itaguaí"
+      },
+      {
+        "casos": 971,
+        "pop": 13729,
+        "municipio": "Italva"
+      },
+      {
+        "casos": 776,
+        "pop": 22989,
+        "municipio": "Itaocara"
+      },
+      {
+        "casos": 2857,
+        "pop": 99300,
+        "municipio": "Itaperuna"
+      },
+      {
+        "casos": 3596,
+        "pop": 30766,
+        "municipio": "Itatiaia"
+      },
+      {
+        "casos": 414,
+        "pop": 96595,
+        "municipio": "Japeri"
+      },
+      {
+        "casos": 223,
+        "pop": 6767,
+        "municipio": "Laje do Muriaé"
+      },
+      {
+        "casos": 6258,
+        "pop": 262692,
+        "municipio": "Macaé"
+      },
+      {
+        "casos": 500,
+        "pop": 5446,
+        "municipio": "Macuco"
+      },
+      {
+        "casos": 3676,
+        "pop": 248208,
+        "municipio": "Magé"
+      },
+      {
+        "casos": 1058,
+        "pop": 38953,
+        "municipio": "Mangaratiba"
+      },
+      {
+        "casos": 8833,
+        "pop": 223938,
+        "municipio": "Maricá"
+      },
+      {
+        "casos": 1091,
+        "pop": 17461,
+        "municipio": "Mendes"
+      },
+      {
+        "casos": 698,
+        "pop": 168849,
+        "municipio": "Mesquita"
+      },
+      {
+        "casos": 1064,
+        "pop": 26301,
+        "municipio": "Miguel Pereira"
+      },
+      {
+        "casos": 507,
+        "pop": 26644,
+        "municipio": "Miracema"
+      },
+      {
+        "casos": 733,
+        "pop": 14938,
+        "municipio": "Natividade"
+      },
+      {
+        "casos": 82,
+        "pop": 150281,
+        "municipio": "Nilópolis"
+      },
+      {
+        "casos": 3467,
+        "pop": 523664,
+        "municipio": "Niterói"
+      },
+      {
+        "casos": 12190,
+        "pop": 204625,
+        "municipio": "Nova Friburgo"
+      },
+      {
+        "casos": 8979,
+        "pop": 819134,
+        "municipio": "Nova Iguaçu"
+      },
+      {
+        "casos": 743,
+        "pop": 41146,
+        "municipio": "Paracambi"
+      },
+      {
+        "casos": 812,
+        "pop": 41786,
+        "municipio": "Paraíba do Sul"
+      },
+      {
+        "casos": 5270,
+        "pop": 50592,
+        "municipio": "Paraty"
+      },
+      {
+        "casos": 1711,
+        "pop": 29390,
+        "municipio": "Paty do Alferes"
+      },
+      {
+        "casos": 11810,
+        "pop": 304758,
+        "municipio": "Petrópolis"
+      },
+      {
+        "casos": 1624,
+        "pop": 24553,
+        "municipio": "Pinheiral"
+      },
+      {
+        "casos": 4198,
+        "pop": 27996,
+        "municipio": "Piraí"
+      },
+      {
+        "casos": 672,
+        "pop": 16958,
+        "municipio": "Porciúncula"
+      },
+      {
+        "casos": 1021,
+        "pop": 20375,
+        "municipio": "Porto Real"
+      },
+      {
+        "casos": 323,
+        "pop": 12646,
+        "municipio": "Quatis"
+      },
+      {
+        "casos": 1098,
+        "pop": 139194,
+        "municipio": "Queimados"
+      },
+      {
+        "casos": 2723,
+        "pop": 21749,
+        "municipio": "Quissamã"
+      },
+      {
+        "casos": 19373,
+        "pop": 128460,
+        "municipio": "Resende"
+      },
+      {
+        "casos": 1743,
+        "pop": 55068,
+        "municipio": "Rio Bonito"
+      },
+      {
+        "casos": 605,
+        "pop": 18544,
+        "municipio": "Rio Claro"
+      },
+      {
+        "casos": 26,
+        "pop": 9387,
+        "municipio": "Rio das Flores"
+      },
+      {
+        "casos": 5598,
+        "pop": 149562,
+        "municipio": "Rio das Ostras"
+      },
+      {
+        "casos": 139433,
+        "pop": 6625849,
+        "municipio": "Rio de Janeiro"
+      },
+      {
+        "casos": 28,
+        "pop": 9704,
+        "municipio": "Santa Maria Madalena"
+      },
+      {
+        "casos": 1514,
+        "pop": 40870,
+        "municipio": "Santo Antônio de Pádua"
+      },
+      {
+        "casos": 3412,
+        "pop": 44939,
+        "municipio": "São Francisco de Itabapoana"
+      },
+      {
+        "casos": 225,
+        "pop": 38711,
+        "municipio": "São Fidélis"
+      },
+      {
+        "casos": 5701,
+        "pop": 929446,
+        "municipio": "São Gonçalo"
+      },
+      {
+        "casos": 597,
+        "pop": 36518,
+        "municipio": "São João da Barra"
+      },
+      {
+        "casos": 4119,
+        "pop": 393773,
+        "municipio": "São João de Meriti"
+      },
+      {
+        "casos": 472,
+        "pop": 7070,
+        "municipio": "São José de Ubá"
+      },
+      {
+        "casos": 759,
+        "pop": 22125,
+        "municipio": "São José do Vale do Rio Preto"
+      },
+      {
+        "casos": 622,
+        "pop": 102290,
+        "municipio": "São Pedro da Aldeia"
+      },
+      {
+        "casos": 186,
+        "pop": 7707,
+        "municipio": "São Sebastião do Alto"
+      },
+      {
+        "casos": 1957,
+        "pop": 18585,
+        "municipio": "Sapucaia"
+      },
+      {
+        "casos": 2253,
+        "pop": 88755,
+        "municipio": "Saquarema"
+      },
+      {
+        "casos": 228,
+        "pop": 85359,
+        "municipio": "Seropédica"
+      },
+      {
+        "casos": 195,
+        "pop": 21509,
+        "municipio": "Silva Jardim"
+      },
+      {
+        "casos": 897,
+        "pop": 18286,
+        "municipio": "Sumidouro"
+      },
+      {
+        "casos": 207,
+        "pop": 31169,
+        "municipio": "Tanguá"
+      },
+      {
+        "casos": 2059,
+        "pop": 189036,
+        "municipio": "Teresópolis"
+      },
+      {
+        "casos": 89,
+        "pop": 10303,
+        "municipio": "Trajano de Moraes"
+      },
+      {
+        "casos": 3348,
+        "pop": 76789,
+        "municipio": "Três Rios"
+      },
+      {
+        "casos": 1274,
+        "pop": 72264,
+        "municipio": "Valença"
+      },
+      {
+        "casos": 255,
+        "pop": 10209,
+        "municipio": "Varre-Sai"
+      },
+      {
+        "casos": 4261,
+        "pop": 38081,
+        "municipio": "Vassouras"
+      },
+      {
+        "casos": 29885,
+        "pop": 270543,
+        "municipio": "Volta Redonda"
+      }
+    ]
+  },
+  "output": {
+    "rows": [
+      {
+        "group": "Angra dos Reis",
+        "numerator": 17118,
+        "denominator": 181228,
+        "rate": 9445.56028869711
+      },
+      {
+        "group": "Aperibé",
+        "numerator": 267,
+        "denominator": 10893,
+        "rate": 2451.1153952079317
+      },
+      {
+        "group": "Araruama",
+        "numerator": 3163,
+        "denominator": 126726,
+        "rate": 2495.93611413601
+      },
+      {
+        "group": "Areal",
+        "numerator": 923,
+        "denominator": 11765,
+        "rate": 7845.303867403315
+      },
+      {
+        "group": "Armação dos Búzios",
+        "numerator": 972,
+        "denominator": 39033,
+        "rate": 2490.2005994927367
+      },
+      {
+        "group": "Arraial do Cabo",
+        "numerator": 1102,
+        "denominator": 31030,
+        "rate": 3551.401869158879
+      },
+      {
+        "group": "Barra do Piraí",
+        "numerator": 2735,
+        "denominator": 91025,
+        "rate": 3004.6690469651194
+      },
+      {
+        "group": "Barra Mansa",
+        "numerator": 7902,
+        "denominator": 166654,
+        "rate": 4741.560358587252
+      },
+      {
+        "group": "Belford Roxo",
+        "numerator": 1766,
+        "denominator": 446731,
+        "rate": 395.31619699550737
+      },
+      {
+        "group": "Bom Jardim",
+        "numerator": 3135,
+        "denominator": 28166,
+        "rate": 11130.440957182418
+      },
+      {
+        "group": "Bom Jesus do Itabapoana",
+        "numerator": 1816,
+        "denominator": 35797,
+        "rate": 5073.050814314049
+      },
+      {
+        "group": "Cabo Frio",
+        "numerator": 1279,
+        "denominator": 214057,
+        "rate": 597.5044030328371
+      },
+      {
+        "group": "Cachoeiras de Macacu",
+        "numerator": 2444,
+        "denominator": 53887,
+        "rate": 4535.416705327815
+      },
+      {
+        "group": "Cambuci",
+        "numerator": 443,
+        "denominator": 14245,
+        "rate": 3109.86310986311
+      },
+      {
+        "group": "Campos dos Goytacazes",
+        "numerator": 25754,
+        "denominator": 474667,
+        "rate": 5425.698437009525
+      },
+      {
+        "group": "Cantagalo",
+        "numerator": 2840,
+        "denominator": 19443,
+        "rate": 14606.799362238338
+      },
+      {
+        "group": "Carapebus",
+        "numerator": 798,
+        "denominator": 13360,
+        "rate": 5973.053892215569
+      },
+      {
+        "group": "Cardoso Moreira",
+        "numerator": 440,
+        "denominator": 12686,
+        "rate": 3468.3903515686584
+      },
+      {
+        "group": "Carmo",
+        "numerator": 2040,
+        "denominator": 17149,
+        "rate": 11895.737360779054
+      },
+      {
+        "group": "Casimiro de Abreu",
+        "numerator": 1809,
+        "denominator": 45570,
+        "rate": 3969.7169190256745
+      },
+      {
+        "group": "Comendador Levy Gasparian",
+        "numerator": 320,
+        "denominator": 8769,
+        "rate": 3649.2188390922565
+      },
+      {
+        "group": "Conceição de Macabu",
+        "numerator": 159,
+        "denominator": 20814,
+        "rate": 763.9089074661285
+      },
+      {
+        "group": "Cordeiro",
+        "numerator": 1867,
+        "denominator": 20843,
+        "rate": 8957.44374610181
+      },
+      {
+        "group": "Duas Barras",
+        "numerator": 1169,
+        "denominator": 11102,
+        "rate": 10529.634300126103
+      },
+      {
+        "group": "Duque de Caxias",
+        "numerator": 8480,
+        "denominator": 782799,
+        "rate": 1083.292135018057
+      },
+      {
+        "group": "Engenheiro Paulo de Frontin",
+        "numerator": 430,
+        "denominator": 11822,
+        "rate": 3637.2864151581794
+      },
+      {
+        "group": "Guapimirim",
+        "numerator": 577,
+        "denominator": 50409,
+        "rate": 1144.6368704001268
+      },
+      {
+        "group": "Iguaba Grande",
+        "numerator": 1740,
+        "denominator": 27651,
+        "rate": 6292.719973961159
+      },
+      {
+        "group": "Itaboraí",
+        "numerator": 8500,
+        "denominator": 231004,
+        "rate": 3679.58996381015
+      },
+      {
+        "group": "Itaguaí",
+        "numerator": 508,
+        "denominator": 132867,
+        "rate": 382.3372244424876
+      },
+      {
+        "group": "Italva",
+        "numerator": 971,
+        "denominator": 13729,
+        "rate": 7072.620001456769
+      },
+      {
+        "group": "Itaocara",
+        "numerator": 776,
+        "denominator": 22989,
+        "rate": 3375.527426160337
+      },
+      {
+        "group": "Itaperuna",
+        "numerator": 2857,
+        "denominator": 99300,
+        "rate": 2877.1399798590132
+      },
+      {
+        "group": "Itatiaia",
+        "numerator": 3596,
+        "denominator": 30766,
+        "rate": 11688.227263862706
+      },
+      {
+        "group": "Japeri",
+        "numerator": 414,
+        "denominator": 96595,
+        "rate": 428.5936125058233
+      },
+      {
+        "group": "Laje do Muriaé",
+        "numerator": 223,
+        "denominator": 6767,
+        "rate": 3295.4041672824
+      },
+      {
+        "group": "Macaé",
+        "numerator": 6258,
+        "denominator": 262692,
+        "rate": 2382.2575487643326
+      },
+      {
+        "group": "Macuco",
+        "numerator": 500,
+        "denominator": 5446,
+        "rate": 9181.05031215571
+      },
+      {
+        "group": "Magé",
+        "numerator": 3676,
+        "denominator": 248208,
+        "rate": 1481.0159221298265
+      },
+      {
+        "group": "Mangaratiba",
+        "numerator": 1058,
+        "denominator": 38953,
+        "rate": 2716.0937540112445
+      },
+      {
+        "group": "Maricá",
+        "numerator": 8833,
+        "denominator": 223938,
+        "rate": 3944.3953237056685
+      },
+      {
+        "group": "Mendes",
+        "numerator": 1091,
+        "denominator": 17461,
+        "rate": 6248.210297233835
+      },
+      {
+        "group": "Mesquita",
+        "numerator": 698,
+        "denominator": 168849,
+        "rate": 413.3871091922369
+      },
+      {
+        "group": "Miguel Pereira",
+        "numerator": 1064,
+        "denominator": 26301,
+        "rate": 4045.47355613855
+      },
+      {
+        "group": "Miracema",
+        "numerator": 507,
+        "denominator": 26644,
+        "rate": 1902.8674373217234
+      },
+      {
+        "group": "Natividade",
+        "numerator": 733,
+        "denominator": 14938,
+        "rate": 4906.948721381711
+      },
+      {
+        "group": "Nilópolis",
+        "numerator": 82,
+        "denominator": 150281,
+        "rate": 54.564449265043486
+      },
+      {
+        "group": "Niterói",
+        "numerator": 3467,
+        "denominator": 523664,
+        "rate": 662.0657520853066
+      },
+      {
+        "group": "Nova Friburgo",
+        "numerator": 12190,
+        "denominator": 204625,
+        "rate": 5957.238851557727
+      },
+      {
+        "group": "Nova Iguaçu",
+        "numerator": 8979,
+        "denominator": 819134,
+        "rate": 1096.1576494199971
+      },
+      {
+        "group": "Paracambi",
+        "numerator": 743,
+        "denominator": 41146,
+        "rate": 1805.7648374082535
+      },
+      {
+        "group": "Paraíba do Sul",
+        "numerator": 812,
+        "denominator": 41786,
+        "rate": 1943.2345761738381
+      },
+      {
+        "group": "Paraty",
+        "numerator": 5270,
+        "denominator": 50592,
+        "rate": 10416.666666666668
+      },
+      {
+        "group": "Paty do Alferes",
+        "numerator": 1711,
+        "denominator": 29390,
+        "rate": 5821.708063967336
+      },
+      {
+        "group": "Petrópolis",
+        "numerator": 11810,
+        "denominator": 304758,
+        "rate": 3875.2059010756075
+      },
+      {
+        "group": "Pinheiral",
+        "numerator": 1624,
+        "denominator": 24553,
+        "rate": 6614.263022848532
+      },
+      {
+        "group": "Piraí",
+        "numerator": 4198,
+        "denominator": 27996,
+        "rate": 14994.999285612232
+      },
+      {
+        "group": "Porciúncula",
+        "numerator": 672,
+        "denominator": 16958,
+        "rate": 3962.731454180918
+      },
+      {
+        "group": "Porto Real",
+        "numerator": 1021,
+        "denominator": 20375,
+        "rate": 5011.042944785276
+      },
+      {
+        "group": "Quatis",
+        "numerator": 323,
+        "denominator": 12646,
+        "rate": 2554.167325636565
+      },
+      {
+        "group": "Queimados",
+        "numerator": 1098,
+        "denominator": 139194,
+        "rate": 788.8271046165784
+      },
+      {
+        "group": "Quissamã",
+        "numerator": 2723,
+        "denominator": 21749,
+        "rate": 12520.115867396204
+      },
+      {
+        "group": "Resende",
+        "numerator": 19373,
+        "denominator": 128460,
+        "rate": 15080.959053401837
+      },
+      {
+        "group": "Rio Bonito",
+        "numerator": 1743,
+        "denominator": 55068,
+        "rate": 3165.177598605361
+      },
+      {
+        "group": "Rio Claro",
+        "numerator": 605,
+        "denominator": 18544,
+        "rate": 3262.5107851596204
+      },
+      {
+        "group": "Rio das Flores",
+        "numerator": 26,
+        "denominator": 9387,
+        "rate": 276.97880046873337
+      },
+      {
+        "group": "Rio das Ostras",
+        "numerator": 5598,
+        "denominator": 149562,
+        "rate": 3742.9293537128415
+      },
+      {
+        "group": "Rio de Janeiro",
+        "numerator": 139433,
+        "denominator": 6625849,
+        "rate": 2104.379378401168
+      },
+      {
+        "group": "Santa Maria Madalena",
+        "numerator": 28,
+        "denominator": 9704,
+        "rate": 288.5408079142622
+      },
+      {
+        "group": "Santo Antônio de Pádua",
+        "numerator": 1514,
+        "denominator": 40870,
+        "rate": 3704.4286762906777
+      },
+      {
+        "group": "São Fidélis",
+        "numerator": 225,
+        "denominator": 38711,
+        "rate": 581.2301413035054
+      },
+      {
+        "group": "São Francisco de Itabapoana",
+        "numerator": 3412,
+        "denominator": 44939,
+        "rate": 7592.51429715837
+      },
+      {
+        "group": "São Gonçalo",
+        "numerator": 5701,
+        "denominator": 929446,
+        "rate": 613.3761401953421
+      },
+      {
+        "group": "São João da Barra",
+        "numerator": 597,
+        "denominator": 36518,
+        "rate": 1634.810230571225
+      },
+      {
+        "group": "São João de Meriti",
+        "numerator": 4119,
+        "denominator": 393773,
+        "rate": 1046.0341364186982
+      },
+      {
+        "group": "São José de Ubá",
+        "numerator": 472,
+        "denominator": 7070,
+        "rate": 6676.096181046676
+      },
+      {
+        "group": "São José do Vale do Rio Preto",
+        "numerator": 759,
+        "denominator": 22125,
+        "rate": 3430.5084745762715
+      },
+      {
+        "group": "São Pedro da Aldeia",
+        "numerator": 622,
+        "denominator": 102290,
+        "rate": 608.0750806530452
+      },
+      {
+        "group": "São Sebastião do Alto",
+        "numerator": 186,
+        "denominator": 7707,
+        "rate": 2413.390424289607
+      },
+      {
+        "group": "Sapucaia",
+        "numerator": 1957,
+        "denominator": 18585,
+        "rate": 10529.997309658325
+      },
+      {
+        "group": "Saquarema",
+        "numerator": 2253,
+        "denominator": 88755,
+        "rate": 2538.448538110529
+      },
+      {
+        "group": "Seropédica",
+        "numerator": 228,
+        "denominator": 85359,
+        "rate": 267.10715917477944
+      },
+      {
+        "group": "Silva Jardim",
+        "numerator": 195,
+        "denominator": 21509,
+        "rate": 906.5972383653354
+      },
+      {
+        "group": "Sumidouro",
+        "numerator": 897,
+        "denominator": 18286,
+        "rate": 4905.392103248387
+      },
+      {
+        "group": "Tanguá",
+        "numerator": 207,
+        "denominator": 31169,
+        "rate": 664.1214026757356
+      },
+      {
+        "group": "Teresópolis",
+        "numerator": 2059,
+        "denominator": 189036,
+        "rate": 1089.210520747371
+      },
+      {
+        "group": "Trajano de Moraes",
+        "numerator": 89,
+        "denominator": 10303,
+        "rate": 863.8260700766767
+      },
+      {
+        "group": "Três Rios",
+        "numerator": 3348,
+        "denominator": 76789,
+        "rate": 4359.999479092057
+      },
+      {
+        "group": "Valença",
+        "numerator": 1274,
+        "denominator": 72264,
+        "rate": 1762.9801837706189
+      },
+      {
+        "group": "Varre-Sai",
+        "numerator": 255,
+        "denominator": 10209,
+        "rate": 2497.796062297972
+      },
+      {
+        "group": "Vassouras",
+        "numerator": 4261,
+        "denominator": 38081,
+        "rate": 11189.307003492557
+      },
+      {
+        "group": "Volta Redonda",
+        "numerator": 29885,
+        "denominator": 270543,
+        "rate": 11046.303175465639
+      }
+    ],
+    "overall": 2550.596351869932
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "6ffd7654c273677470aa4e1e4d0ef7ccdddfb05f2e8bb663f832a47b9b4712ec"
+  }
+}

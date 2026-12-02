@@ -1,0 +1,42 @@
+{
+ "check": "56-transmission-chains",
+ "ranAt": "2026-12-02T01:14:11.377291+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "networkx": "3.6"
+ },
+ "fixture": {
+  "id": "chains-mers-001",
+  "sha256": "eddce62c914b468e32a8a2a36a07d8fe5afddd344765fdf14ff1585e8083070f",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.211.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:transmission_chains",
+   "release": "0.1.2",
+   "label": "Transmission chains on the MERS line list",
+   "implementation": "src/transmission-chains.ts#transmissionChains"
+  }
+ },
+ "criterion": {
+  "cases": "chain, generation, offspring and chain size equal for every case",
+  "chains": "as many chains, of the same sizes",
+  "unidentified": "rows with no case id get no values"
+ },
+ "cases": 162,
+ "chains": 67,
+ "largest": [
+  94,
+  3,
+  1
+ ],
+ "unidentified": 0,
+ "divergences": [],
+ "notEstablished": [
+  "That the recorded sources are right: the data's question, not the step's.",
+  "The order of cases within a chain, which only the drawing uses."
+ ],
+ "agrees": true
+}

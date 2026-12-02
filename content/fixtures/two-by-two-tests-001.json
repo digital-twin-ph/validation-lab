@@ -1,0 +1,1100 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "two-by-two-tests-001",
+  "exportedAt": "2026-12-02T01:14:38.982Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.211.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.9.0",
+    "label": "Two-by-two table: its tests and its conditional MLE",
+    "implementation": "src/two-by-two.ts#computeTwoByTwo, twoByTwoTests"
+  },
+  "declaredParameters": {
+    "semantics": "For each table: Pearson's, the Mantel-Haenszel and Yates' chi-squares with the p of a chi-square on one degree of freedom; Fisher's exact test one- and two-tailed, one-tailed the smaller tail; the mid-P exact test one-tailed, the smaller tail with half the observed table's probability; the conditional maximum-likelihood odds ratio with its Fisher and mid-P exact intervals at the stated level. No test has a value where no subject is a case or none is not."
+  },
+  "source": "John Snow, On the Mode of Communication of Cholera, 2nd ed., 1855, Tables VIII and XII as the South London people workflow derives them; and eight small tables written here.",
+  "input": {
+    "tables": [
+      {
+        "name": "Snow, people",
+        "rows": [
+          {
+            "key": {
+              "water_supply": "Southwark and Vauxhall Company only",
+              "measure": "deaths_seven_weeks"
+            },
+            "value": 844
+          },
+          {
+            "key": {
+              "water_supply": "Lambeth Company and Southwark and Vauxhall Company",
+              "measure": "deaths_seven_weeks"
+            },
+            "value": 652
+          },
+          {
+            "key": {
+              "water_supply": "Lambeth Company only",
+              "measure": "deaths_seven_weeks"
+            },
+            "value": 18
+          },
+          {
+            "key": {
+              "water_supply": "Southwark and Vauxhall Company only",
+              "measure": "survived"
+            },
+            "value": 166810
+          },
+          {
+            "key": {
+              "water_supply": "Lambeth Company and Southwark and Vauxhall Company",
+              "measure": "survived"
+            },
+            "value": 299497
+          },
+          {
+            "key": {
+              "water_supply": "Lambeth Company only",
+              "measure": "survived"
+            },
+            "value": 19115
+          }
+        ]
+      },
+      {
+        "name": "symmetric",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 3
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 1
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 1
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "ties in the ordering",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 2
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 3
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 3
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 2
+          }
+        ]
+      },
+      {
+        "name": "a zero in a",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 0
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 10
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 2
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "a zero in b",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 3
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 0
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 1
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "small expected counts",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 1
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 9
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 5
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 5
+          }
+        ]
+      },
+      {
+        "name": "moderate",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 21
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 27
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 27
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 25
+          }
+        ]
+      },
+      {
+        "name": "larger",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 120
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 80
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 90
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 110
+          }
+        ]
+      },
+      {
+        "name": "no case",
+        "rows": [
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "case"
+            },
+            "value": 0
+          },
+          {
+            "key": {
+              "exposure": "exposed",
+              "outcome": "non-case"
+            },
+            "value": 10
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "case"
+            },
+            "value": 0
+          },
+          {
+            "key": {
+              "exposure": "unexposed",
+              "outcome": "non-case"
+            },
+            "value": 12
+          }
+        ]
+      }
+    ]
+  },
+  "output": {
+    "tables": [
+      {
+        "name": "Snow, people",
+        "level": 95,
+        "cells": {
+          "exposedCases": 844,
+          "exposedNonCases": 166810,
+          "unexposedCases": 18,
+          "unexposedNonCases": 19115
+        },
+        "expected": [
+          773.7034590201673,
+          166880.29654097982,
+          88.29654097983264,
+          19044.703459020166
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 62.64202736323596,
+            "oneTailed": null,
+            "twoTailed": 2.4790647372056177e-15,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 62.641691997137876,
+            "oneTailed": null,
+            "twoTailed": 2.4794869096718202e-15,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 61.75408538600182,
+            "oneTailed": null,
+            "twoTailed": 3.891433125526581e-15,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 2.1361347832861148e-21,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 3.609708287652631e-21,
+            "twoTailed": 7.610150798295761e-21,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 5.373040188075269,
+            "lower": 3.377822453219725,
+            "upper": 9.112721701416087,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 5.373040188075269,
+            "lower": 3.4465720754802853,
+            "upper": 8.831145101327865,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "symmetric",
+        "level": 95,
+        "cells": {
+          "exposedCases": 3,
+          "exposedNonCases": 1,
+          "unexposedCases": 1,
+          "unexposedNonCases": 3
+        },
+        "expected": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 2,
+            "oneTailed": null,
+            "twoTailed": 0.15729920705028513,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 1.75,
+            "oneTailed": null,
+            "twoTailed": 0.18587673236587593,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 0.5,
+            "oneTailed": null,
+            "twoTailed": 0.4795001221869535,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.12857142857142861,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.24285714285714294,
+            "twoTailed": 0.4857142857142859,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 6.408319658199216,
+            "lower": 0.21173559544661513,
+            "upper": 626.2435305889946,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 6.408319658199216,
+            "lower": 0.3100548817190094,
+            "upper": 308.55677158117385,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "ties in the ordering",
+        "level": 95,
+        "cells": {
+          "exposedCases": 2,
+          "exposedNonCases": 3,
+          "unexposedCases": 3,
+          "unexposedNonCases": 2
+        },
+        "expected": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 0.4,
+            "oneTailed": null,
+            "twoTailed": 0.5270892568655381,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 0.36,
+            "oneTailed": null,
+            "twoTailed": 0.5485062355001472,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 0,
+            "oneTailed": null,
+            "twoTailed": 1,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.3015873015873016,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.5000000000000001,
+            "twoTailed": 1,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 0.48310376318799964,
+            "lower": 0.01931243517383725,
+            "upper": 9.428996432610168,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 0.48310376318799964,
+            "lower": 0.029326412617067636,
+            "upper": 6.620757842393412,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "a zero in a",
+        "level": 95,
+        "cells": {
+          "exposedCases": 0,
+          "exposedNonCases": 10,
+          "unexposedCases": 2,
+          "unexposedNonCases": 8
+        },
+        "expected": [
+          1,
+          9,
+          1,
+          9
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 2.2222222222222223,
+            "oneTailed": null,
+            "twoTailed": 0.1360371281141436,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 2.111111111111111,
+            "oneTailed": null,
+            "twoTailed": 0.14623310699121012,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 0.5555555555555556,
+            "oneTailed": null,
+            "twoTailed": 0.456056540250256,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.11842105263157886,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.23684210526315772,
+            "twoTailed": 0.4736842105263159,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 0,
+            "lower": 0,
+            "upper": 5.231961322750916,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 0,
+            "lower": 0,
+            "upper": 3.387173884444625,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "a zero in b",
+        "level": 95,
+        "cells": {
+          "exposedCases": 3,
+          "exposedNonCases": 0,
+          "unexposedCases": 1,
+          "unexposedNonCases": 3
+        },
+        "expected": [
+          1.7142857142857142,
+          1.2857142857142858,
+          2.2857142857142856,
+          1.7142857142857142
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 3.9375,
+            "oneTailed": null,
+            "twoTailed": 0.04722090400357716,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 3.375,
+            "oneTailed": null,
+            "twoTailed": 0.06619257972219343,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 1.4704861111111112,
+            "oneTailed": null,
+            "twoTailed": 0.22526901198508892,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.057142857142857155,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.11428571428571431,
+            "twoTailed": 0.14285714285714288,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": null,
+            "lower": 0.3700601673910365,
+            "upper": null,
+            "method": "Fisher exact",
+            "unavailable": "exposed non-case is zero, so the conditional MLE is infinite; its Fisher exact interval starts at 0.3701."
+          },
+          {
+            "value": null,
+            "lower": 0.560456552258093,
+            "upper": null,
+            "method": "mid-P exact",
+            "unavailable": "exposed non-case is zero, so the conditional MLE is infinite; its mid-P exact interval starts at 0.5605."
+          }
+        ]
+      },
+      {
+        "name": "small expected counts",
+        "level": 95,
+        "cells": {
+          "exposedCases": 1,
+          "exposedNonCases": 9,
+          "unexposedCases": 5,
+          "unexposedNonCases": 5
+        },
+        "expected": [
+          3,
+          7,
+          3,
+          7
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 3.8095238095238093,
+            "oneTailed": null,
+            "twoTailed": 0.0509619369677633,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 3.619047619047619,
+            "oneTailed": null,
+            "twoTailed": 0.057121563994001846,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 2.142857142857143,
+            "oneTailed": null,
+            "twoTailed": 0.1432349075246697,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.03792569659442718,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.07043343653250762,
+            "twoTailed": 0.14086687306501525,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 0.12471083341324085,
+            "lower": 0.002119846073735069,
+            "upper": 1.5658398809233733,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 0.12471083341324085,
+            "lower": 0.0042462743035656236,
+            "upper": 1.2049915628483057,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "moderate",
+        "level": 95,
+        "cells": {
+          "exposedCases": 21,
+          "exposedNonCases": 27,
+          "unexposedCases": 27,
+          "unexposedNonCases": 25
+        },
+        "expected": [
+          23.04,
+          24.96,
+          24.96,
+          27.04
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 0.6679918639053254,
+            "oneTailed": null,
+            "twoTailed": 0.4137526119183045,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 0.6613119452662722,
+            "oneTailed": null,
+            "twoTailed": 0.4160971590342778,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 0.380673179651545,
+            "oneTailed": null,
+            "twoTailed": 0.5372431820456021,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.21159882999650234,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.2687632153057498,
+            "twoTailed": 0.43095325983972543,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 0.7225425351949456,
+            "lower": 0.30386372233528,
+            "upper": 1.702487568010457,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 0.7225425351949456,
+            "lower": 0.32468540536554513,
+            "upper": 1.5967181366769438,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "larger",
+        "level": 95,
+        "cells": {
+          "exposedCases": 120,
+          "exposedNonCases": 80,
+          "unexposedCases": 90,
+          "unexposedNonCases": 110
+        },
+        "expected": [
+          105,
+          95,
+          105,
+          95
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": 9.022556390977444,
+            "oneTailed": null,
+            "twoTailed": 0.0026666817936140935,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": 9,
+            "oneTailed": null,
+            "twoTailed": 0.0026997960632601913,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": 8.431077694235588,
+            "oneTailed": null,
+            "twoTailed": 0.003688616642783662,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": 0.0013772097725611634,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": 0.0018175927779407607,
+            "twoTailed": 0.003635185555881546,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": null
+          }
+        ],
+        "conditional": [
+          {
+            "value": 1.8305149902239157,
+            "lower": 1.2089753687622875,
+            "upper": 2.7814290891999387,
+            "method": "Fisher exact",
+            "unavailable": null
+          },
+          {
+            "value": 1.8305149902239157,
+            "lower": 1.2311974659568705,
+            "upper": 2.729720265112407,
+            "method": "mid-P exact",
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "no case",
+        "level": 95,
+        "cells": {
+          "exposedCases": 0,
+          "exposedNonCases": 10,
+          "unexposedCases": 0,
+          "unexposedNonCases": 12
+        },
+        "expected": [
+          0,
+          10,
+          0,
+          12
+        ],
+        "tests": [
+          {
+            "name": "chi-square, uncorrected",
+            "statistic": null,
+            "oneTailed": null,
+            "twoTailed": null,
+            "method": "Pearson chi-square",
+            "conventionalLabel": "Chi-square - uncorrected",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": "No subject is \"case\", so a margin is zero and the chi-square has no value."
+          },
+          {
+            "name": "chi-square, Mantel-Haenszel",
+            "statistic": null,
+            "oneTailed": null,
+            "twoTailed": null,
+            "method": "Mantel-Haenszel chi-square",
+            "conventionalLabel": "Chi-square - Mantel-Haenszel",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": "No subject is \"case\", so a margin is zero and the chi-square has no value."
+          },
+          {
+            "name": "chi-square, corrected",
+            "statistic": null,
+            "oneTailed": null,
+            "twoTailed": null,
+            "method": "Yates corrected chi-square",
+            "conventionalLabel": "Chi-square - corrected (Yates)",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": "No subject is \"case\", so a margin is zero and the chi-square has no value."
+          },
+          {
+            "name": "mid-P exact",
+            "statistic": null,
+            "oneTailed": null,
+            "twoTailed": null,
+            "method": "mid-P exact",
+            "conventionalLabel": "Mid-p exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": "No subject is \"case\", so every table with these margins is this one and there is nothing to test."
+          },
+          {
+            "name": "Fisher exact",
+            "statistic": null,
+            "oneTailed": null,
+            "twoTailed": null,
+            "method": "Fisher exact",
+            "conventionalLabel": "Fisher exact",
+            "conventionalLabelSource": "results-panel",
+            "unavailable": "No subject is \"case\", so every table with these margins is this one and there is nothing to test."
+          }
+        ],
+        "conditional": [
+          {
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Fisher exact",
+            "unavailable": "unexposed case is zero, so the conditional MLE is infinite."
+          },
+          {
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "mid-P exact",
+            "unavailable": "unexposed case is zero, so the conditional MLE is infinite."
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "dda55045f87144e1c3e87728f3a77d69b54a505501c3e46519b51d110ca5c4ff"
+  }
+}
