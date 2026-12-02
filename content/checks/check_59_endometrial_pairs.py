@@ -10,14 +10,16 @@ Criteria, fixed before running:
 1. **The pairs**, counted here from the rows: every set holds one case and one control (nothing is set aside, so no
    rule for setting aside is copied), and the four kinds of pair equal Fieldwork's exactly.
 2. **The matched odds ratio** within 1e-12 relative of case-only over control-only; **its exact interval** within
-   1e-9 relative of the Clopper-Pearson interval on the case-only pairs (scipy), turned into odds.
+   1e-9 relative of the Clopper-Pearson interval on the case-only pairs (scipy), turned into odds. The exact and mid-P
+   tests carry no statistic: each must be exported as null (Copilot's review of the lab's PR #2, as check 58 does).
 3. **McNemar's chi-squares and p values**, uncorrected and corrected, within 1e-9 relative of statsmodels; the exact
    p within 1e-9 of scipy's binomial test; the mid-P p within 1e-9 of the formula written here.
 4. **The book's answer:** 29/3 = 9.67; exact limits 3.0 and 49.6; p = 0.000005. Fieldwork's figures, rounded as the
-   book prints them, equal it. The book's statistic (5.4) is the continuity-corrected standardized value, and its p
-   the one-tailed normal tail: half of Fieldwork's corrected two-tailed McNemar p (9.9e-6), printed to one figure.
-5. **Breaks rejected:** the same comparison run on two altered copies of Fieldwork's output (the odds ratio 1% high;
-   the discordant pairs swapped) must disagree. A check that accepts its own breaks fails.
+   book prints them, equal it. The book tests with its equation (5.4), the continuity-corrected standardized value,
+   here (|29-3|-1)/sqrt(32) = 4.42 (recomputed; the book prints only the p), and gives its one-tailed normal tail:
+   half of Fieldwork's corrected two-tailed McNemar p (9.9e-6), printed to one figure.
+5. **Breaks rejected:** the same comparison run on three altered copies of Fieldwork's output (the odds ratio 1% high;
+   the discordant pairs swapped; the exact test given a statistic) must disagree. A check that accepts its own breaks fails.
 
 What this cannot establish: that oestrogen use caused the cancers; that one control per case represents the four the
 study matched; that the 1:1 subset was drawn without regard to exposure. The pair rule is Fieldwork's declared rule,
@@ -93,6 +95,8 @@ def compare(out, kinds, sets, level=0.95):
     for name, value in (("exact, matched pairs", exact), ("mid-P exact, matched pairs", mid)):
         if rel(tests[name]["twoTailed"], value) > 1e-9:
             divergences.append({"what": name, "fieldwork": tests[name]["twoTailed"], "reference": value})
+        if tests[name]["statistic"] is not None:
+            divergences.append({"what": f"{name}: a statistic where none is computed", "fieldwork": tests[name]["statistic"]})
     return divergences, want
 
 
@@ -116,7 +120,12 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         e["value"] *= 1.01
     swapped = copy.deepcopy(out)
     swapped["pairs"]["caseOnly"], swapped["pairs"]["controlOnly"] = out["pairs"]["controlOnly"], out["pairs"]["caseOnly"]
-    breaks = {"odds ratio 1% high": bool(compare(high, kinds, sets)[0]), "discordant pairs swapped": bool(compare(swapped, kinds, sets)[0])}
+    stated = copy.deepcopy(out)
+    for t in stated["tests"]:
+        if t["name"] == "exact, matched pairs":
+            t["statistic"] = 1.0
+    breaks = {"odds ratio 1% high": bool(compare(high, kinds, sets)[0]), "discordant pairs swapped": bool(compare(swapped, kinds, sets)[0]),
+              "exact test given a statistic": bool(compare(stated, kinds, sets)[0])}
     if not all(breaks.values()):
         divergences.append({"what": "a break was accepted", "breaks": breaks})
     return {

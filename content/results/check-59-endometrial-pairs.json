@@ -1,6 +1,6 @@
 {
  "check": "59-endometrial-pairs",
- "ranAt": "2026-12-02T21:41:06.745792+00:00",
+ "ranAt": "2026-12-02T21:58:30.363490+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -48,7 +48,8 @@
  },
  "breaksRejected": {
   "odds ratio 1% high": true,
-  "discordant pairs swapped": true
+  "discordant pairs swapped": true,
+  "exact test given a statistic": true
  },
  "divergences": [],
  "notEstablished": [
