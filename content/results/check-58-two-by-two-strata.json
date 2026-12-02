@@ -1,0 +1,501 @@
+{
+ "check": "58-two-by-two-strata",
+ "ranAt": "2026-12-02T02:07:26.499091+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+ },
+ "fixture": {
+  "id": "two-by-two-strata-001",
+  "sha256": "3aefd32ee97bffe54eb941f0bb4c2db8068bc2a03dbb248ded4b701b6f1c08d0",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.211.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:two_by_two",
+   "release": "0.9.0",
+   "label": "Two-by-two table: strata and matched pairs",
+   "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-strata.ts; src/two-by-two-matched.ts"
+  }
+ },
+ "criterion": {
+  "cells": "each stratum's cells and the pairs, counted here, equal exactly",
+  "figures": "each estimate, bound, statistic and p within 1e-09 relative of statsmodels and scipy",
+  "riskRatioInterval": "within 1e-09 relative of Greenland and Robins (1985), written here"
+ },
+ "cases": [
+  {
+   "name": "three strata of counts",
+   "kind": "strata",
+   "figures": [
+    {
+     "name": "odds ratio, Mantel-Haenszel",
+     "fieldwork": [
+      2.7275950605208457,
+      1.56846273011283,
+      4.743354541578762
+     ],
+     "independent": [
+      2.7275950605208457,
+      1.56846273011283,
+      4.743354541578762
+     ],
+     "agrees": true
+    },
+    {
+     "name": "risk ratio, Mantel-Haenszel",
+     "fieldwork": [
+      2.3342776203966005,
+      1.4493895601946147,
+      3.7594116576586756
+     ],
+     "independent": [
+      2.3342776203966005,
+      1.4493895601946147,
+      3.759411657658676
+     ],
+     "agrees": true
+    },
+    {
+     "name": "statsmodels risk ratio",
+     "fieldwork": [
+      2.3342776203966005
+     ],
+     "independent": [
+      2.3342776203966005
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata",
+     "fieldwork": [
+      13.246741755147209,
+      0.0002730540739340333
+     ],
+     "independent": [
+      13.246741755147204,
+      0.0002730540739340759
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+     "fieldwork": [
+      12.307758365693996,
+      0.00045107938301581737
+     ],
+     "independent": [
+      12.307758365693994,
+      0.00045107938301580663
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day, odds ratios alike across strata",
+     "fieldwork": [
+      0.36436145282389343,
+      0.8334507002492264
+     ],
+     "independent": [
+      0.36436145282388815,
+      0.8334507002492286
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+     "fieldwork": [
+      0.36419112279861193,
+      0.8335216841112765
+     ],
+     "independent": [
+      0.3641911227986067,
+      0.8335216841112787
+     ],
+     "agrees": true
+    }
+   ],
+   "epiR": {
+    "value": 2.3342776203966005,
+    "lower": 1.449389560194615,
+    "upper": 3.7594116576586756,
+    "epiR": "2.0.91",
+    "agrees": true
+   }
+  },
+  {
+   "name": "Oswego: ill by vanilla ice cream, within sex",
+   "kind": "strata",
+   "figures": [
+    {
+     "name": "odds ratio, Mantel-Haenszel",
+     "fieldwork": [
+      37.63978494623656,
+      7.191632782263893,
+      197.00024371279832
+     ],
+     "independent": [
+      37.63978494623656,
+      7.191632782263892,
+      197.00024371279832
+     ],
+     "agrees": true
+    },
+    {
+     "name": "risk ratio, Mantel-Haenszel",
+     "fieldwork": [
+      5.727714186611168,
+      1.9867924565455395,
+      16.512399015520856
+     ],
+     "independent": [
+      5.727714186611168,
+      1.9867924565455397,
+      16.512399015520856
+     ],
+     "agrees": true
+    },
+    {
+     "name": "statsmodels risk ratio",
+     "fieldwork": [
+      5.727714186611168
+     ],
+     "independent": [
+      5.727714186611168
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata",
+     "fieldwork": [
+      28.009849413840637,
+      1.2069954887776427e-07
+     ],
+     "independent": [
+      28.009849413840637,
+      1.2069954891114065e-07
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+     "fieldwork": [
+      25.27693686978505,
+      4.966114166576798e-07
+     ],
+     "independent": [
+      25.27693686978505,
+      4.966114166560232e-07
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day, odds ratios alike across strata",
+     "fieldwork": [
+      0.8514115859702989,
+      0.35615331345681767
+     ],
+     "independent": [
+      0.8514115859703141,
+      0.35615331345681356
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+     "fieldwork": [
+      0.8155828122379587,
+      0.3664748212927317
+     ],
+     "independent": [
+      0.8155828122379672,
+      0.36647482129272935
+     ],
+     "agrees": true
+    }
+   ],
+   "epiR": {
+    "value": 5.727714186611168,
+    "lower": 1.98679245654554,
+    "upper": 16.51239901552085,
+    "epiR": "2.0.91",
+    "agrees": true
+   }
+  },
+  {
+   "name": "MERS: died by sex, within age class",
+   "kind": "strata",
+   "figures": [
+    {
+     "name": "odds ratio, Mantel-Haenszel",
+     "fieldwork": [
+      2.2692171392604576,
+      0.7471013611997803,
+      6.892433466918076
+     ],
+     "independent": [
+      2.269217139260458,
+      0.7471013611997804,
+      6.892433466918077
+     ],
+     "agrees": true
+    },
+    {
+     "name": "risk ratio, Mantel-Haenszel",
+     "fieldwork": [
+      1.9673039790706766,
+      0.7741172524428901,
+      4.999610761617593
+     ],
+     "independent": [
+      1.9673039790706766,
+      0.7741172524428901,
+      4.9996107616175935
+     ],
+     "agrees": true
+    },
+    {
+     "name": "statsmodels risk ratio",
+     "fieldwork": [
+      1.9673039790706766
+     ],
+     "independent": [
+      1.9673039790706766
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata",
+     "fieldwork": [
+      2.1335686407675856,
+      0.1441049175529094
+     ],
+     "independent": [
+      2.1335686407675865,
+      0.14410491755290522
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+     "fieldwork": [
+      1.450962548061459,
+      0.2283735663234035
+     ],
+     "independent": [
+      1.4509625480614599,
+      0.22837356632340333
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day, odds ratios alike across strata",
+     "fieldwork": [
+      1.9326755975759538,
+      0.7481401356100574
+     ],
+     "independent": [
+      1.9326755975759558,
+      0.7481401356100572
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+     "fieldwork": [
+      1.9304773869200982,
+      0.7485442317475997
+     ],
+     "independent": [
+      1.9304773869201002,
+      0.7485442317475992
+     ],
+     "agrees": true
+    }
+   ],
+   "epiR": {
+    "value": 1.9673039790706766,
+    "lower": 0.7741172524428902,
+    "upper": 4.9996107616175935,
+    "epiR": "2.0.91",
+    "agrees": true
+   }
+  },
+  {
+   "name": "Salmonella: melon among cases and classical controls, within sex",
+   "kind": "strata",
+   "figures": [
+    {
+     "name": "odds ratio, Mantel-Haenszel",
+     "fieldwork": [
+      8.695994065281898,
+      3.525949413226218,
+      21.446794585242216
+     ],
+     "independent": [
+      8.695994065281898,
+      3.525949413226218,
+      21.446794585242216
+     ],
+     "agrees": true
+    },
+    {
+     "name": "risk ratio, Mantel-Haenszel",
+     "fieldwork": [
+      4.702426837972876,
+      2.487712610955958,
+      8.88881539977813
+     ],
+     "independent": [
+      4.702426837972876,
+      2.487712610955958,
+      8.888815399778132
+     ],
+     "agrees": true
+    },
+    {
+     "name": "statsmodels risk ratio",
+     "fieldwork": [
+      4.702426837972876
+     ],
+     "independent": [
+      4.702426837972876
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata",
+     "fieldwork": [
+      25.97097670028174,
+      3.4658888038980673e-07
+     ],
+     "independent": [
+      25.97097670028174,
+      3.465888803733108e-07
+     ],
+     "agrees": true
+    },
+    {
+     "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+     "fieldwork": [
+      23.66294270183259,
+      1.1477140698766784e-06
+     ],
+     "independent": [
+      23.66294270183259,
+      1.1477140698934463e-06
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day, odds ratios alike across strata",
+     "fieldwork": [
+      1.395137553094186,
+      0.23753940231435072
+     ],
+     "independent": [
+      1.3951375530941843,
+      0.2375394023143511
+     ],
+     "agrees": true
+    },
+    {
+     "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+     "fieldwork": [
+      1.3943081985392516,
+      0.2376788932945194
+     ],
+     "independent": [
+      1.3943081985392498,
+      0.23767889329451986
+     ],
+     "agrees": true
+    }
+   ],
+   "epiR": {
+    "value": 4.702426837972876,
+    "lower": 2.4877126109559584,
+    "upper": 8.88881539977813,
+    "epiR": "2.0.91",
+    "agrees": true
+   }
+  },
+  {
+   "name": "matched pairs, one set of two controls",
+   "kind": "pairs",
+   "figures": [
+    {
+     "name": "odds ratio, matched pairs",
+     "fieldwork": [
+      3,
+      1.0364696204894195,
+      10.551149707628438
+     ],
+     "independent": [
+      3.0,
+      1.036469620489419,
+      10.551149707628424
+     ],
+     "agrees": true
+    },
+    {
+     "name": "McNemar, uncorrected",
+     "fieldwork": [
+      5,
+      0.025347318677468256
+     ],
+     "independent": [
+      5.0,
+      0.025347318677468252
+     ],
+     "agrees": true
+    },
+    {
+     "name": "McNemar, corrected",
+     "fieldwork": [
+      4.05,
+      0.04417134490844261
+     ],
+     "independent": [
+      4.05,
+      0.0441713449084427
+     ],
+     "agrees": true
+    },
+    {
+     "name": "exact, matched pairs",
+     "fieldwork": [
+      null,
+      0.0413894653320312
+     ],
+     "independent": [
+      null,
+      0.04138946533203125
+     ],
+     "agrees": true
+    },
+    {
+     "name": "mid-P exact, matched pairs",
+     "fieldwork": [
+      null,
+      0.02660369873046872
+     ],
+     "independent": [
+      null,
+      0.026603698730468757
+     ],
+     "agrees": true
+    }
+   ]
+  }
+ ],
+ "divergences": [],
+ "notEstablished": [
+  "A misreading of Greenland and Robins shared by Fieldwork and the formula written here.",
+  "That the strata named are the right ones to adjust for: the practitioner's judgement."
+ ],
+ "agrees": true
+}

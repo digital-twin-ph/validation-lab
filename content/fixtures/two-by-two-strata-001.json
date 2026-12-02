@@ -1,0 +1,5682 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "two-by-two-strata-001",
+  "exportedAt": "2026-12-02T02:07:22.369Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.211.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.9.0",
+    "label": "Two-by-two table: strata and matched pairs",
+    "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-strata.ts; src/two-by-two-matched.ts"
+  },
+  "declaredParameters": {
+    "semantics": "Strata: each value of the stratum column a table of its own; across them the Mantel-Haenszel odds ratio with the Robins-Breslow-Greenland interval, the Mantel-Haenszel risk ratio with the Greenland-Robins interval, the Mantel-Haenszel chi-square uncorrected and corrected, Breslow-Day with and without Tarone's correction. Matched sets: sets of one case and one control are pairs; the matched odds ratio is case-only over control-only pairs, with its exact interval at 95%; McNemar uncorrected and corrected; the exact and mid-P two-sided p values."
+  },
+  "source": "Oswego, MERS-CoV and Salmonella worked examples at their pinned commits, and two tables written here.",
+  "input": {
+    "three strata of counts": [
+      {
+        "key": {
+          "age": "young",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 10
+      },
+      {
+        "key": {
+          "age": "young",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 90
+      },
+      {
+        "key": {
+          "age": "young",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "age": "young",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 95
+      },
+      {
+        "key": {
+          "age": "old",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 30
+      },
+      {
+        "key": {
+          "age": "old",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 70
+      },
+      {
+        "key": {
+          "age": "old",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 12
+      },
+      {
+        "key": {
+          "age": "old",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 88
+      },
+      {
+        "key": {
+          "age": "mid",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "age": "mid",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 40
+      },
+      {
+        "key": {
+          "age": "mid",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "age": "mid",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 50
+      }
+    ],
+    "Oswego: ill by vanilla ice cream, within sex": [
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "N",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "M",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Sex": "F",
+          "Ill": "Y",
+          "Ice cream (vanilla)": "Y"
+        },
+        "value": 1
+      }
+    ],
+    "MERS: died by sex, within age class": [
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "10-20",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "20-29",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Dead"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "80-89",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "60-69",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "50-59",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "40-49",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "70-79",
+          "sex": "F",
+          "outcome": "Alive"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "age_class": "30-39",
+          "sex": "M",
+          "outcome": "Alive"
+        },
+        "value": 1
+      }
+    ],
+    "Salmonella: melon among cases and classical controls, within sex": [
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "NA",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "2",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "2",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "1",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Male",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "sex": "Female",
+          "fall": "0",
+          "melone2": "1"
+        },
+        "value": 1
+      }
+    ],
+    "matched pairs, one set of two controls": [
+      {
+        "key": {
+          "set": "s1",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s1",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s2",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s2",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s3",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s3",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s4",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s4",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s5",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s5",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s6",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s6",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s7",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s7",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s8",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s8",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s9",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s9",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s10",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s10",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s11",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s11",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s12",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s12",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s13",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s13",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s14",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s14",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s15",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s15",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s16",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s16",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s17",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s17",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s18",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s18",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s19",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s19",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s20",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s20",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s21",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s21",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s22",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s22",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s23",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s23",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s24",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s24",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s25",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s25",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s26",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s26",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s27",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s27",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s28",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s28",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s29",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s29",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s30",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s30",
+          "e": "y",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s31",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s31",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s32",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s32",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s33",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s33",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s34",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s34",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s35",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s35",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s36",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s36",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s37",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s37",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s38",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s38",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s39",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s39",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s40",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s40",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s41",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s41",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s42",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s42",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s43",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s43",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s44",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s44",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s45",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s45",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s46",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s46",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s47",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s47",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s48",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s48",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s49",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s49",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s50",
+          "e": "n",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "s50",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "x1",
+          "e": "y",
+          "o": "case"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "x1",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "x1",
+          "e": "n",
+          "o": "control"
+        },
+        "value": 1
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "three strata of counts",
+        "kind": "strata",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "age"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, Mantel-Haenszel",
+              "value": 2.7275950605208457,
+              "lower": 1.56846273011283,
+              "upper": 4.743354541578762,
+              "method": "Robins-Breslow-Greenland"
+            },
+            {
+              "name": "risk ratio, Mantel-Haenszel",
+              "value": 2.3342776203966005,
+              "lower": 1.4493895601946147,
+              "upper": 3.7594116576586756,
+              "method": "Greenland-Robins"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata",
+              "statistic": 13.246741755147209,
+              "twoTailed": 0.0002730540739340333,
+              "method": "Mantel-Haenszel chi-square"
+            },
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+              "statistic": 12.307758365693996,
+              "twoTailed": 0.00045107938301581737,
+              "method": "Mantel-Haenszel chi-square, corrected"
+            },
+            {
+              "name": "Breslow-Day, odds ratios alike across strata",
+              "statistic": 0.36436145282389343,
+              "twoTailed": 0.8334507002492264,
+              "method": "Breslow-Day"
+            },
+            {
+              "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+              "statistic": 0.36419112279861193,
+              "twoTailed": 0.8335216841112765,
+              "method": "Breslow-Day-Tarone"
+            }
+          ],
+          "strata": [
+            {
+              "value": "mid",
+              "cells": [
+                8,
+                40,
+                4,
+                50
+              ]
+            },
+            {
+              "value": "old",
+              "cells": [
+                30,
+                70,
+                12,
+                88
+              ]
+            },
+            {
+              "value": "young",
+              "cells": [
+                10,
+                90,
+                5,
+                95
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: ill by vanilla ice cream, within sex",
+        "kind": "strata",
+        "source": "example-1940-oswego-church-supper at a0e306a9b5da1fd260045b153e68bc73390fa430, data/oswego-line-list.csv",
+        "declared": {
+          "exposureColumn": "Ice cream (vanilla)",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true,
+          "stratumColumn": "Sex"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, Mantel-Haenszel",
+              "value": 37.63978494623656,
+              "lower": 7.191632782263893,
+              "upper": 197.00024371279832,
+              "method": "Robins-Breslow-Greenland"
+            },
+            {
+              "name": "risk ratio, Mantel-Haenszel",
+              "value": 5.727714186611168,
+              "lower": 1.9867924565455395,
+              "upper": 16.512399015520856,
+              "method": "Greenland-Robins"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata",
+              "statistic": 28.009849413840637,
+              "twoTailed": 1.2069954887776427e-7,
+              "method": "Mantel-Haenszel chi-square"
+            },
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+              "statistic": 25.27693686978505,
+              "twoTailed": 4.966114166576798e-7,
+              "method": "Mantel-Haenszel chi-square, corrected"
+            },
+            {
+              "name": "Breslow-Day, odds ratios alike across strata",
+              "statistic": 0.8514115859702989,
+              "twoTailed": 0.35615331345681767,
+              "method": "Breslow-Day"
+            },
+            {
+              "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+              "statistic": 0.8155828122379587,
+              "twoTailed": 0.3664748212927317,
+              "method": "Breslow-Day-Tarone"
+            }
+          ],
+          "strata": [
+            {
+              "value": "F",
+              "cells": [
+                27,
+                4,
+                3,
+                10
+              ]
+            },
+            {
+              "value": "M",
+              "cells": [
+                16,
+                7,
+                0,
+                8
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "MERS: died by sex, within age class",
+        "kind": "strata",
+        "source": "example-2015-mers-korea at bc2d8f31437dc534b275cb5d243ceb46041f7023, data/mers_korea_2015_linelist.csv",
+        "declared": {
+          "exposureColumn": "sex",
+          "exposed": "M",
+          "unexposed": "F",
+          "outcomeColumn": "outcome",
+          "caseValue": "Dead",
+          "nonCaseValue": "Alive",
+          "level": 95,
+          "rowsAreSubjects": true,
+          "stratumColumn": "age_class"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, Mantel-Haenszel",
+              "value": 2.2692171392604576,
+              "lower": 0.7471013611997803,
+              "upper": 6.892433466918076,
+              "method": "Robins-Breslow-Greenland"
+            },
+            {
+              "name": "risk ratio, Mantel-Haenszel",
+              "value": 1.9673039790706766,
+              "lower": 0.7741172524428901,
+              "upper": 4.999610761617593,
+              "method": "Greenland-Robins"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata",
+              "statistic": 2.1335686407675856,
+              "twoTailed": 0.1441049175529094,
+              "method": "Mantel-Haenszel chi-square"
+            },
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+              "statistic": 1.450962548061459,
+              "twoTailed": 0.2283735663234035,
+              "method": "Mantel-Haenszel chi-square, corrected"
+            },
+            {
+              "name": "Breslow-Day, odds ratios alike across strata",
+              "statistic": 1.9326755975759538,
+              "twoTailed": 0.7481401356100574,
+              "method": "Breslow-Day"
+            },
+            {
+              "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+              "statistic": 1.9304773869200982,
+              "twoTailed": 0.7485442317475997,
+              "method": "Breslow-Day-Tarone"
+            }
+          ],
+          "strata": [
+            {
+              "value": "10-20",
+              "cells": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "value": "20-29",
+              "cells": [
+                0,
+                2,
+                0,
+                5
+              ]
+            },
+            {
+              "value": "30-39",
+              "cells": [
+                0,
+                16,
+                0,
+                7
+              ]
+            },
+            {
+              "value": "40-49",
+              "cells": [
+                1,
+                18,
+                0,
+                11
+              ]
+            },
+            {
+              "value": "50-59",
+              "cells": [
+                2,
+                21,
+                1,
+                10
+              ]
+            },
+            {
+              "value": "60-69",
+              "cells": [
+                4,
+                15,
+                2,
+                12
+              ]
+            },
+            {
+              "value": "70-79",
+              "cells": [
+                5,
+                9,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "80-89",
+              "cells": [
+                2,
+                3,
+                0,
+                4
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Salmonella: melon among cases and classical controls, within sex",
+        "kind": "strata",
+        "source": "example-2021-salmonella-germany at 0eddfc63cd7f9c9ce69d10bf14309357114211c4, data/Complete_dataset_Luczynska_et_al_2022.csv",
+        "declared": {
+          "exposureColumn": "melone2",
+          "exposed": "1",
+          "unexposed": "0",
+          "outcomeColumn": "fall",
+          "caseValue": "1",
+          "nonCaseValue": "0",
+          "level": 95,
+          "rowsAreSubjects": true,
+          "stratumColumn": "sex"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, Mantel-Haenszel",
+              "value": 8.695994065281898,
+              "lower": 3.525949413226218,
+              "upper": 21.446794585242216,
+              "method": "Robins-Breslow-Greenland"
+            },
+            {
+              "name": "risk ratio, Mantel-Haenszel",
+              "value": 4.702426837972876,
+              "lower": 2.487712610955958,
+              "upper": 8.88881539977813,
+              "method": "Greenland-Robins"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata",
+              "statistic": 25.97097670028174,
+              "twoTailed": 3.4658888038980673e-7,
+              "method": "Mantel-Haenszel chi-square"
+            },
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+              "statistic": 23.66294270183259,
+              "twoTailed": 0.0000011477140698766784,
+              "method": "Mantel-Haenszel chi-square, corrected"
+            },
+            {
+              "name": "Breslow-Day, odds ratios alike across strata",
+              "statistic": 1.395137553094186,
+              "twoTailed": 0.23753940231435072,
+              "method": "Breslow-Day"
+            },
+            {
+              "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+              "statistic": 1.3943081985392516,
+              "twoTailed": 0.2376788932945194,
+              "method": "Breslow-Day-Tarone"
+            }
+          ],
+          "strata": [
+            {
+              "value": "Female",
+              "cells": [
+                14,
+                12,
+                5,
+                58
+              ]
+            },
+            {
+              "value": "Male",
+              "cells": [
+                5,
+                5,
+                8,
+                35
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "matched pairs, one set of two controls",
+        "kind": "pairs",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "control",
+          "level": 95,
+          "rowsAreSubjects": true,
+          "matchColumn": "set"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, matched pairs",
+              "value": 3,
+              "lower": 1.0364696204894195,
+              "upper": 10.551149707628438,
+              "method": "exact, discordant pairs"
+            }
+          ],
+          "tests": [
+            {
+              "name": "McNemar, uncorrected",
+              "statistic": 5,
+              "twoTailed": 0.025347318677468256,
+              "method": "McNemar"
+            },
+            {
+              "name": "McNemar, corrected",
+              "statistic": 4.05,
+              "twoTailed": 0.04417134490844261,
+              "method": "McNemar, corrected"
+            },
+            {
+              "name": "exact, matched pairs",
+              "statistic": null,
+              "twoTailed": 0.0413894653320312,
+              "method": "exact binomial, discordant pairs"
+            },
+            {
+              "name": "mid-P exact, matched pairs",
+              "statistic": null,
+              "twoTailed": 0.02660369873046872,
+              "method": "mid-P exact, discordant pairs"
+            }
+          ],
+          "pairs": {
+            "both": 10,
+            "caseOnly": 15,
+            "controlOnly": 5,
+            "neither": 20
+          }
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "3aefd32ee97bffe54eb941f0bb4c2db8068bc2a03dbb248ded4b701b6f1c08d0"
+  }
+}
