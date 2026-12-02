@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-strata-001",
-  "exportedAt": "2026-12-02T02:07:22.369Z",
+  "exportedAt": "2026-12-02T02:49:00.983Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.211.0"
@@ -113,6 +113,72 @@
           "o": "well"
         },
         "value": 50
+      }
+    ],
+    "a stratum where everyone is a case": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 10
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 90
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 95
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 100
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 10
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 0
       }
     ],
     "Oswego: ill by vanilla ice cream, within sex": [
@@ -5319,6 +5385,85 @@
         }
       },
       {
+        "name": "a stratum where everyone is a case",
+        "kind": "strata",
+        "source": "Copilot's review of PR #16",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimates": [
+            {
+              "name": "odds ratio, Mantel-Haenszel",
+              "value": 2.111111111111111,
+              "lower": 0.6946538025093256,
+              "upper": 6.415843557405646,
+              "method": "Robins-Breslow-Greenland"
+            },
+            {
+              "name": "risk ratio, Mantel-Haenszel",
+              "value": 1.2156862745098038,
+              "lower": 0.9124640002813974,
+              "upper": 1.6196727953933026,
+              "method": "Greenland-Robins"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata",
+              "statistic": 1.792792792792793,
+              "twoTailed": 0.18058625894542502,
+              "method": "Mantel-Haenszel chi-square"
+            },
+            {
+              "name": "chi-square, Mantel-Haenszel, across strata, corrected",
+              "statistic": 1.1473873873873874,
+              "twoTailed": 0.284096729464559,
+              "method": "Mantel-Haenszel chi-square, corrected"
+            },
+            {
+              "name": "Breslow-Day, odds ratios alike across strata",
+              "statistic": null,
+              "twoTailed": null,
+              "method": "Breslow-Day"
+            },
+            {
+              "name": "Breslow-Day-Tarone, odds ratios alike across strata",
+              "statistic": null,
+              "twoTailed": null,
+              "method": "Breslow-Day-Tarone"
+            }
+          ],
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                10,
+                90,
+                5,
+                95
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                100,
+                0,
+                10,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
         "name": "Oswego: ill by vanilla ice cream, within sex",
         "kind": "strata",
         "source": "example-1940-oswego-church-supper at a0e306a9b5da1fd260045b153e68bc73390fa430, data/oswego-line-list.csv",
@@ -5677,6 +5822,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "3aefd32ee97bffe54eb941f0bb4c2db8068bc2a03dbb248ded4b701b6f1c08d0"
+    "value": "6477075e5f1804148d91c19d69d86735ccad3d9f66c6952fa9c295f95ec05ac3"
   }
 }

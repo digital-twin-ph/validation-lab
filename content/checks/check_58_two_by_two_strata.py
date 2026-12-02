@@ -22,7 +22,7 @@ each stratum's four cells are counted again from the fixture's rows, and the fig
 Criteria, fixed before running:
 
 1. **The cells**: each stratum's, and the pairs', counted here equal Fieldwork's exactly. The figures across strata are
-   recomputed over the strata that hold a comparison, someone in each group and a case and a non-case, as is usual.
+   recomputed over the strata with someone in each group; Breslow-Day over those that also hold a case and a non-case.
 2. **Each estimate, bound, statistic and p** within 1e-9 relative.
 3. **The risk ratio's interval** within 1e-9 relative of the formula written here.
 4. **A third opinion, where R and epiR are installed:** epiR's `epi.2by2`, by other authors, for the Mantel-Haenszel risk
@@ -143,13 +143,17 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             same_cells = {s["value"]: tuple(s["cells"]) for s in out["strata"]} == cells
             if not same_cells:
                 divergences.append({"case": case["name"], "what": "strata cells", "fieldwork": out["strata"], "counted": cells})
-            # ONLY THE STRATA THAT HOLD A COMPARISON: someone in each group, a case and a non-case. statsmodels does not
-            # set the others aside, and returns no number where one has a single subject; they add nothing to any figure.
-            holding = [t for t in cells.values() if t[0] + t[1] and t[2] + t[3] and t[0] + t[2] and t[1] + t[3]]
-            t = StratifiedTable([np.array([[a, b], [c, d]], dtype=float) for a, b, c, d in holding])
+            # WHICH STRATA EACH FIGURE READS. The Mantel-Haenszel figures, every stratum with someone in each group: one
+            # where everyone is a case still counts in the risk ratio (Copilot's review of PR #16, which this check
+            # first missed by setting such strata aside too). Breslow-Day, only those also holding a case and a
+            # non-case. statsmodels sets neither aside and returns no number where a stratum has one subject.
+            groups = [t for t in cells.values() if t[0] + t[1] and t[2] + t[3]]
+            holding = [t for t in groups if t[0] + t[2] and t[1] + t[3]]
+            t = StratifiedTable([np.array([[a, b], [c, d]], dtype=float) for a, b, c, d in groups])
+            th = StratifiedTable([np.array([[a, b], [c, d]], dtype=float) for a, b, c, d in holding])
             lo, hi = t.oddsratio_pooled_confint(alpha=1 - level)
-            rr, rr_lo, rr_hi = greenland_robins(holding, level)
-            third = epir(holding)
+            rr, rr_lo, rr_hi = greenland_robins(groups, level)
+            third = epir(groups)
             if third is not None:
                 fw = next(e for e in out["estimates"] if e["name"] == "risk ratio, Mantel-Haenszel")
                 ok3 = all(abs(x - y) <= 1e-6 * abs(y) for x, y in zip([fw["value"], fw["lower"], fw["upper"]], [third["value"], third["lower"], third["upper"]]))
@@ -158,14 +162,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                     divergences.append({"case": case["name"], "what": "risk ratio, Mantel-Haenszel, against epiR", "fieldwork": [fw["value"], fw["lower"], fw["upper"]], "epiR": third})
             case_third = third
             u, k = t.test_null_odds(correction=False), t.test_null_odds(correction=True)
-            bd, bdt = t.test_equal_odds(adjust=False), t.test_equal_odds(adjust=True)
+            bd, bdt = th.test_equal_odds(adjust=False), th.test_equal_odds(adjust=True)
             want = {"odds ratio, Mantel-Haenszel": [t.oddsratio_pooled, lo, hi],
                     "risk ratio, Mantel-Haenszel": [rr, rr_lo, rr_hi],
                     "statsmodels risk ratio": [t.riskratio_pooled],
                     "chi-square, Mantel-Haenszel, across strata": [u.statistic, u.pvalue],
                     "chi-square, Mantel-Haenszel, across strata, corrected": [k.statistic, k.pvalue],
-                    "Breslow-Day, odds ratios alike across strata": [bd.statistic, bd.pvalue],
-                    "Breslow-Day-Tarone, odds ratios alike across strata": [bdt.statistic, bdt.pvalue]}
+                    # BRESLOW-DAY COMPARES STRATA: with fewer than two holding a comparison there is nothing to compare,
+                    # and no value is expected (statsmodels returns 0 with no p value there).
+                    "Breslow-Day, odds ratios alike across strata": [bd.statistic, bd.pvalue] if len(holding) > 1 else [None, None],
+                    "Breslow-Day-Tarone, odds ratios alike across strata": [bdt.statistic, bdt.pvalue] if len(holding) > 1 else [None, None]}
             got = {**{e["name"]: [e["value"], e["lower"], e["upper"]] for e in out["estimates"]},
                    "statsmodels risk ratio": [next(e["value"] for e in out["estimates"] if e["name"] == "risk ratio, Mantel-Haenszel")],
                    **{t_["name"]: [t_["statistic"], t_["twoTailed"]] for t_ in out["tests"]}}
