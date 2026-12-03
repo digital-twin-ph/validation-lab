@@ -1,0 +1,1093 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "two-by-two-endometrial-001",
+  "exportedAt": "2026-12-02T21:39:56.018Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.212.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.9.1",
+    "label": "Two-by-two table: matched pairs, the endometrial cancer example",
+    "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts"
+  },
+  "declaredParameters": {
+    "request": {
+      "exposureColumn": "est",
+      "exposed": "Yes",
+      "unexposed": "No",
+      "outcomeColumn": "d",
+      "caseValue": "1",
+      "nonCaseValue": "0",
+      "level": 95,
+      "rowsAreSubjects": true,
+      "matchColumn": "set"
+    },
+    "semantics": "Sets of one case and one control are pairs; the matched odds ratio is case-only over control-only pairs, with its exact interval at 95% from the binomial distribution of the discordant pairs; McNemar uncorrected and corrected."
+  },
+  "source": "example-1976-los-angeles-endometrial at 209a55c834363bbc9a54af6841c3c4a703106f12, data/bdendo11.csv: the R package Epi's bdendo11, from Breslow and Day (IARC, 1980), Appendix III",
+  "input": {
+    "rows": [
+      {
+        "key": {
+          "set": "1",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "1",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "2",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "2",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "3",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "3",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "4",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "4",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "5",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "5",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "6",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "6",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "7",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "7",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "8",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "8",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "9",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "9",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "10",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "10",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "11",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "11",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "12",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "12",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "13",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "13",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "14",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "14",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "15",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "15",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "16",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "16",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "17",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "17",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "18",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "18",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "19",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "19",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "20",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "20",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "21",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "21",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "22",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "22",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "23",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "23",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "24",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "24",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "25",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "25",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "26",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "26",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "27",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "27",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "28",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "28",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "29",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "29",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "30",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "30",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "31",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "31",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "32",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "32",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "33",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "33",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "34",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "34",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "35",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "35",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "36",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "36",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "37",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "37",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "38",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "38",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "39",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "39",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "40",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "40",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "41",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "41",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "42",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "42",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "43",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "43",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "44",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "44",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "45",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "45",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "46",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "46",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "47",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "47",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "48",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "48",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "49",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "49",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "50",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "50",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "51",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "51",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "52",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "52",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "53",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "53",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "54",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "54",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "55",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "55",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "56",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "56",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "57",
+          "d": "1",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "57",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "58",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "58",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "59",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "59",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "60",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "60",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "61",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "61",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "62",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "62",
+          "d": "0",
+          "est": "No"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "63",
+          "d": "1",
+          "est": "Yes"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "set": "63",
+          "d": "0",
+          "est": "Yes"
+        },
+        "value": 1
+      }
+    ]
+  },
+  "output": {
+    "pairs": {
+      "both": 27,
+      "caseOnly": 29,
+      "controlOnly": 3,
+      "neither": 4
+    },
+    "included": 63,
+    "sets": 63,
+    "estimates": [
+      {
+        "name": "odds ratio, matched pairs",
+        "value": 9.666666666666666,
+        "lower": 2.996372082492722,
+        "upper": 49.58890500484694,
+        "method": "exact, discordant pairs"
+      }
+    ],
+    "tests": [
+      {
+        "name": "McNemar, uncorrected",
+        "statistic": 21.125,
+        "twoTailed": 0.000004302779463675122,
+        "method": "McNemar"
+      },
+      {
+        "name": "McNemar, corrected",
+        "statistic": 19.53125,
+        "twoTailed": 0.00000989673462524562,
+        "method": "McNemar, corrected"
+      },
+      {
+        "name": "exact, matched pairs",
+        "statistic": null,
+        "twoTailed": 0.00000255601480603218,
+        "method": "exact binomial, discordant pairs"
+      },
+      {
+        "name": "mid-P exact, matched pairs",
+        "statistic": null,
+        "twoTailed": 0.000001401174813508987,
+        "method": "mid-P exact, discordant pairs"
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "b51e31567da085aa494ddcfaa1e32b1fefdcedb89d7488889367adf55e4998fc"
+  }
+}
