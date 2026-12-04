@@ -1,6 +1,6 @@
 {
  "check": "60-networks",
- "ranAt": "2026-12-04T20:45:48.356088+00:00",
+ "ranAt": "2026-12-04T22:59:32.795993+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -21,9 +21,9 @@
   }
  },
  "criterion": {
-  "links": "every link present both ways, the same weight to 1e-9",
-  "nodes": "degree, in and out degree, strength (to 1e-9) and groups equal for every node",
-  "components": "the same partition into connected groups, each node's group size equal"
+  "links": "every link present both ways and once only, the same weight to 1e-9; a membership link's shared groups equal",
+  "nodes": "degree, in and out degree and groups exactly equal for every node, strength to 1e-9",
+  "components": "the same partition into connected groups, each node's group size exactly equal; the groups' numbering not compared"
  },
  "cases": [
   {
@@ -71,7 +71,8 @@
  "notEstablished": [
   "That a link from a shared group means contact: the data's question, not the step's.",
   "The layout: its positions mean nothing a reader can measure and are not compared.",
-  "Networks other than these five; the literature example's co-authorship network is owed."
+  "Networks other than these five; the literature example's co-authorship network is owed.",
+  "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares two groups and no member is listed twice in a group; no group value is empty; no infector-case pair is repeated, so no weights are added; and no link table is undirected. The co-authorship check is to reach the first three."
  ],
  "agrees": true
 }

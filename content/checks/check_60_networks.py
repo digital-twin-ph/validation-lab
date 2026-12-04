@@ -20,9 +20,11 @@ states, read as the specification and not as its code:
 
 Criteria, fixed before running:
 
-1. **Every link** present both ways, with the same weight to 1e-9.
-2. **Every node's** degree, in and out degree, strength (to 1e-9) and number of groups equal.
-3. **The connected groups** the same partition of the nodes, and each node's group size equal.
+1. **Every link** present both ways, once only, with the same weight to 1e-9; for a membership table, each link's
+   number of shared groups equal.
+2. **Every node's** degree, in and out degree and number of groups exactly equal, its strength to 1e-9.
+3. **The connected groups** the same partition of the nodes, and each node's group size exactly equal. How Fieldwork
+   numbers its groups is not compared: a number names a group and measures nothing.
 
 What this cannot establish: that a link from a shared group means contact, which is the data's question; the layout,
 whose positions mean nothing a reader can measure and are not compared; and networks other than these five.
@@ -65,6 +67,7 @@ def rebuild(rows, declared):
         return graph, {}
     members, groups = set(), {}
     bip = nx.Graph()
+    # A member listed twice in one group is one membership: a graph edge is added once.
     for row in rows:
         member, group = cell(row, declared["member"]), cell(row, declared["group"])
         if not member:
@@ -79,6 +82,10 @@ def rebuild(rows, declared):
                else bipartite.weighted_projected_graph)
     projected = project(bip, nodes)
     graph = nx.relabel_nodes(projected, {n: n[1] for n in projected.nodes})
+    # Each pair's shared groups, whichever way the weight is counted.
+    shared = bipartite.weighted_projected_graph(bip, nodes)
+    for a, b, d in shared.edges(data=True):
+        graph[a[1]][b[1]]["shared"] = d["weight"]
     groups = {n[1]: bip.degree(n) for n in nodes}
     return graph, groups
 
@@ -92,15 +99,27 @@ def compare(case, rows):
     def close(a, b):
         return abs(float(a) - float(b)) <= TOLERANCE * max(1.0, abs(float(b)))
 
-    fw_links = {}
+    def same(a, b):
+        # A count is equal or it is not: compared as an integer, never within a tolerance.
+        return float(a) == float(b) and float(b).is_integer()
+
+    membership = declared["shape"] == "membership"
+    fw_links, fw_shared = {}, {}
     for link in case["links"]:
         key = (link["source"], link["target"]) if directed else frozenset((link["source"], link["target"]))
+        if key in fw_links:
+            divergences.append({"link": sorted(key) if not directed else list(key), "what": "given more than once by Fieldwork"})
         fw_links[key] = float(link["weight"])
-    nx_links = {((a, b) if directed else frozenset((a, b))): float(d["weight"]) for a, b, d in graph.edges(data=True)}
+        if membership:
+            fw_shared[key] = link.get("groups")
+    nx_links = {((a, b) if directed else frozenset((a, b))): d for a, b, d in graph.edges(data=True)}
     for key in set(fw_links) | set(nx_links):
-        if key not in fw_links or key not in nx_links or not close(fw_links[key], nx_links[key]):
-            divergences.append({"link": sorted(key) if not directed else list(key),
-                                "fieldwork": fw_links.get(key), "networkx": nx_links.get(key)})
+        name = sorted(key) if not directed else list(key)
+        if key not in fw_links or key not in nx_links or not close(fw_links[key], nx_links[key]["weight"]):
+            divergences.append({"link": name, "fieldwork": fw_links.get(key),
+                                "networkx": nx_links[key]["weight"] if key in nx_links else None})
+        elif membership and (fw_shared[key] is None or not same(fw_shared[key], nx_links[key]["shared"])):
+            divergences.append({"link": name, "measure": "groups", "fieldwork": fw_shared[key], "networkx": nx_links[key]["shared"]})
     components = list(nx.weakly_connected_components(graph) if directed else nx.connected_components(graph))
     size = {n: len(c) for c in components for n in c}
     fw_groups = {}
@@ -115,9 +134,11 @@ def compare(case, rows):
         if groups:
             want["groups"] = groups[n]
         for k, v in want.items():
-            if k not in node or not close(node[k], v):
+            if k not in node or not (close(node[k], v) if k == "strength" else same(node[k], v)):
                 divergences.append({"node": n, "measure": k, "fieldwork": node.get(k), "networkx": v})
         fw_groups.setdefault(node["component"], set()).add(n)
+    if len({node["id"] for node in case["nodes"]}) != len(case["nodes"]):
+        divergences.append({"what": "a node given more than once by Fieldwork"})
     if len(case["nodes"]) != graph.number_of_nodes():
         divergences.append({"what": "nodes", "fieldwork": len(case["nodes"]), "networkx": graph.number_of_nodes()})
     if sorted(map(sorted, fw_groups.values())) != sorted(map(sorted, components)):
@@ -138,14 +159,18 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()} on {platform.system()} {platform.machine()}",
                         "isPyodide": sys.platform == "emscripten", "networkx": nx.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
-        "criterion": {"links": "every link present both ways, the same weight to 1e-9",
-                      "nodes": "degree, in and out degree, strength (to 1e-9) and groups equal for every node",
-                      "components": "the same partition into connected groups, each node's group size equal"},
+        "criterion": {"links": "every link present both ways and once only, the same weight to 1e-9; a membership link's shared groups equal",
+                      "nodes": "degree, in and out degree and groups exactly equal for every node, strength to 1e-9",
+                      "components": "the same partition into connected groups, each node's group size exactly equal; the groups' numbering not compared"},
         "cases": [{k: v for k, v in r.items() if k != "divergences"} | {"agrees": not r["divergences"]} for r in results],
         "divergences": [d | {"case": r["name"]} for r in results for d in r["divergences"]],
         "notEstablished": ["That a link from a shared group means contact: the data's question, not the step's.",
                            "The layout: its positions mean nothing a reader can measure and are not compared.",
-                           "Networks other than these five; the literature example's co-authorship network is owed."],
+                           "Networks other than these five; the literature example's co-authorship network is owed.",
+                           "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares "
+                           "two groups and no member is listed twice in a group; no group value is empty; no infector-case pair "
+                           "is repeated, so no weights are added; and no link table is undirected. The co-authorship check "
+                           "is to reach the first three."],
         "agrees": all(not r["divergences"] for r in results),
     }
 
