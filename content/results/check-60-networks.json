@@ -1,0 +1,77 @@
+{
+ "check": "60-networks",
+ "ranAt": "2026-12-04T20:45:48.356088+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "networkx": "3.6"
+ },
+ "fixture": {
+  "id": "network-hagelloch-001",
+  "sha256": "c32f1e642fb8f62935f03ea1319ab4d76e5209d4b31900006804b7fe36b3aa77",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.214.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:shape_table_as_network",
+   "release": "0.1.0",
+   "label": "Shape as a network: infections, households and classes, Hagelloch 1861",
+   "implementation": "src/network-shape.ts#shapeAsNetwork; kernel/src/graph.rs"
+  }
+ },
+ "criterion": {
+  "links": "every link present both ways, the same weight to 1e-9",
+  "nodes": "degree, in and out degree, strength (to 1e-9) and groups equal for every node",
+  "components": "the same partition into connected groups, each node's group size equal"
+ },
+ "cases": [
+  {
+   "name": "infections",
+   "nodes": 188,
+   "links": 184,
+   "components": 4,
+   "largest": 173,
+   "agrees": true
+  },
+  {
+   "name": "households-full",
+   "nodes": 188,
+   "links": 234,
+   "components": 69,
+   "largest": 7,
+   "agrees": true
+  },
+  {
+   "name": "households-fractional",
+   "nodes": 188,
+   "links": 234,
+   "components": 69,
+   "largest": 7,
+   "agrees": true
+  },
+  {
+   "name": "classes-full",
+   "nodes": 188,
+   "links": 6718,
+   "components": 3,
+   "largest": 90,
+   "agrees": true
+  },
+  {
+   "name": "classes-fractional",
+   "nodes": 188,
+   "links": 6718,
+   "components": 3,
+   "largest": 90,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "notEstablished": [
+  "That a link from a shared group means contact: the data's question, not the step's.",
+  "The layout: its positions mean nothing a reader can measure and are not compared.",
+  "Networks other than these five; the literature example's co-authorship network is owed."
+ ],
+ "agrees": true
+}
