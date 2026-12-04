@@ -1,6 +1,6 @@
 {
  "check": "05-area",
- "ranAt": "2026-12-04T21:52:36.888934+00:00",
+ "ranAt": "2026-12-04T23:01:50.929418+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -24,7 +24,7 @@
  },
  "criterion": "relative difference at most 1e-09 against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
  "reported": {
-  "oldSphere": "The area the widget gave until 2026-12-02: a sphere of 6.37101e+06 m, edges along parallels and meridians."
+  "oldSphere": "The area the widget gave until 2026-12-02: a sphere of 6,371,008.8 m, edges along parallels and meridians."
  },
  "cases": [
   {
@@ -35,7 +35,7 @@
    "agrees": true,
    "context": {
     "oldSphereParallelEdgesSquareMetres": 12363718145.179935,
-    "relativeToOldSphere": -0.004443629583379182
+    "oldSphereRelativeToFieldwork": 0.0044634635621081005
    }
   },
   {
@@ -46,7 +46,7 @@
    "agrees": true,
    "context": {
     "oldSphereParallelEdgesSquareMetres": 368085352.3449333,
-    "relativeToOldSphere": -0.0021515444290037935
+    "oldSphereRelativeToFieldwork": 0.002156183553716702
    }
   },
   {
@@ -57,7 +57,7 @@
    "agrees": true,
    "context": {
     "oldSphereParallelEdgesSquareMetres": 6088417933.46465,
-    "relativeToOldSphere": 0.0056706405479940705
+    "oldSphereRelativeToFieldwork": -0.005638665701629825
    }
   },
   {
@@ -68,7 +68,7 @@
    "agrees": true,
    "context": {
     "oldSphereParallelEdgesSquareMetres": 5669352012.500518,
-    "relativeToOldSphere": -0.00529835988704009
+    "oldSphereRelativeToFieldwork": 0.0053265820356327145
    }
   },
   {
@@ -79,7 +79,7 @@
    "agrees": true,
    "context": {
     "oldSphereParallelEdgesSquareMetres": 10885150337.60581,
-    "relativeToOldSphere": -0.002333691931771239
+    "oldSphereRelativeToFieldwork": 0.002339150789094946
    }
   }
  ],

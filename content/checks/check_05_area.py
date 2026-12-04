@@ -58,7 +58,7 @@ def polygon_area_parallels(geometry, radius):
 
 
 def geodesic_area(geometry, geod):
-    """Great-circle-edged polygon area, holes subtracted, using GeographicLib via pyproj."""
+    """Geodesic-edged polygon area on the WGS84 ellipsoid, holes subtracted, using GeographicLib via pyproj."""
     rings = geometry["coordinates"]
     def one(ring):
         lons = [p[0] for p in ring]
@@ -94,7 +94,7 @@ def run(fixture_path: Path) -> dict:
             "agrees": case_agrees,
             "context": {
                 "oldSphereParallelEdgesSquareMetres": old_sphere,
-                "relativeToOldSphere": (fieldwork - old_sphere) / old_sphere,
+                "oldSphereRelativeToFieldwork": (old_sphere - fieldwork) / fieldwork,
             },
         })
 
@@ -116,7 +116,7 @@ def run(fixture_path: Path) -> dict:
         },
         "criterion": f"relative difference at most {RELATIVE_TOLERANCE:g} against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
         "reported": {
-            "oldSphere": f"The area the widget gave until 2026-12-02: a sphere of {OLD_SPHERE_M:g} m, edges along parallels and meridians.",
+            "oldSphere": f"The area the widget gave until 2026-12-02: a sphere of {OLD_SPHERE_M:,.1f} m, edges along parallels and meridians.",
         },
         "cases": cases,
         "agrees": bool(agrees),
@@ -131,4 +131,4 @@ if __name__ == "__main__":
     for case in result["cases"]:
         c = case["context"]
         print(f"  {case['id']:<24} rel {case['relativeDifference']:.3e}"
-              f"  vs the old sphere {c['relativeToOldSphere']*100:+.4f}%")
+              f"  the old sphere {c['oldSphereRelativeToFieldwork']*100:+.4f}%")

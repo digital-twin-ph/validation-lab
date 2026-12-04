@@ -137,5 +137,5 @@ if __name__ == "__main__":
     print(f"  on the sphere  {result['sphericalRadiusRangeMetres'][0]:.4f} to "
           f"{result['sphericalRadiusRangeMetres'][1]:.4f} m (stated {result['radiusMetres']})")
     print(f"  on WGS84       {result['ellipsoidalRadiusRangeMetres'][0]:.4f} to "
-          f"{result['ellipsoidalRadiusRangeMetres'][1]:.4f} m -- up to "
-          f"{result['ellipsoidalExcessAtWorstMetres']:.3f} m more than stated")
+          f"{result['ellipsoidalRadiusRangeMetres'][1]:.4f} m -- the worst vertex "
+          f"{result['worstVertexRadiusErrorMetres']:.1e} m from the stated radius")
