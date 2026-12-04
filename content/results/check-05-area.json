@@ -1,6 +1,6 @@
 {
  "check": "05-area",
- "ranAt": "2026-11-26T13:41:46.090794+00:00",
+ "ranAt": "2026-12-04T21:52:36.888934+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,88 +9,77 @@
  },
  "fixture": {
   "id": "measure-area-001",
-  "sha256": "a7278e78d702ade210e4a575c33b163f55b58eff7b026fefd29321bbfcff4da6",
+  "sha256": "2ce7b7581b230b9c7a665c502f9e3adffa2d7adf929b460f91c1c9f1c59a8e4e",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.214.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:measure_area",
-   "release": "0.3.0",
+   "release": "0.4.1",
    "label": "Calculate area",
    "implementation": "src/area-computation.ts#calculateArea"
   },
-  "declaredMethod": "Turf 7.3.5 spherical polygon area; mean Earth radius 6371008.8 m"
+  "declaredMethod": "Geodesic polygon area on the WGS84 ellipsoid (Karney, GeographicLib 2.2.0, in the Rust kernel)"
  },
- "criterion": "relative difference at most 1e-09 against an independent spherical area with parallel-and-meridian edges",
+ "criterion": "relative difference at most 1e-09 against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
  "reported": {
-  "edgeModel": "The widget's boundary follows parallels and meridians. A geodesic area uses great-circle edges; the difference is a modelling choice, not an error.",
-  "earthModel": "The widget declares a sphere of the stated radius. The WGS84 comparison quantifies that declared approximation."
+  "oldSphere": "The area the widget gave until 2026-12-02: a sphere of 6.37101e+06 m, edges along parallels and meridians."
  },
  "cases": [
   {
    "id": "equatorial-1deg",
-   "fieldworkSquareMetres": 12363718145.180046,
-   "referenceSquareMetres": 12363718145.179935,
-   "relativeDifference": 8.947649841585337e-15,
+   "fieldworkSquareMetres": 12308778361.469452,
+   "referenceSquareMetres": 12308778361.469452,
+   "relativeDifference": 0.0,
    "agrees": true,
    "context": {
-    "greatCircleEdgedSphereSquareMetres": 12364031909.465616,
-    "relativeToGreatCircleEdges": -2.5377181801830678e-05,
-    "wgs84EllipsoidalSquareMetres": 12308778361.469452,
-    "relativeToEllipsoidal": 0.004463463562117088
+    "oldSphereParallelEdgesSquareMetres": 12363718145.179935,
+    "relativeToOldSphere": -0.004443629583379182
    }
   },
   {
    "id": "gaborone-box",
-   "fieldworkSquareMetres": 368085352.34495085,
-   "referenceSquareMetres": 368085352.3449333,
-   "relativeDifference": 4.7769817779281896e-14,
+   "fieldworkSquareMetres": 367293400.35569763,
+   "referenceSquareMetres": 367293400.35569,
+   "relativeDifference": 2.0771934709040865e-14,
    "agrees": true,
    "context": {
-    "greatCircleEdgedSphereSquareMetres": 368085529.9789734,
-    "relativeToGreatCircleEdges": -4.825889856198389e-07,
-    "wgs84EllipsoidalSquareMetres": 367293400.35569,
-    "relativeToEllipsoidal": 0.0021561835537853916
+    "oldSphereParallelEdgesSquareMetres": 368085352.3449333,
+    "relativeToOldSphere": -0.0021515444290037935
    }
   },
   {
    "id": "high-latitude-box",
-   "fieldworkSquareMetres": 6088417933.464369,
-   "referenceSquareMetres": 6088417933.46465,
-   "relativeDifference": 4.6208050500854665e-14,
+   "fieldworkSquareMetres": 6122943163.071289,
+   "referenceSquareMetres": 6122943163.071411,
+   "relativeDifference": 1.993654183109658e-14,
    "agrees": true,
    "context": {
-    "greatCircleEdgedSphereSquareMetres": 6088221277.830688,
-    "relativeToGreatCircleEdges": 3.230099970190547e-05,
-    "wgs84EllipsoidalSquareMetres": 6122943163.071411,
-    "relativeToEllipsoidal": -0.005638665701695597
+    "oldSphereParallelEdgesSquareMetres": 6088417933.46465,
+    "relativeToOldSphere": 0.0056706405479940705
    }
   },
   {
    "id": "triangle-mid-latitude",
-   "fieldworkSquareMetres": 5669352012.500536,
-   "referenceSquareMetres": 5669352012.500518,
-   "relativeDifference": 3.196099302312831e-15,
+   "fieldworkSquareMetres": 5639313745.211975,
+   "referenceSquareMetres": 5639313745.211975,
+   "relativeDifference": 0.0,
    "agrees": true,
    "context": {
-    "greatCircleEdgedSphereSquareMetres": 5652436181.222961,
-    "relativeToGreatCircleEdges": 0.0029926620549503716,
-    "wgs84EllipsoidalSquareMetres": 5639313745.211975,
-    "relativeToEllipsoidal": 0.005326582035635927
+    "oldSphereParallelEdgesSquareMetres": 5669352012.500518,
+    "relativeToOldSphere": -0.00529835988704009
    }
   },
   {
    "id": "box-with-hole",
-   "fieldworkSquareMetres": 10885150337.605934,
-   "referenceSquareMetres": 10885150337.60581,
-   "relativeDifference": 1.1389614041847161e-14,
+   "fieldworkSquareMetres": 10859747750.086823,
+   "referenceSquareMetres": 10859747750.086937,
+   "relativeDifference": 1.0538082522942014e-14,
    "agrees": true,
    "context": {
-    "greatCircleEdgedSphereSquareMetres": 10885300623.421417,
-    "relativeToGreatCircleEdges": -1.3806308220806502e-05,
-    "wgs84EllipsoidalSquareMetres": 10859747750.086937,
-    "relativeToEllipsoidal": 0.0023391507890957995
+    "oldSphereParallelEdgesSquareMetres": 10885150337.60581,
+    "relativeToOldSphere": -0.002333691931771239
    }
   }
  ],

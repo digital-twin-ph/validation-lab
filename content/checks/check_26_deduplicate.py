@@ -10,7 +10,7 @@ no worked example exercises it, so every claim about it rested on this repositor
 **Genuinely independent, four ways.** The name comparison is recomputed by rapidfuzz (C++) and by
 jellyfish (Rust), which are separate implementations by separate authors; the normalisation is
 recomputed from the declared rule in plain Python; the distances are recomputed as WGS84
-geodesics by pyproj, where Fieldwork measures a great circle on a sphere; and the blocking,
+geodesics by pyproj, as Fieldwork measures them since 2026-12-02; and the blocking,
 scoring, classification and clustering are reimplemented here from `declaredParameters` alone.
 Fieldwork's intermediate values are in `output` and are the thing compared, never an input.
 
@@ -18,10 +18,11 @@ Criteria, fixed before running:
 
 1. **Name similarity** to within 1e-9 of rapidfuzz, with jellyfish carried as a third opinion.
 2. **Normalised names** exactly, in both the exact and the fuzzy mode.
-3. **Distances** to within 1% of the geodesic. The widget declares a spherical approximation
-   that experiment 101 audits at -0.11% to +0.56%, so an exact comparison would be measuring
-   the sphere, not the implementation. Every pair in the fixture is at least 10 m clear of both
-   distance thresholds, which is what lets the classes below be compared exactly anyway.
+3. **Distances** to within 1e-9 relative of the WGS84 geodesic. Until 2026-12-02 the widget
+   measured on a sphere, -0.11% to +0.56% from the geodesic (experiment 101), and this criterion
+   allowed 1%; with both on the ellipsoid it is tightened (2026-12-04, Fieldwork's earth-measure
+   standards audit). Every pair in the fixture is still at least 10 m clear of both distance
+   thresholds.
 4. **Blocked and compared counts** exactly, including that same-source pairs are neither.
 5. **Each pair's two agreements, score and class** exactly.
 6. **The cluster rule**: the merged count, the output record set, and every `mergedFrom`.
@@ -55,7 +56,7 @@ from pyproj import Geod
 ROOT = Path(__file__).resolve().parent.parent
 GEOD = Geod(ellps="WGS84")
 SIMILARITY_TOLERANCE = 1e-9
-DISTANCE_TOLERANCE = 0.01
+DISTANCE_TOLERANCE = 1e-9
 
 
 def normalise(value, mode: str) -> str:
@@ -269,7 +270,7 @@ def run(fixture_path: Path) -> dict:
         },
         "criterion": (
             "name similarity within 1e-9 of rapidfuzz; normalised names exact in both modes; "
-            "distances within 1% of a WGS84 geodesic; blocked and compared counts exact; each "
+            "distances within 1e-9 relative of a WGS84 geodesic; blocked and compared counts exact; each "
             "pair's two agreements, score and class exact; and the merged count, output record "
             "set and every mergedFrom exact"
         ),
