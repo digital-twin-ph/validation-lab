@@ -1,16 +1,16 @@
 {
  "check": "46-space-time-scan",
- "ranAt": "2026-11-26T13:43:27+00:00",
+ "ranAt": "2026-12-04T21:53:47+00:00",
  "fixture": {
   "id": "scan-hagelloch-001",
-  "sha256": "17a311a0ad82f5bb4c7eb38e58ad81f37834c7ecaeaee0e8ae13c99d3548e746",
+  "sha256": "76d02769dd7cdce4beab88789a9b259b8ea06e21a9d3b040a32c367f131a092e",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.214.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:space_time_scan",
-   "release": "0.8.0",
+   "release": "0.8.1",
    "label": "Space-time scan: Hagelloch 1861 by day of prodrome",
    "implementation": "src/space-time-scan.ts#spaceTimeScan"
   }
@@ -21,9 +21,9 @@
   "cases": 188,
   "places": 56,
   "bins": 87,
-  "circles": 1305,
+  "circles": 1294,
   "runs": 2838,
-  "windows": 3703590
+  "windows": 3672372
  },
  "mostLikely": {
   "places": 1,
@@ -44,21 +44,21 @@
   {
    "rank": 2,
    "fieldwork": 0.071,
-   "here": 0.064,
-   "allowed": 0.0357,
+   "here": 0.063,
+   "allowed": 0.0356,
    "within": true
   },
   {
    "rank": 3,
-   "fieldwork": 0.781,
+   "fieldwork": 0.779,
    "here": 0.802,
-   "allowed": 0.0565,
+   "allowed": 0.0566,
    "within": true
   },
   {
    "rank": 4,
    "fieldwork": 0.804,
-   "here": 0.838,
+   "here": 0.837,
    "allowed": 0.0535,
    "within": true
   },
@@ -212,8 +212,8 @@
    {
     "day": "1861-12-22",
     "fieldwork": 0.09074410163339383,
-    "here": 0.089,
-    "allowed": 0.0404,
+    "here": 0.088,
+    "allowed": 0.0403,
     "within": true
    },
    {
@@ -226,8 +226,8 @@
    {
     "day": "1861-12-24",
     "fieldwork": 0.09074410163339383,
-    "here": 0.079,
-    "allowed": 0.0394,
+    "here": 0.078,
+    "allowed": 0.0393,
     "within": true
    },
    {
@@ -268,15 +268,15 @@
    {
     "day": "1861-12-30",
     "fieldwork": 0.09074410163339383,
-    "here": 0.082,
-    "allowed": 0.0397,
+    "here": 0.081,
+    "allowed": 0.0396,
     "within": true
    },
    {
     "day": "1861-12-31",
     "fieldwork": 0.09074410163339383,
-    "here": 0.088,
-    "allowed": 0.0403,
+    "here": 0.087,
+    "allowed": 0.0402,
     "within": true
    },
    {
@@ -316,13 +316,13 @@
    }
   ],
   "differs": [],
-  "seconds": 31.6
+  "seconds": 32.7
  },
  "shuffles": {
   "replications": 999,
   "generator": "numpy default_rng (PCG64)",
   "seed": 46,
-  "seconds": 36.4
+  "seconds": 37.4
  },
  "notEstablished": [
   "That a cluster is an outbreak: both sides compute the same statistic; neither says what it means.",
@@ -333,6 +333,7 @@
  "environment": {
   "runtime": "CPython 3.13.3",
   "numpy": "2.5.3",
+  "pyproj": "3.8.0",
   "pyodide": false
  }
 }

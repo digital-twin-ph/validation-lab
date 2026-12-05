@@ -1,6 +1,6 @@
 {
  "check": "26-deduplicate",
- "ranAt": "2026-11-26T13:47:41.421650+00:00",
+ "ranAt": "2026-12-04T21:56:09.764561+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "deduplicate-facilities-001",
-  "sha256": "28d1a63349d5a53e5beffbd6b7adea9a36f371b53a450da6433e99572d0ed78c",
+  "sha256": "495a50ea66c82465c1fc1dd95ea8d6ad9e1623fec7f052f1b1fd64fd75631fc2",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.214.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:deduplicate_points",
-   "release": "0.4.0",
+   "release": "0.5.0",
    "label": "Deduplicate point records",
    "implementation": "src/deduplicate-points.ts#deduplicatePoints"
   },
@@ -29,7 +29,7 @@
    "reviewThreshold": 1
   }
  },
- "criterion": "name similarity within 1e-9 of rapidfuzz; normalised names exact in both modes; distances within 1% of a WGS84 geodesic; blocked and compared counts exact; each pair's two agreements, score and class exact; and the merged count, output record set and every mergedFrom exact",
+ "criterion": "name similarity within 1e-9 of rapidfuzz; normalised names exact in both modes; distances within 1e-9 relative of a WGS84 geodesic; blocked and compared counts exact; each pair's two agreements, score and class exact; and the merged count, output record set and every mergedFrom exact",
  "records": 14,
  "placedRecords": 13,
  "nameSimilarities": [
@@ -206,9 +206,9 @@
   {
    "key": "osm:osm-2|overture:ovt-1",
    "present": true,
-   "metresFieldwork": 1.9977556624198953,
+   "metresFieldwork": 2.000416309570153,
    "metresReference": 2.000416309570153,
-   "metresRelative": 0.001330046719539808,
+   "metresRelative": 0.0,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -221,9 +221,9 @@
   {
    "key": "osm:osm-1|overture:ovt-1",
    "present": true,
-   "metresFieldwork": 17.979800972482746,
+   "metresFieldwork": 18.003746796849327,
    "metresReference": 18.00374679684932,
-   "metresRelative": 0.00133004671953979,
+   "metresRelative": 3.9466381291501286e-16,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -236,9 +236,9 @@
   {
    "key": "osm:osm-3|overture:ovt-3",
    "present": true,
-   "metresFieldwork": 22.123571229636905,
+   "metresFieldwork": 22.01409830616899,
    "metresReference": 22.014098306208798,
-   "metresRelative": 0.0049728552087564765,
+   "metresRelative": 1.8083028528918772e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -251,9 +251,9 @@
   {
    "key": "osm:osm-1|overture:ovt-2",
    "present": true,
-   "metresFieldwork": 30.168506222106448,
+   "metresFieldwork": 30.019225056058477,
    "metresReference": 30.019225056039797,
-   "metresRelative": 0.004972852090217946,
+   "metresRelative": 6.222735093347997e-13,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -266,9 +266,9 @@
   {
    "key": "osm:osm-2|overture:ovt-2",
    "present": true,
-   "metresFieldwork": 36.18343605182042,
+   "metresFieldwork": 36.07381216452646,
    "metresReference": 36.07381216444455,
-   "metresRelative": 0.003038877257445047,
+   "metresRelative": 2.270660117789234e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -281,9 +281,9 @@
   {
    "key": "osm:osm-5|overture:ovt-7",
    "present": true,
-   "metresFieldwork": 11.986090332611736,
+   "metresFieldwork": 12.002056410652054,
    "metresReference": 12.00205641065205,
-   "metresRelative": 0.001330278536780094,
+   "metresRelative": 2.9600874693834975e-16,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -296,9 +296,9 @@
   {
    "key": "osm:osm-4|overture:ovt-5",
    "present": true,
-   "metresFieldwork": 15.084253110954464,
+   "metresFieldwork": 15.00962289262801,
    "metresReference": 15.009622892651905,
-   "metresRelative": 0.004972158117249902,
+   "metresRelative": 1.5918971460948683e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -311,9 +311,9 @@
   {
    "key": "osm:osm-3|overture:ovt-4",
    "present": true,
-   "metresFieldwork": 301.685062221262,
+   "metresFieldwork": 300.1922122439912,
    "metresReference": 300.19221224397063,
-   "metresRelative": 0.0049729803652538125,
+   "metresRelative": 6.854714009332465e-14,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -326,9 +326,9 @@
   {
    "key": "osm:osm-4|overture:ovt-6",
    "present": true,
-   "metresFieldwork": 351.9659059248386,
+   "metresFieldwork": 350.2245795792874,
    "metresReference": 350.2245795792438,
-   "metresRelative": 0.004972027799096136,
+   "metresRelative": 1.2448841345921243e-13,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -341,9 +341,9 @@
   {
    "key": "osm:osm-2|overture:ovt-3",
    "present": true,
-   "metresFieldwork": 380.21759788315467,
+   "metresFieldwork": 380.71592060275145,
    "metresReference": 380.7159206024931,
-   "metresRelative": 0.0013089095894645627,
+   "metresRelative": 6.785987260882639e-13,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -356,9 +356,9 @@
   {
    "key": "osm:osm-3|overture:ovt-1",
    "present": true,
-   "metresFieldwork": 381.571331735471,
+   "metresFieldwork": 382.07951534150317,
    "metresReference": 382.0795153414542,
-   "metresRelative": 0.0013300467195397005,
+   "metresRelative": 1.2809423607915065e-13,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -371,9 +371,9 @@
   {
    "key": "osm:osm-5|overture:ovt-5",
    "present": true,
-   "metresFieldwork": 399.8208682885389,
+   "metresFieldwork": 400.3498881813796,
    "metresReference": 400.34988818203107,
-   "metresRelative": 0.0013213938834712824,
+   "metresRelative": 1.6272826414965918e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -386,9 +386,9 @@
   {
    "key": "osm:osm-1|overture:ovt-3",
    "present": true,
-   "metresFieldwork": 400.16298636468866,
+   "metresFieldwork": 400.6882744664689,
    "metresReference": 400.6882744659434,
-   "metresRelative": 0.0013109644946681946,
+   "metresRelative": 1.3115367752365727e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -401,9 +401,9 @@
   {
    "key": "osm:osm-3|overture:ovt-2",
    "present": true,
-   "metresFieldwork": 400.6882198321917,
+   "metresFieldwork": 401.20764490111515,
    "metresReference": 401.2076448997689,
-   "metresRelative": 0.001294653963303704,
+   "metresRelative": 3.35542631351612e-12,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -416,9 +416,9 @@
   {
    "key": "osm:osm-4|overture:ovt-7",
    "present": true,
-   "metresFieldwork": 411.52243477210357,
+   "metresFieldwork": 412.0706034515744,
    "metresReference": 412.0706034515129,
-   "metresRelative": 0.0013302785367795467,
+   "metresRelative": 1.492573813619086e-13,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
@@ -431,9 +431,9 @@
   {
    "key": "osm:osm-2|overture:ovt-4",
    "present": true,
-   "metresFieldwork": 484.8626128633796,
+   "metresFieldwork": 484.33176264570517,
    "metresReference": 484.33176264566055,
-   "metresRelative": 0.0010960466743276704,
+   "metresRelative": 9.213123575044163e-14,
    "metresAgrees": true,
    "nameAgreesAgrees": true,
    "nearAgreesAgrees": true,
