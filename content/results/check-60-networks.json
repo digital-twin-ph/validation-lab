@@ -1,6 +1,6 @@
 {
  "check": "60-networks",
- "ranAt": "2026-12-04T22:59:32.795993+00:00",
+ "ranAt": "2026-12-05T01:07:03.542264+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -71,8 +71,8 @@
  "notEstablished": [
   "That a link from a shared group means contact: the data's question, not the step's.",
   "The layout: its positions mean nothing a reader can measure and are not compared.",
-  "Networks other than these five; the literature example's co-authorship network is owed.",
-  "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares two groups and no member is listed twice in a group; no group value is empty; no infector-case pair is repeated, so no weights are added; and no link table is undirected. The co-authorship check is to reach the first three."
+  "Networks other than these five; the literature example's co-authorship network is check 61.",
+  "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares two groups and no member is listed twice in a group; no group value is empty; no infector-case pair is repeated, so no weights are added; and no link table is undirected. Check 61, on the literature, reaches pairs sharing several groups and a member listed twice in a group."
  ],
  "agrees": true
 }

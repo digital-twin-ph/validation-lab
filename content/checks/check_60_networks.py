@@ -27,7 +27,8 @@ Criteria, fixed before running:
    numbers its groups is not compared: a number names a group and measures nothing.
 
 What this cannot establish: that a link from a shared group means contact, which is the data's question; the layout,
-whose positions mean nothing a reader can measure and are not compared; and networks other than these five.
+whose positions mean nothing a reader can measure and are not compared; and networks other than these five, the
+literature's being check 61.
 
 Design record: fieldwork/docs/experiments/241-shaping-data-as-networks.md
 """
@@ -166,11 +167,11 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "divergences": [d | {"case": r["name"]} for r in results for d in r["divergences"]],
         "notEstablished": ["That a link from a shared group means contact: the data's question, not the step's.",
                            "The layout: its positions mean nothing a reader can measure and are not compared.",
-                           "Networks other than these five; the literature example's co-authorship network is owed.",
+                           "Networks other than these five; the literature example's co-authorship network is check 61.",
                            "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares "
                            "two groups and no member is listed twice in a group; no group value is empty; no infector-case pair "
-                           "is repeated, so no weights are added; and no link table is undirected. The co-authorship check "
-                           "is to reach the first three."],
+                           "is repeated, so no weights are added; and no link table is undirected. Check 61, on the literature, "
+                           "reaches pairs sharing several groups and a member listed twice in a group."],
         "agrees": all(not r["divergences"] for r in results),
     }
 
