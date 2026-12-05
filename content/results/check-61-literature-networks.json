@@ -1,6 +1,6 @@
 {
  "check": "61-literature-networks",
- "ranAt": "2026-12-05T19:26:31.265561+00:00",
+ "ranAt": "2026-12-05T20:12:12.501071+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -32,6 +32,7 @@
    "links": 1253577,
    "components": 8347,
    "largest": 88167,
+   "partitionCompared": false,
    "agrees": true
   },
   {
@@ -40,6 +41,7 @@
    "links": 1253577,
    "components": 8347,
    "largest": 88167,
+   "partitionCompared": false,
    "agrees": true
   },
   {
@@ -80,7 +82,8 @@
   "The layout: its positions mean nothing a reader can measure and are not compared.",
   "Which line differs, where a digest does: a digest says whether all agree.",
   "A second identifier for institutions: every institution in the recording has a ROR, so none is compared by OpenAlex's ID.",
-  "Networks other than these."
+  "Networks other than these.",
+  "That Fieldwork's connected groups are the same partition as networkx's for coauthors-full, coauthors-fractional: their digests hold each node's group size, not its group, so only the sizes are compared."
  ],
  "agrees": true
 }

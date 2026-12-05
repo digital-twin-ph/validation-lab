@@ -2,7 +2,7 @@
 
 Check 60 compared Shape as a network with networkx on Hagelloch, where every child is in one household and one class.
 The literature reaches what Hagelloch could not: authors who share several works, groups of up to 139 members, and
-members compared by a second identifier or by name. This check reads the step's own networks for four settings:
+members compared by a second identifier or by name. This check reads the step's own five networks:
 
 - **coauthors**, full and fractional: the open-access epidemiology journals example, 191,818 authorships of 25,634
   works; an author is compared by ORCID, else by name. Its 1.25 million links are given as digests (below).
@@ -40,7 +40,8 @@ Criteria, fixed before running:
 2. **The small networks**: every link present both ways, once only, its weight to 1e-9 and its shared groups exactly;
    every node's groups, degree and group size exactly, its strength to 1e-9, and what it was compared by the same.
    Added after the review of 2026-12-05: where Fieldwork gives each node's connected group, the groups are the same
-   partition of the nodes. The fixture gives each node's group from 2026-12-05; before, only its size.
+   partition of the nodes. The fixture gives the small networks' nodes their group from 2026-12-05; the large
+   networks' digests hold each node's group size, not its group, so their partition is not compared.
 3. **How each member was compared**: the numbers of nodes compared by identifier, by second identifier and by name,
    and of rows left out, equal, as the step's receipt counts them.
 
@@ -177,8 +178,9 @@ def compare_large(case, rows):
         mine = digest(lines)
         if mine != case[what]:
             divergences.append({"digest": what, "fieldwork": case[what], "networkx": mine})
+    # A node line holds its group's size, not the group: the large networks' partition is not compared.
     return {"name": case["name"], **{k: counted[k] for k in ("nodes", "links", "components", "largest")},
-            "divergences": divergences}
+            "partitionCompared": False, "divergences": divergences}
 
 
 def compare_small(case, rows):
@@ -220,8 +222,8 @@ def compare_small(case, rows):
         divergences.append({"link": sorted(key), "what": "in networkx's links, not in Fieldwork's"})
     given = set()
     fw_groups = {}
-    # The partition is compared where Fieldwork's nodes give their component; network-literature-001 gives only its
-    # size, so there the partition is not established (said in the result) until the fixture is exported again.
+    # The partition is compared where Fieldwork's nodes give their component, as network-literature-001's small
+    # networks and its collision case do from 2026-12-05; a case without it is said in the result as not established.
     partitioned = any("component" in node for node in case["nodes"])
     for node in case["nodes"]:
         if "id" not in node:
@@ -310,7 +312,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                            "A second identifier for institutions: every institution in the recording has a ROR, so none is compared by OpenAlex's ID.",
                            "Networks other than these."]
                           + ([f"That Fieldwork's connected groups are the same partition as networkx's for {', '.join(unpartitioned)}: "
-                              "the fixture gives each node's group size, not its group, so only the sizes are compared."]
+                              "their digests hold each node's group size, not its group, so only the sizes are compared."]
                              if unpartitioned else [])
                           + ([] if from_fieldwork else
                              ["Fieldwork's ids where a name reads as an identifier: the fixture holds no such case, so the rule "
