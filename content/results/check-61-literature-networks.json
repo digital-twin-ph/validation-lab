@@ -1,0 +1,71 @@
+{
+ "check": "61-literature-networks",
+ "ranAt": "2026-12-05T01:02:00.524925+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "networkx": "3.6"
+ },
+ "fixture": {
+  "id": "network-literature-001",
+  "sha256": "4162c9d2d0e8b73f06be389ce986e4095dd8da23e4b5c84445c6c962417ef35a",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.214.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:shape_table_as_network",
+   "release": "0.1.0",
+   "label": "Shape as a network: co-authorship and institutions, from the literature",
+   "implementation": "src/network-shape.ts#shapeAsNetwork; kernel/src/graph.rs"
+  }
+ },
+ "criterion": {
+  "large": "nodes, links, connected groups, the largest and isolated nodes equal; the digests of the node lines and the link lines equal",
+  "small": "every link once, its weight to 1e-9 and its shared groups exactly; every node's groups, degree and group size exactly, its strength to 1e-9, what it was compared by the same",
+  "compared": "the nodes compared by identifier, by second identifier and by name, and the rows left out, equal"
+ },
+ "cases": [
+  {
+   "name": "coauthors-full",
+   "nodes": 130969,
+   "links": 1253577,
+   "components": 8347,
+   "largest": 88167,
+   "agrees": true
+  },
+  {
+   "name": "coauthors-fractional",
+   "nodes": 130969,
+   "links": 1253577,
+   "components": 8347,
+   "largest": 88167,
+   "agrees": true
+  },
+  {
+   "name": "authors-second-identifier",
+   "nodes": 49,
+   "links": 323,
+   "components": 5,
+   "largest": 19,
+   "agrees": true
+  },
+  {
+   "name": "institutions-second-identifier",
+   "nodes": 14,
+   "links": 26,
+   "components": 4,
+   "largest": 6,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "notEstablished": [
+  "That two authors sharing a name are one person, or one person under two names two: the source's question.",
+  "The layout: its positions mean nothing a reader can measure and are not compared.",
+  "Which line differs, where a digest does: a digest says whether all agree.",
+  "A second identifier for institutions: every institution in the recording has a ROR, so none is compared by OpenAlex's ID.",
+  "Networks other than these four."
+ ],
+ "agrees": true
+}
