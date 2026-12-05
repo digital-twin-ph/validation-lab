@@ -10,6 +10,9 @@ members compared by a second identifier or by name. This check reads the step's 
   works; an author is compared by ORCID, else by OpenAlex's author ID, else by name.
 - **institutions-second-identifier**: the same works' first institution of each author, compared by ROR, else by
   OpenAlex's institution ID, an authorship with neither left out; counted fractionally.
+- **collision**: rows made for the case, given with Fieldwork's network for them: an author whose identifier reads as
+  another's name ("Alice", and Alice with no identifier), and two authors sharing a name under different ORCIDs with a
+  third of that name and none.
 
 **Independent.** Each network is rebuilt here with networkx from the fixture's input rows, by the rules Fieldwork
 states, read as the specification and not as its code:
@@ -37,12 +40,12 @@ Criteria, fixed before running:
 2. **The small networks**: every link present both ways, once only, its weight to 1e-9 and its shared groups exactly;
    every node's groups, degree and group size exactly, its strength to 1e-9, and what it was compared by the same.
    Added after the review of 2026-12-05: where Fieldwork gives each node's connected group, the groups are the same
-   partition of the nodes (network-literature-001 gives only the size, so there this is not established).
+   partition of the nodes. The fixture gives each node's group from 2026-12-05; before, only its size.
 3. **How each member was compared**: the numbers of nodes compared by identifier, by second identifier and by name,
    and of rows left out, equal, as the step's receipt counts them.
 
 What this cannot establish: that two authors sharing a name are one person, or that one person under two names is
-two (the source's question, said by the step's counts); the layout; and networks other than these four.
+two (the source's question, said by the step's counts); the layout; and networks other than these five.
 
 Design record: fieldwork/docs/experiments/241-shaping-data-as-networks.md
 """
@@ -252,8 +255,8 @@ def compare_small(case, rows):
 
 def collision():
     """The rule for ids where a name reads as an identifier, on rows made here: Alice by her identifier and another
-    Alice by name only, in one group. Not compared with Fieldwork (the fixture holds no such case): it checks that the
-    two stay two nodes and are written as Fieldwork writes them."""
+    Alice by name only, in one group. Used only where the fixture holds no collision case of Fieldwork's own: it checks
+    that the two stay two nodes and are written as Fieldwork writes them."""
     declared = {"member": "orcid", "name": "author", "group": "work", "counting": "full"}
     rows = [{"work": "w1", "orcid": "Alice", "author": "Alice A."}, {"work": "w1", "orcid": "", "author": "Alice"},
             {"work": "w1", "orcid": "", "author": "Bob"}]
@@ -279,7 +282,11 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     small_rows = fixture["input"]["literature"]
     results = ([compare_large(case, large_rows) for case in fixture["output"]["large"]]
                + [compare_small(case, small_rows) for case in fixture["output"]["small"]])
-    collided = collision()
+    # Fieldwork's own network for the collision rows, where the fixture gives it; else the rule on rows made here.
+    from_fieldwork = "collision" in fixture["input"] and "collision" in fixture["output"]
+    if from_fieldwork:
+        results.append(compare_small(fixture["output"]["collision"], fixture["input"]["collision"]))
+    collided = [] if from_fieldwork else collision()
     unpartitioned = [r["name"] for r in results if r.get("partitionCompared") is False]
     return {
         "check": "61-literature-networks",
@@ -291,19 +298,23 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                       "small": "every link once, its weight to 1e-9 and its shared groups exactly; every node's groups, degree and group size exactly, its strength to 1e-9, what it was compared by the same; the connected groups the same partition where Fieldwork gives them",
                       "compared": "the nodes compared by identifier, by second identifier and by name, and the rows left out, equal"},
         "cases": [{k: v for k, v in r.items() if k != "divergences"} | {"agrees": not r["divergences"]} for r in results],
-        "collision": {"agrees": not collided, "what": "an identifier Alice and a name-only Alice in one group, on rows "
-                      "made here: two nodes, written Alice and Alice (author), as Fieldwork writes them"},
+        "collision": ({"agrees": all(not r["divergences"] for r in results if r["name"] == "collision"),
+                       "what": "Fieldwork's network for the fixture's collision rows, compared as the small networks are"}
+                      if from_fieldwork else
+                      {"agrees": not collided, "what": "an identifier Alice and a name-only Alice in one group, on rows "
+                       "made here: two nodes, written Alice and Alice (author), as Fieldwork writes them"}),
         "divergences": [d | {"case": r["name"]} for r in results for d in r["divergences"]] + collided,
         "notEstablished": ["That two authors sharing a name are one person, or one person under two names two: the source's question.",
                            "The layout: its positions mean nothing a reader can measure and are not compared.",
                            "Which line differs, where a digest does: a digest says whether all agree.",
                            "A second identifier for institutions: every institution in the recording has a ROR, so none is compared by OpenAlex's ID.",
-                           "Networks other than these four."]
+                           "Networks other than these."]
                           + ([f"That Fieldwork's connected groups are the same partition as networkx's for {', '.join(unpartitioned)}: "
                               "the fixture gives each node's group size, not its group, so only the sizes are compared."]
                              if unpartitioned else [])
-                          + ["Fieldwork's ids where a name reads as an identifier: the fixture holds no such case, so the rule "
-                             "is checked on three rows made here, not against Fieldwork."],
+                          + ([] if from_fieldwork else
+                             ["Fieldwork's ids where a name reads as an identifier: the fixture holds no such case, so the rule "
+                              "is checked on three rows made here, not against Fieldwork."]),
         "agrees": all(not r["divergences"] for r in results) and not collided,
     }
 
@@ -315,7 +326,7 @@ if __name__ == "__main__":
     for c in report["cases"]:
         print(f"  {c['name']}: {c['nodes']} nodes, {c['links']} links, {c['components']} groups, largest {c['largest']}",
               "agrees" if c["agrees"] else "DIVERGES")
-    print("  collision (rows made here):", "agrees" if report["collision"]["agrees"] else "DIVERGES")
+    print("  collision,", report["collision"]["what"] + ":", "agrees" if report["collision"]["agrees"] else "DIVERGES")
     for d in report["divergences"][:10]:
         print("  DIVERGES", d)
     print(f"Wrote {RESULT.relative_to(HERE.parent.parent)}")

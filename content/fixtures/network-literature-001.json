@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "network-literature-001",
-  "exportedAt": "2026-12-05T00:58:17.484Z",
+  "exportedAt": "2026-12-05T19:22:48.140Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.214.0"
+    "version": "0.216.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:shape_table_as_network",
@@ -223019,6 +223019,48 @@
         "openalex_institution": "",
         "institution": ""
       }
+    ],
+    "collision": [
+      {
+        "work": "w1",
+        "orcid": "Alice",
+        "author": "Alice A."
+      },
+      {
+        "work": "w1",
+        "orcid": "",
+        "author": "Alice"
+      },
+      {
+        "work": "w1",
+        "orcid": "",
+        "author": "Bob"
+      },
+      {
+        "work": "w2",
+        "orcid": "0000-0001-0000-0001",
+        "author": "J. Smith"
+      },
+      {
+        "work": "w2",
+        "orcid": "",
+        "author": "Bob"
+      },
+      {
+        "work": "w3",
+        "orcid": "0000-0002-0000-0002",
+        "author": "J. Smith"
+      },
+      {
+        "work": "w3",
+        "orcid": "",
+        "author": "J. Smith"
+      },
+      {
+        "work": "w4",
+        "orcid": "",
+        "author": "Carol"
+      }
     ]
   },
   "output": {
@@ -223127,6 +223169,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223136,6 +223179,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223145,6 +223189,7 @@
             "compared_by": "author",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223154,6 +223199,7 @@
             "compared_by": "author",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223163,6 +223209,7 @@
             "compared_by": "author",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223172,6 +223219,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223181,6 +223229,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223190,6 +223239,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223199,6 +223249,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223208,6 +223259,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223217,6 +223269,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223226,6 +223279,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223235,6 +223289,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223244,6 +223299,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223253,6 +223309,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223262,6 +223319,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223271,6 +223329,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223280,6 +223339,7 @@
             "compared_by": "author",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223289,6 +223349,7 @@
             "compared_by": "orcid",
             "degree": "18",
             "strength": "18",
+            "component": "1",
             "component_size": "19"
           },
           {
@@ -223298,6 +223359,7 @@
             "compared_by": "openalex_author",
             "degree": "0",
             "strength": "0",
+            "component": "2",
             "component_size": "1"
           },
           {
@@ -223307,6 +223369,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223316,6 +223379,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223325,6 +223389,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223334,6 +223399,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223343,6 +223409,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223352,6 +223419,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223361,6 +223429,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223370,6 +223439,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223379,6 +223449,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223388,6 +223459,7 @@
             "compared_by": "openalex_author",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223397,6 +223469,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223406,6 +223479,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223415,6 +223489,7 @@
             "compared_by": "orcid",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223424,6 +223499,7 @@
             "compared_by": "author",
             "degree": "13",
             "strength": "13",
+            "component": "3",
             "component_size": "14"
           },
           {
@@ -223433,6 +223509,7 @@
             "compared_by": "orcid",
             "degree": "3",
             "strength": "3",
+            "component": "4",
             "component_size": "4"
           },
           {
@@ -223442,6 +223519,7 @@
             "compared_by": "orcid",
             "degree": "3",
             "strength": "3",
+            "component": "4",
             "component_size": "4"
           },
           {
@@ -223451,6 +223529,7 @@
             "compared_by": "orcid",
             "degree": "3",
             "strength": "3",
+            "component": "4",
             "component_size": "4"
           },
           {
@@ -223460,6 +223539,7 @@
             "compared_by": "orcid",
             "degree": "3",
             "strength": "3",
+            "component": "4",
             "component_size": "4"
           },
           {
@@ -223469,6 +223549,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223478,6 +223559,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223487,6 +223569,7 @@
             "compared_by": "author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223496,6 +223579,7 @@
             "compared_by": "orcid",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223505,6 +223589,7 @@
             "compared_by": "orcid",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223514,6 +223599,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223523,6 +223609,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223532,6 +223619,7 @@
             "compared_by": "orcid",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223541,6 +223629,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223550,6 +223639,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           },
           {
@@ -223559,6 +223649,7 @@
             "compared_by": "openalex_author",
             "degree": "10",
             "strength": "10",
+            "component": "5",
             "component_size": "11"
           }
         ],
@@ -225538,6 +225629,7 @@
             "compared_by": "ror",
             "degree": "4",
             "strength": "1",
+            "component": "1",
             "component_size": "5"
           },
           {
@@ -225547,6 +225639,7 @@
             "compared_by": "ror",
             "degree": "4",
             "strength": "1",
+            "component": "1",
             "component_size": "5"
           },
           {
@@ -225556,6 +225649,7 @@
             "compared_by": "ror",
             "degree": "4",
             "strength": "1",
+            "component": "1",
             "component_size": "5"
           },
           {
@@ -225565,6 +225659,7 @@
             "compared_by": "ror",
             "degree": "4",
             "strength": "1",
+            "component": "1",
             "component_size": "5"
           },
           {
@@ -225574,6 +225669,7 @@
             "compared_by": "ror",
             "degree": "4",
             "strength": "1",
+            "component": "1",
             "component_size": "5"
           },
           {
@@ -225583,6 +225679,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225592,6 +225689,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225601,6 +225699,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225610,6 +225709,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225619,6 +225719,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225628,6 +225729,7 @@
             "compared_by": "ror",
             "degree": "5",
             "strength": "1",
+            "component": "2",
             "component_size": "6"
           },
           {
@@ -225637,6 +225739,7 @@
             "compared_by": "ror",
             "degree": "1",
             "strength": "1",
+            "component": "3",
             "component_size": "2"
           },
           {
@@ -225646,6 +225749,7 @@
             "compared_by": "ror",
             "degree": "1",
             "strength": "1",
+            "component": "3",
             "component_size": "2"
           },
           {
@@ -225655,6 +225759,7 @@
             "compared_by": "ror",
             "degree": "0",
             "strength": "0",
+            "component": "4",
             "component_size": "1"
           }
         ],
@@ -225817,12 +225922,142 @@
           }
         ]
       }
-    ]
+    ],
+    "collision": {
+      "name": "collision",
+      "declared": {
+        "shape": "membership",
+        "member": "orcid",
+        "name": "author",
+        "group": "work",
+        "counting": "full"
+      },
+      "counts": {
+        "rows": 8,
+        "nodes": 7,
+        "links": 5,
+        "groups": 4,
+        "components": 3,
+        "largest": 4,
+        "isolated": 1,
+        "rowsWithoutLink": 0,
+        "selfLinks": 0,
+        "byIdentifier": 3,
+        "bySecond": 0,
+        "byName": 4,
+        "leftOut": 0
+      },
+      "sentence": "7 nodes and 5 links from 8 rows: orcid linked when they share a work, counted fully (each shared group adds 1); 3 connected groups, the largest of 4 nodes, 1 node with no link; 4 groups; 3 nodes compared by orcid, 4 by author where orcid was empty; no positions, as asked.",
+      "nodes": [
+        {
+          "id": "Alice",
+          "name": "Alice A.",
+          "groups": "1",
+          "compared_by": "orcid",
+          "degree": "2",
+          "strength": "2",
+          "component": "1",
+          "component_size": "4"
+        },
+        {
+          "id": "Alice (author)",
+          "name": "Alice",
+          "groups": "1",
+          "compared_by": "author",
+          "degree": "2",
+          "strength": "2",
+          "component": "1",
+          "component_size": "4"
+        },
+        {
+          "id": "Bob",
+          "name": "Bob",
+          "groups": "2",
+          "compared_by": "author",
+          "degree": "3",
+          "strength": "3",
+          "component": "1",
+          "component_size": "4"
+        },
+        {
+          "id": "0000-0001-0000-0001",
+          "name": "J. Smith",
+          "groups": "1",
+          "compared_by": "orcid",
+          "degree": "1",
+          "strength": "1",
+          "component": "1",
+          "component_size": "4"
+        },
+        {
+          "id": "0000-0002-0000-0002",
+          "name": "J. Smith",
+          "groups": "1",
+          "compared_by": "orcid",
+          "degree": "1",
+          "strength": "1",
+          "component": "2",
+          "component_size": "2"
+        },
+        {
+          "id": "J. Smith",
+          "name": "J. Smith",
+          "groups": "1",
+          "compared_by": "author",
+          "degree": "1",
+          "strength": "1",
+          "component": "2",
+          "component_size": "2"
+        },
+        {
+          "id": "Carol",
+          "name": "Carol",
+          "groups": "1",
+          "compared_by": "author",
+          "degree": "0",
+          "strength": "0",
+          "component": "3",
+          "component_size": "1"
+        }
+      ],
+      "links": [
+        {
+          "source": "Alice",
+          "target": "Alice (author)",
+          "weight": "1",
+          "groups": "1"
+        },
+        {
+          "source": "Alice",
+          "target": "Bob",
+          "weight": "1",
+          "groups": "1"
+        },
+        {
+          "source": "Alice (author)",
+          "target": "Bob",
+          "weight": "1",
+          "groups": "1"
+        },
+        {
+          "source": "Bob",
+          "target": "0000-0001-0000-0001",
+          "weight": "1",
+          "groups": "1"
+        },
+        {
+          "source": "0000-0002-0000-0002",
+          "target": "J. Smith",
+          "weight": "1",
+          "groups": "1"
+        }
+      ]
+    }
   },
   "assets": {},
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "4162c9d2d0e8b73f06be389ce986e4095dd8da23e4b5c84445c6c962417ef35a"
+    "value": "3e3d8761c6d5601a238fabca8be4fde0a56b7f60b7fdbfb4e08cade492a1a06c"
   }
 }
