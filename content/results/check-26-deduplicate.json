@@ -1,6 +1,6 @@
 {
  "check": "26-deduplicate",
- "ranAt": "2026-12-04T21:56:09.764561+00:00",
+ "ranAt": "2026-12-05T21:29:54.883047+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "deduplicate-facilities-001",
-  "sha256": "495a50ea66c82465c1fc1dd95ea8d6ad9e1623fec7f052f1b1fd64fd75631fc2",
+  "sha256": "40d33ecd109baf73d438752d0b1c32d9556f445ad28e3d11c3b2bb484dea1126",
   "application": {
    "name": "Fieldwork",
-   "version": "0.214.0"
+   "version": "0.216.0"
   },
   "operation": {
-   "widget": "urn:fieldwork:widget:deduplicate_points",
-   "release": "0.5.0",
+   "widget": "urn:fieldwork:widget:deduplicate_records",
+   "release": "0.6.0",
    "label": "Deduplicate point records",
    "implementation": "src/deduplicate-points.ts#deduplicatePoints"
   },

@@ -1,4 +1,4 @@
-"""Check 26: Fieldwork Deduplicate point records against rapidfuzz, jellyfish and a geodesic.
+"""Check 26: Fieldwork Deduplicate records against rapidfuzz, jellyfish and a geodesic.
 
 Cross-source record linkage: two layers of health-facility records, a blocking distance, a name
 comparison, two binary contributions to a score, three classes from two thresholds, and a cluster
