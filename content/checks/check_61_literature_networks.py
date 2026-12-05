@@ -16,7 +16,8 @@ states, read as the specification and not as its code:
 
 - A member is its identifier where that is not empty; else its second identifier, where one is declared and not empty;
   else its name, unless members with no identifier are declared left out. The three are kept apart, so a name never
-  meets an identifier that happens to read the same.
+  meets an identifier that happens to read the same. As Fieldwork writes it, a node's id is its value; a node compared
+  by the second identifier or by name whose value is also an identifier node's is written "<value> (<column>)".
 - Two members are linked when they share a group: full counting is `bipartite.weighted_projected_graph`, fractional is
   `bipartite.collaboration_weighted_projected_graph` (Newman 2001). A member's groups are the distinct groups it is in.
 - Degree, strength (the weighted degree) and the size of each node's connected group are networkx's.
@@ -35,6 +36,8 @@ Criteria, fixed before running:
    the node lines' and the link lines' digests equal.
 2. **The small networks**: every link present both ways, once only, its weight to 1e-9 and its shared groups exactly;
    every node's groups, degree and group size exactly, its strength to 1e-9, and what it was compared by the same.
+   Added after the review of 2026-12-05: where Fieldwork gives each node's connected group, the groups are the same
+   partition of the nodes (network-literature-001 gives only the size, so there this is not established).
 3. **How each member was compared**: the numbers of nodes compared by identifier, by second identifier and by name,
    and of rows left out, equal, as the step's receipt counts them.
 
@@ -99,24 +102,40 @@ def rebuild(rows, declared):
             bip.add_node(("g", group), bipartite=1)
             bip.add_edge(("m", member), ("g", group))
     nodes = [("m", m) for m in members]
-    project = (bipartite.collaboration_weighted_projected_graph if declared.get("counting") == "fractional"
-               else bipartite.weighted_projected_graph)
-    graph = project(bip, nodes)
-    shared = bipartite.weighted_projected_graph(bip, nodes)
-    for a, b, d in shared.edges(data=True):
-        graph[a][b]["shared"] = d["weight"]
+    # Full counting's weight is the number of shared groups, so its one projection gives both; fractional needs a
+    # second, counted fully, for the shared groups.
+    if declared.get("counting") == "fractional":
+        graph = bipartite.collaboration_weighted_projected_graph(bip, nodes)
+        shared = bipartite.weighted_projected_graph(bip, nodes)
+        for a, b, d in shared.edges(data=True):
+            graph[a][b]["shared"] = d["weight"]
+        del shared
+    else:
+        graph = bipartite.weighted_projected_graph(bip, nodes)
+        for _, _, d in graph.edges(data=True):
+            d["shared"] = d["weight"]
     groups = {n: bip.degree(n) for n in nodes}
     return graph, groups
 
 
-def measures(graph, groups):
-    """Each node's measures and each link's, keyed by the member's value, as the step names them."""
+def ids_of(graph, declared):
+    """Each node's id as Fieldwork writes it: its value, except that a node compared by the second identifier or by
+    its name whose value is also an identifier node's is written "<value> (<column>)", so one id is one node."""
+    taken = {value for _, (how, value) in graph.nodes if how == declared["member"]}
+    return {n: f"{n[1][1]} ({n[1][0]})" if n[1][0] != declared["member"] and n[1][1] in taken else n[1][1]
+            for n in graph.nodes}
+
+
+def measures(graph, groups, declared):
+    """Each node's measures and each link's, keyed by the node's id as the step writes it (ids_of), and the connected
+    groups as sets of those ids."""
     components = list(nx.connected_components(graph))
     size = {n: len(c) for c in components for n in c}
-    nodes = {n[1][1]: {"compared_by": n[1][0], "groups": groups[n], "degree": graph.degree(n),
-                       "strength": graph.degree(n, weight="weight"), "component_size": size[n]} for n in graph.nodes}
-    links = {frozenset((a[1][1], b[1][1])): {"weight": d["weight"], "groups": d["shared"]} for a, b, d in graph.edges(data=True)}
-    return nodes, links, components
+    ids = ids_of(graph, declared)
+    nodes = {ids[n]: {"compared_by": n[1][0], "groups": groups[n], "degree": graph.degree(n),
+                      "strength": graph.degree(n, weight="weight"), "component_size": size[n]} for n in graph.nodes}
+    links = {frozenset((ids[a], ids[b])): {"weight": d["weight"], "groups": d["shared"]} for a, b, d in graph.edges(data=True)}
+    return nodes, links, [{ids[n] for n in c} for c in components]
 
 
 def counts_of(rows, declared, graph, components):
@@ -140,7 +159,7 @@ def digest(lines):
 def compare_large(case, rows):
     declared = case["declared"]
     graph, groups = rebuild(rows, declared)
-    nodes, links, components = measures(graph, groups)
+    nodes, links, components = measures(graph, groups, declared)
     divergences = []
     counted = counts_of(rows, declared, graph, components)
     for key, value in counted.items():
@@ -162,7 +181,7 @@ def compare_large(case, rows):
 def compare_small(case, rows):
     declared = case["declared"]
     graph, groups = rebuild(rows, declared)
-    nodes, links, components = measures(graph, groups)
+    nodes, links, components = measures(graph, groups, declared)
     divergences = []
 
     def close(a, b):
@@ -175,8 +194,15 @@ def compare_small(case, rows):
     for key, value in counted.items():
         if case["counts"].get(key) != value:
             divergences.append({"count": key, "fieldwork": case["counts"].get(key), "networkx": value})
+    if len(nodes) != graph.number_of_nodes():
+        divergences.append({"what": "two of networkx's nodes written with one id", "ids": len(nodes),
+                            "nodes": graph.number_of_nodes()})
     seen = set()
     for link in case["links"]:
+        missing = [k for k in ("source", "target", "weight", "groups") if k not in link]
+        if "source" in missing or "target" in missing:
+            divergences.append({"link": link, "what": "a link without its two ends", "missing": missing})
+            continue
         key = frozenset((link["source"], link["target"]))
         if key in seen:
             divergences.append({"link": sorted(key), "what": "given more than once by Fieldwork"})
@@ -184,29 +210,62 @@ def compare_small(case, rows):
         want = links.get(key)
         if want is None:
             divergences.append({"link": sorted(key), "what": "in Fieldwork's links, not in networkx's"})
-        elif not close(link["weight"], want["weight"]) or not same(link["groups"], want["groups"]):
-            divergences.append({"link": sorted(key), "fieldwork": [link["weight"], link["groups"]],
+        elif missing or not close(link["weight"], want["weight"]) or not same(link["groups"], want["groups"]):
+            divergences.append({"link": sorted(key), "fieldwork": [link.get("weight"), link.get("groups")],
                                 "networkx": [want["weight"], want["groups"]]})
     for key in set(links) - seen:
         divergences.append({"link": sorted(key), "what": "in networkx's links, not in Fieldwork's"})
     given = set()
+    fw_groups = {}
+    # The partition is compared where Fieldwork's nodes give their component; network-literature-001 gives only its
+    # size, so there the partition is not established (said in the result) until the fixture is exported again.
+    partitioned = any("component" in node for node in case["nodes"])
     for node in case["nodes"]:
+        if "id" not in node:
+            divergences.append({"node": node, "what": "a node without its id"})
+            continue
         n = node["id"]
         if n in given:
             divergences.append({"node": n, "what": "given more than once by Fieldwork"})
         given.add(n)
+        if "component" in node:
+            fw_groups.setdefault(node["component"], set()).add(n)
+        elif partitioned:
+            divergences.append({"node": n, "measure": "component", "fieldwork": None})
         want = nodes.get(n)
         if want is None:
             divergences.append({"node": n, "what": "in Fieldwork's nodes, not in networkx's"})
             continue
         for k, v in want.items():
-            ok = node.get(k) == v if k == "compared_by" else close(node[k], v) if k == "strength" else same(node[k], v)
+            ok = k in node and (node[k] == v if k == "compared_by" else close(node[k], v) if k == "strength"
+                                else same(node[k], v))
             if not ok:
                 divergences.append({"node": n, "measure": k, "fieldwork": node.get(k), "networkx": v})
     for n in set(nodes) - given:
         divergences.append({"node": n, "what": "in networkx's nodes, not in Fieldwork's"})
+    if partitioned and sorted(map(sorted, fw_groups.values())) != sorted(map(sorted, components)):
+        divergences.append({"what": "connected groups are not the same partition",
+                            "fieldwork": len(fw_groups), "networkx": len(components)})
     return {"name": case["name"], **{k: counted[k] for k in ("nodes", "links", "components", "largest")},
-            "divergences": divergences}
+            "partitionCompared": partitioned, "divergences": divergences}
+
+
+def collision():
+    """The rule for ids where a name reads as an identifier, on rows made here: Alice by her identifier and another
+    Alice by name only, in one group. Not compared with Fieldwork (the fixture holds no such case): it checks that the
+    two stay two nodes and are written as Fieldwork writes them."""
+    declared = {"member": "orcid", "name": "author", "group": "work", "counting": "full"}
+    rows = [{"work": "w1", "orcid": "Alice", "author": "Alice A."}, {"work": "w1", "orcid": "", "author": "Alice"},
+            {"work": "w1", "orcid": "", "author": "Bob"}]
+    graph, groups = rebuild(rows, declared)
+    nodes, links, _ = measures(graph, groups, declared)
+    want_nodes = {"Alice": "orcid", "Alice (author)": "author", "Bob": "author"}
+    want_links = {frozenset(("Alice", "Alice (author)")), frozenset(("Alice", "Bob")), frozenset(("Alice (author)", "Bob"))}
+    got_nodes = {n: m["compared_by"] for n, m in nodes.items()}
+    if got_nodes == want_nodes and set(links) == want_links and graph.number_of_nodes() == 3:
+        return []
+    return [{"case": "collision", "want": [want_nodes, sorted(map(sorted, want_links))],
+             "networkx": [got_nodes, sorted(map(sorted, links))]}]
 
 
 def coauthor_rows(compact):
@@ -220,6 +279,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     small_rows = fixture["input"]["literature"]
     results = ([compare_large(case, large_rows) for case in fixture["output"]["large"]]
                + [compare_small(case, small_rows) for case in fixture["output"]["small"]])
+    collided = collision()
+    unpartitioned = [r["name"] for r in results if r.get("partitionCompared") is False]
     return {
         "check": "61-literature-networks",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -227,16 +288,23 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                         "isPyodide": sys.platform == "emscripten", "networkx": nx.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest_, "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": {"large": "nodes, links, connected groups, the largest and isolated nodes equal; the digests of the node lines and the link lines equal",
-                      "small": "every link once, its weight to 1e-9 and its shared groups exactly; every node's groups, degree and group size exactly, its strength to 1e-9, what it was compared by the same",
+                      "small": "every link once, its weight to 1e-9 and its shared groups exactly; every node's groups, degree and group size exactly, its strength to 1e-9, what it was compared by the same; the connected groups the same partition where Fieldwork gives them",
                       "compared": "the nodes compared by identifier, by second identifier and by name, and the rows left out, equal"},
         "cases": [{k: v for k, v in r.items() if k != "divergences"} | {"agrees": not r["divergences"]} for r in results],
-        "divergences": [d | {"case": r["name"]} for r in results for d in r["divergences"]],
+        "collision": {"agrees": not collided, "what": "an identifier Alice and a name-only Alice in one group, on rows "
+                      "made here: two nodes, written Alice and Alice (author), as Fieldwork writes them"},
+        "divergences": [d | {"case": r["name"]} for r in results for d in r["divergences"]] + collided,
         "notEstablished": ["That two authors sharing a name are one person, or one person under two names two: the source's question.",
                            "The layout: its positions mean nothing a reader can measure and are not compared.",
                            "Which line differs, where a digest does: a digest says whether all agree.",
                            "A second identifier for institutions: every institution in the recording has a ROR, so none is compared by OpenAlex's ID.",
-                           "Networks other than these four."],
-        "agrees": all(not r["divergences"] for r in results),
+                           "Networks other than these four."]
+                          + ([f"That Fieldwork's connected groups are the same partition as networkx's for {', '.join(unpartitioned)}: "
+                              "the fixture gives each node's group size, not its group, so only the sizes are compared."]
+                             if unpartitioned else [])
+                          + ["Fieldwork's ids where a name reads as an identifier: the fixture holds no such case, so the rule "
+                             "is checked on three rows made here, not against Fieldwork."],
+        "agrees": all(not r["divergences"] for r in results) and not collided,
     }
 
 
@@ -247,6 +315,7 @@ if __name__ == "__main__":
     for c in report["cases"]:
         print(f"  {c['name']}: {c['nodes']} nodes, {c['links']} links, {c['components']} groups, largest {c['largest']}",
               "agrees" if c["agrees"] else "DIVERGES")
+    print("  collision (rows made here):", "agrees" if report["collision"]["agrees"] else "DIVERGES")
     for d in report["divergences"][:10]:
         print("  DIVERGES", d)
     print(f"Wrote {RESULT.relative_to(HERE.parent.parent)}")
