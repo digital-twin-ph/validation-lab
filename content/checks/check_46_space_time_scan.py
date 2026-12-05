@@ -30,6 +30,11 @@ Design record: fieldwork/docs/experiments/200-operational-epidemiology.md
 scored at least as high as that day's most likely cluster (Besag and Clifford 1991), and reports that day's p-value as
 the share of the shuffles run that scored as high. The criterion above is unchanged and still met: each day's p-value,
 however Fieldwork estimated it, lies within the stated Monte Carlo tolerance of this check's own, from every shuffle.
+
+**Distances on the WGS84 ellipsoid, 2026-12-04.** Fieldwork has measured the distance between places along the geodesic
+on the WGS84 ellipsoid since 2026-12-02 (Karney's method, in its kernel), where it had used a haversine on a 6,371.0088
+km sphere, as SaTScan does. This check now measures with pyproj's Geod, which is GeographicLib, so the circles are built
+from the same distances (fieldwork/docs/audits/earth-measure-standards.md).
 """
 from __future__ import annotations
 
@@ -42,21 +47,23 @@ import time
 from datetime import date, datetime, timezone
 
 import numpy as np
+import pyproj
 
 from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "scan-hagelloch-001.json"
 RESULT = HERE.parent / "results" / "check-46-space-time-scan.json"
-EARTH_KM = 6371.0088
+WGS84 = pyproj.Geod(ellps="WGS84")
 NUMPY_SEED = 46
 REPLAY_P_CHECKED = 0.1
 
 
-def haversine(a, b):
-    lon1, lat1, lon2, lat2 = map(np.radians, (a[0], a[1], b[:, 0], b[:, 1]))
-    h = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
-    return 2 * EARTH_KM * np.arcsin(np.minimum(1, np.sqrt(h)))
+def geodesic_km(a, b):
+    """The geodesic from a to each of b on the WGS84 ellipsoid, in km (GeographicLib through pyproj)."""
+    n = len(b)
+    _, _, metres = WGS84.inv(np.full(n, a[0]), np.full(n, a[1]), b[:, 0], b[:, 1])
+    return np.asarray(metres) / 1000
 
 
 class Scan:
@@ -80,7 +87,7 @@ class Scan:
         cap = self.n * case_share
         seen, self.members = set(), []
         for centre in range(self.places):
-            d = haversine(self.coords[centre], self.coords)
+            d = geodesic_km(self.coords[centre], self.coords)
             ranked = sorted(range(self.places), key=lambda p: (d[p], p))
             taken, held, k = [], 0, 0
             while k < self.places:
@@ -284,7 +291,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "minutes in a browser; its clusters and scores are checked on every day.",
         ],
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()}",
-                        "numpy": np.__version__, "pyodide": "pyodide" in sys.modules},
+                        "numpy": np.__version__, "pyproj": pyproj.__version__, "pyodide": "pyodide" in sys.modules},
     }
 
 

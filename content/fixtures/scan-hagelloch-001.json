@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "scan-hagelloch-001",
-  "exportedAt": "2026-11-26T13:41:24.418Z",
+  "exportedAt": "2026-12-04T21:52:28.390Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.214.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:space_time_scan",
-    "release": "0.8.0",
+    "release": "0.8.1",
     "label": "Space-time scan: Hagelloch 1861 by day of prodrome",
     "implementation": "src/space-time-scan.ts#spaceTimeScan"
   },
@@ -24,6 +24,7 @@
     "model": "Retrospective space-time permutation (Kulldorff and others, 2005), scanning for high.",
     "circles": "Around each place, places joined in order of distance, places at the same distance together, while the circle holds at most maxCaseShare of all cases. Each distinct set of places once.",
     "tieKm": 0.0001,
+    "distanceRule": "The geodesic on the WGS84 ellipsoid between places, in km (since 2026-12-02; a haversine on a 6371.0088 km sphere before).",
     "runs": "Consecutive days, at most floor(maxTimeShare x days in the study period) long.",
     "expected": "The circle's cases over the period times the run's cases everywhere, over all cases.",
     "score": "c ln(c/e) + (n-c) ln((n-c)/(n-e)) where c > e, else 0.",
@@ -2316,9 +2317,9 @@
       "cases": 188,
       "places": 56,
       "bins": 87,
-      "circles": 1305,
+      "circles": 1294,
       "runs": 2838,
-      "windows": 3703590
+      "windows": 3672372
     },
     "excluded": {
       "noDate": 0,
@@ -2376,7 +2377,7 @@
         "start": "1861-11-27",
         "end": "1861-11-27",
         "places": [[9.0123984,48.5410898],[9.0123646,48.540865],[9.0127708,48.5411797],[9.0121276,48.5412922]],
-        "radiusKm": 0.03006614157492478,
+        "radiusKm": 0.030106787043292067,
         "caseIds": [
           "case-4",
           "case-41",
@@ -2385,15 +2386,15 @@
         "observed": 3,
         "expected": 0.23936170212765956,
         "llr": 4.844931975191844,
-        "pValue": 0.781,
-        "exceedances": 780
+        "pValue": 0.779,
+        "exceedances": 778
       },
       {
         "rank": 4,
         "start": "1861-12-03",
         "end": "1861-12-15",
         "places": [[9.0136849,48.5421015],[9.0133802,48.542124],[9.0136849,48.5418767],[9.0133802,48.5419891],[9.0132787,48.5422589],[9.0136849,48.5417868],[9.0134818,48.5423938],[9.0133464,48.5424387],[9.0135834,48.5416968],[9.0133125,48.5417193],[9.0131433,48.5423938],[9.012974,48.5420341],[9.012974,48.5421914]],
-        "radiusKm": 0.05328175094269669,
+        "radiusKm": 0.05343639769793866,
         "caseIds": [
           "case-100",
           "case-101",
@@ -2529,6 +2530,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "17a311a0ad82f5bb4c7eb38e58ad81f37834c7ecaeaee0e8ae13c99d3548e746"
+    "value": "76d02769dd7cdce4beab88789a9b259b8ea06e21a9d3b040a32c367f131a092e"
   }
 }

@@ -1,15 +1,17 @@
-"""Check 05: Fieldwork Calculate area against independent spherical and geodesic areas.
+"""Check 05: Fieldwork Calculate area against GeographicLib's geodesic area on the WGS84 ellipsoid.
 
-Three different questions are kept apart, because collapsing them would turn a
-methodological statement into a false failure:
+**Moved to the ellipsoid, 2026-12-04.** Until 2026-12-02 the widget measured on a sphere of
+6,371,008.8 m with edges along parallels and meridians, and this check held it to a closed-form
+spherical area. Since then it measures a geodesic polygon area on the WGS84 ellipsoid (Karney's
+method, in Fieldwork's kernel), so the reference is pyproj's Geod, which is GeographicLib
+(fieldwork/docs/audits/earth-measure-standards.md).
 
-1. Implementation. Does the widget compute the spherical formula it declares? Checked
-   against an independent closed-form expression of the same quantity, where the polygon
-   boundary follows parallels and meridians. Criterion stated before running.
-2. Edge model. How far is that from a geodesic polygon area on the same sphere, whose
-   edges are great circles? Reported, never failed: it is a modelling difference.
-3. Earth model. How far is it from a WGS84 ellipsoidal geodesic area? Reported. This is
-   the approximation the widget already declares when it says "spherical".
+Criterion, stated before running: each case within 1e-9 relative of GeographicLib's area, holes
+subtracted. Same method on the same ellipsoid, so agreement should be near machine precision.
+
+Reported, never failed: the old spherical area with parallel-and-meridian edges, to show how far
+the move went. What this cannot establish: that a polygon's edges are geodesics on the ground. A
+boundary drawn along a parallel is not a geodesic, and the area of the same corners differs.
 
 Independent by construction: nothing here imports Fieldwork code.
 Design record: fieldwork/docs/experiments/57-parity-evidence.md
@@ -26,8 +28,9 @@ from .fixtures import load_fixture, verified_asset
 
 import pyproj
 
-RELATIVE_TOLERANCE = 1e-9  # Stated before running: same formula, so agreement should be near machine precision.
+RELATIVE_TOLERANCE = 1e-9  # Stated before running: the same method on the same ellipsoid.
 ROOT = Path(__file__).resolve().parent.parent
+OLD_SPHERE_M = 6371008.8  # the sphere the widget measured on until 2026-12-02, reported for comparison
 
 
 
@@ -55,7 +58,7 @@ def polygon_area_parallels(geometry, radius):
 
 
 def geodesic_area(geometry, geod):
-    """Great-circle-edged polygon area, holes subtracted, using GeographicLib via pyproj."""
+    """Geodesic-edged polygon area on the WGS84 ellipsoid, holes subtracted, using GeographicLib via pyproj."""
     rings = geometry["coordinates"]
     def one(ring):
         lons = [p[0] for p in ring]
@@ -68,23 +71,21 @@ def geodesic_area(geometry, geod):
 def run(fixture_path: Path) -> dict:
     fixture, digest = load_fixture(fixture_path)
     declared = fixture["declaredParameters"]
-    if declared["model"] != "sphere":
-        raise SystemExit(f"This check covers the spherical model only, not {declared['model']}.")
-    radius = declared["earthRadiusM"]
-    sphere = pyproj.Geod(a=radius, f=0)
+    if declared["model"] != "wgs84-ellipsoid":
+        raise SystemExit(f"This check covers the WGS84 ellipsoid, not {declared['model']}.")
+    radius = OLD_SPHERE_M
     wgs84 = pyproj.Geod(ellps="WGS84")
 
     geometries = {case["id"]: case["geometry"] for case in fixture["input"]["cases"]}
     cases, agrees = [], True
     for reported in fixture["output"]:
         geometry = geometries[reported["id"]]
-        reference = polygon_area_parallels(geometry, radius)
+        reference = geodesic_area(geometry, wgs84)
         fieldwork = reported["squareMetres"]
         relative = abs(fieldwork - reference) / reference
         case_agrees = relative <= RELATIVE_TOLERANCE
         agrees &= case_agrees
-        great_circle = geodesic_area(geometry, sphere)
-        ellipsoidal = geodesic_area(geometry, wgs84)
+        old_sphere = polygon_area_parallels(geometry, radius)
         cases.append({
             "id": reported["id"],
             "fieldworkSquareMetres": fieldwork,
@@ -92,10 +93,8 @@ def run(fixture_path: Path) -> dict:
             "relativeDifference": relative,
             "agrees": case_agrees,
             "context": {
-                "greatCircleEdgedSphereSquareMetres": great_circle,
-                "relativeToGreatCircleEdges": (fieldwork - great_circle) / great_circle,
-                "wgs84EllipsoidalSquareMetres": ellipsoidal,
-                "relativeToEllipsoidal": (fieldwork - ellipsoidal) / ellipsoidal,
+                "oldSphereParallelEdgesSquareMetres": old_sphere,
+                "oldSphereRelativeToFieldwork": (old_sphere - fieldwork) / fieldwork,
             },
         })
 
@@ -115,10 +114,9 @@ def run(fixture_path: Path) -> dict:
             "operation": fixture["operation"],
             "declaredMethod": declared["method"],
         },
-        "criterion": f"relative difference at most {RELATIVE_TOLERANCE:g} against an independent spherical area with parallel-and-meridian edges",
+        "criterion": f"relative difference at most {RELATIVE_TOLERANCE:g} against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
         "reported": {
-            "edgeModel": "The widget's boundary follows parallels and meridians. A geodesic area uses great-circle edges; the difference is a modelling choice, not an error.",
-            "earthModel": "The widget declares a sphere of the stated radius. The WGS84 comparison quantifies that declared approximation.",
+            "oldSphere": f"The area the widget gave until 2026-12-02: a sphere of {OLD_SPHERE_M:,.1f} m, edges along parallels and meridians.",
         },
         "cases": cases,
         "agrees": bool(agrees),
@@ -133,5 +131,4 @@ if __name__ == "__main__":
     for case in result["cases"]:
         c = case["context"]
         print(f"  {case['id']:<24} rel {case['relativeDifference']:.3e}"
-              f"  vs great-circle edges {c['relativeToGreatCircleEdges']*100:+.4f}%"
-              f"  vs WGS84 {c['relativeToEllipsoidal']*100:+.4f}%")
+              f"  the old sphere {c['oldSphereRelativeToFieldwork']*100:+.4f}%")

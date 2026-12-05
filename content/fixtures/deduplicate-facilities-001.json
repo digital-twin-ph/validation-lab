@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "deduplicate-facilities-001",
-  "exportedAt": "2026-11-26T13:41:12.790Z",
+  "exportedAt": "2026-12-04T21:52:24.925Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.214.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:deduplicate_points",
-    "release": "0.4.0",
+    "release": "0.5.0",
     "label": "Deduplicate point records",
     "implementation": "src/deduplicate-points.ts#deduplicatePoints"
   },
@@ -20,7 +20,7 @@
     "nearDistanceM": 50,
     "matchThreshold": 2,
     "reviewThreshold": 1,
-    "distanceRule": "Great-circle (haversine) on a sphere of radius 6371.0088 km, in metres. A geodesic will differ by up to about 0.56%; every pair here is at least 10 m clear of both distance thresholds so no classification turns on that difference.",
+    "distanceRule": "The geodesic on the WGS84 ellipsoid, in metres (since 2026-12-02; a haversine on a 6371.0088 km sphere before). Every pair here is at least 10 m clear of both distance thresholds.",
     "blockingRule": "Only pairs within blockDistanceM are compared. Every other pair is counted as blocked and never compared.",
     "sourceRule": "Cross-source only. Two records from the same layer are neither compared nor counted as blocked.",
     "normalisationRule": "NFKC, trimmed, lower case. Fuzzy comparison also replaces every run of characters that are neither letters nor numbers with one space, so punctuation and spacing stop being a disagreement.",
@@ -169,7 +169,7 @@
           "id": "ovt-1",
           "name": "Ospital ng Maynila Med Ctr"
         },
-        "metres": 1.9977556624198953,
+        "metres": 2.000416309570153,
         "nameSimilarity": 0.9256410256410257,
         "nameAgrees": true,
         "nearAgrees": true,
@@ -188,7 +188,7 @@
           "id": "ovt-1",
           "name": "Ospital ng Maynila Med Ctr"
         },
-        "metres": 17.979800972482746,
+        "metres": 18.003746796849327,
         "nameSimilarity": 0.9498834498834499,
         "nameAgrees": true,
         "nearAgrees": true,
@@ -207,7 +207,7 @@
           "id": "ovt-3",
           "name": "St Marys Clinic"
         },
-        "metres": 22.123571229636905,
+        "metres": 22.01409830616899,
         "nameSimilarity": 0.9741666666666667,
         "nameAgrees": true,
         "nearAgrees": true,
@@ -226,7 +226,7 @@
           "id": "ovt-2",
           "name": "Ospital ng Maynila Medical Center"
         },
-        "metres": 30.168506222106448,
+        "metres": 30.019225056058477,
         "nameSimilarity": 1,
         "nameAgrees": true,
         "nearAgrees": true,
@@ -245,7 +245,7 @@
           "id": "ovt-2",
           "name": "Ospital ng Maynila Medical Center"
         },
-        "metres": 36.18343605182042,
+        "metres": 36.07381216452646,
         "nameSimilarity": 0.9692307692307692,
         "nameAgrees": true,
         "nearAgrees": true,
@@ -264,7 +264,7 @@
           "id": "ovt-7",
           "name": "Health Center"
         },
-        "metres": 11.986090332611736,
+        "metres": 12.002056410652054,
         "nameSimilarity": null,
         "nameAgrees": false,
         "nearAgrees": true,
@@ -283,7 +283,7 @@
           "id": "ovt-5",
           "name": "Rizal Memorial Coliseum"
         },
-        "metres": 15.084253110954464,
+        "metres": 15.00962289262801,
         "nameSimilarity": 0.5036994660564454,
         "nameAgrees": false,
         "nearAgrees": true,
@@ -302,7 +302,7 @@
           "id": "ovt-4",
           "name": "St. Mary's Clinic"
         },
-        "metres": 301.685062221262,
+        "metres": 300.1922122439912,
         "nameSimilarity": 1,
         "nameAgrees": true,
         "nearAgrees": false,
@@ -321,7 +321,7 @@
           "id": "ovt-6",
           "name": "Manila Doctors Hospital"
         },
-        "metres": 351.9659059248386,
+        "metres": 350.2245795792874,
         "nameSimilarity": 0.464626239511823,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -340,7 +340,7 @@
           "id": "ovt-3",
           "name": "St Marys Clinic"
         },
-        "metres": 380.21759788315467,
+        "metres": 380.71592060275145,
         "nameSimilarity": 0.5923076923076923,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -359,7 +359,7 @@
           "id": "ovt-1",
           "name": "Ospital ng Maynila Med Ctr"
         },
-        "metres": 381.571331735471,
+        "metres": 382.07951534150317,
         "nameSimilarity": 0.6426282051282052,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -378,7 +378,7 @@
           "id": "ovt-5",
           "name": "Rizal Memorial Coliseum"
         },
-        "metres": 399.8208682885389,
+        "metres": 400.3498881813796,
         "nameSimilarity": null,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -397,7 +397,7 @@
           "id": "ovt-3",
           "name": "St Marys Clinic"
         },
-        "metres": 400.16298636468866,
+        "metres": 400.6882744664689,
         "nameSimilarity": 0.6125097125097125,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -416,7 +416,7 @@
           "id": "ovt-2",
           "name": "Ospital ng Maynila Medical Center"
         },
-        "metres": 400.6882198321917,
+        "metres": 401.20764490111515,
         "nameSimilarity": 0.6473665223665224,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -435,7 +435,7 @@
           "id": "ovt-7",
           "name": "Health Center"
         },
-        "metres": 411.52243477210357,
+        "metres": 412.0706034515744,
         "nameSimilarity": 0.41592442645074224,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -454,7 +454,7 @@
           "id": "ovt-4",
           "name": "St. Mary's Clinic"
         },
-        "metres": 484.8626128633796,
+        "metres": 484.33176264570517,
         "nameSimilarity": 0.6256105006105006,
         "nameAgrees": false,
         "nearAgrees": false,
@@ -629,6 +629,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "28d1a63349d5a53e5beffbd6b7adea9a36f371b53a450da6433e99572d0ed78c"
+    "value": "495a50ea66c82465c1fc1dd95ea8d6ad9e1623fec7f052f1b1fd64fd75631fc2"
   }
 }
