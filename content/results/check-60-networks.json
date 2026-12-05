@@ -1,0 +1,78 @@
+{
+ "check": "60-networks",
+ "ranAt": "2026-12-04T22:59:32.795993+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "networkx": "3.6"
+ },
+ "fixture": {
+  "id": "network-hagelloch-001",
+  "sha256": "c32f1e642fb8f62935f03ea1319ab4d76e5209d4b31900006804b7fe36b3aa77",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.214.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:shape_table_as_network",
+   "release": "0.1.0",
+   "label": "Shape as a network: infections, households and classes, Hagelloch 1861",
+   "implementation": "src/network-shape.ts#shapeAsNetwork; kernel/src/graph.rs"
+  }
+ },
+ "criterion": {
+  "links": "every link present both ways and once only, the same weight to 1e-9; a membership link's shared groups equal",
+  "nodes": "degree, in and out degree and groups exactly equal for every node, strength to 1e-9",
+  "components": "the same partition into connected groups, each node's group size exactly equal; the groups' numbering not compared"
+ },
+ "cases": [
+  {
+   "name": "infections",
+   "nodes": 188,
+   "links": 184,
+   "components": 4,
+   "largest": 173,
+   "agrees": true
+  },
+  {
+   "name": "households-full",
+   "nodes": 188,
+   "links": 234,
+   "components": 69,
+   "largest": 7,
+   "agrees": true
+  },
+  {
+   "name": "households-fractional",
+   "nodes": 188,
+   "links": 234,
+   "components": 69,
+   "largest": 7,
+   "agrees": true
+  },
+  {
+   "name": "classes-full",
+   "nodes": 188,
+   "links": 6718,
+   "components": 3,
+   "largest": 90,
+   "agrees": true
+  },
+  {
+   "name": "classes-fractional",
+   "nodes": 188,
+   "links": 6718,
+   "components": 3,
+   "largest": 90,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "notEstablished": [
+  "That a link from a shared group means contact: the data's question, not the step's.",
+  "The layout: its positions mean nothing a reader can measure and are not compared.",
+  "Networks other than these five; the literature example's co-authorship network is owed.",
+  "Branches Hagelloch does not reach: every child is in one household and one class, so no pair shares two groups and no member is listed twice in a group; no group value is empty; no infector-case pair is repeated, so no weights are added; and no link table is undirected. The co-authorship check is to reach the first three."
+ ],
+ "agrees": true
+}
