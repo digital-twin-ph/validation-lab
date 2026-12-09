@@ -35,3 +35,5 @@ libpysal==4.15.1
 esda==2.10.0
 # patsy builds the model columns for checks 33 and 64 (C(g), bs(z, df=4)); pinned with them.
 patsy==1.0.3
+# Check 66: scikit-image's marching squares (measure.find_contours), by other authors than Fieldwork's contour tracer.
+scikit-image==0.26.0

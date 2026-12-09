@@ -1,0 +1,790 @@
+{
+ "check": "66-contour-lines",
+ "ranAt": "2026-12-09T19:47:46.350818+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "scikit-image": "0.26.0",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "contours-001",
+  "sha256": "ca0d433c70c9fc05a36f3c0c4161a69c28c66a23a2ae43e08c58acc96613d91d",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.223.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:contour_lines",
+   "release": "0.1.0",
+   "label": "Contour lines: marching squares over cell centres",
+   "implementation": "src/contour-lines.ts#traceLevel"
+  }
+ },
+ "criterion": {
+  "pieces": "the same pieces in every square, each end within 1e-09 of a cell (rounded to 7 places)",
+  "lines": "the same number of lines and of closed lines at each level",
+  "valuesAtALevel": "a grid holding a value exactly at a level is reported, not held to agree: scikit-image counts a corner above only when greater"
+ },
+ "cases": [
+  {
+   "name": "A hill: closed lines around its top",
+   "valuesAtALevel": true,
+   "figures": [
+    {
+     "level": 25,
+     "pieces": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 30,
+     "pieces": {
+      "fieldwork": 28,
+      "reference": 28
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 35,
+     "pieces": {
+      "fieldwork": 12,
+      "reference": 12
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A ramp crossed between centres",
+   "valuesAtALevel": false,
+   "figures": [
+    {
+     "level": 5,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 15,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 25.25,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 40,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Values exactly at the level",
+   "valuesAtALevel": true,
+   "figures": [
+    {
+     "level": 10,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 20,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A hole: a cell with no value stops the line",
+   "valuesAtALevel": false,
+   "figures": [
+    {
+     "level": 25,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Two saddles: the centre above, then below",
+   "valuesAtALevel": false,
+   "figures": [
+    {
+     "level": 5,
+     "pieces": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 3,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Two peaks and a pass between them",
+   "valuesAtALevel": false,
+   "figures": [
+    {
+     "level": 20,
+     "pieces": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 26.5,
+     "pieces": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 30,
+     "pieces": {
+      "fieldwork": 16,
+      "reference": 16
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 40,
+     "pieces": {
+      "fieldwork": 24,
+      "reference": 24
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Copernicus DEM GLO-90 over the Serra dos Órgãos, every 100 m",
+   "valuesAtALevel": false,
+   "figures": [
+    {
+     "level": 100,
+     "pieces": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 200,
+     "pieces": {
+      "fieldwork": 44,
+      "reference": 44
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 300,
+     "pieces": {
+      "fieldwork": 119,
+      "reference": 119
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 400,
+     "pieces": {
+      "fieldwork": 214,
+      "reference": 214
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 500,
+     "pieces": {
+      "fieldwork": 322,
+      "reference": 322
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 600,
+     "pieces": {
+      "fieldwork": 374,
+      "reference": 374
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 5,
+      "reference": 5
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 700,
+     "pieces": {
+      "fieldwork": 904,
+      "reference": 904
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 22,
+      "reference": 22
+     },
+     "closed": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "saddles": 13,
+     "agrees": true
+    },
+    {
+     "level": 800,
+     "pieces": {
+      "fieldwork": 2246,
+      "reference": 2246
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 35,
+      "reference": 35
+     },
+     "closed": {
+      "fieldwork": 20,
+      "reference": 20
+     },
+     "saddles": 10,
+     "agrees": true
+    },
+    {
+     "level": 900,
+     "pieces": {
+      "fieldwork": 3764,
+      "reference": 3764
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 63,
+      "reference": 63
+     },
+     "closed": {
+      "fieldwork": 52,
+      "reference": 52
+     },
+     "saddles": 24,
+     "agrees": true
+    },
+    {
+     "level": 1000,
+     "pieces": {
+      "fieldwork": 3042,
+      "reference": 3042
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 44,
+      "reference": 44
+     },
+     "closed": {
+      "fieldwork": 32,
+      "reference": 32
+     },
+     "saddles": 5,
+     "agrees": true
+    },
+    {
+     "level": 1100,
+     "pieces": {
+      "fieldwork": 2471,
+      "reference": 2471
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 28,
+      "reference": 28
+     },
+     "closed": {
+      "fieldwork": 21,
+      "reference": 21
+     },
+     "saddles": 10,
+     "agrees": true
+    },
+    {
+     "level": 1200,
+     "pieces": {
+      "fieldwork": 2058,
+      "reference": 2058
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 22,
+      "reference": 22
+     },
+     "closed": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "saddles": 6,
+     "agrees": true
+    },
+    {
+     "level": 1300,
+     "pieces": {
+      "fieldwork": 1689,
+      "reference": 1689
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 25,
+      "reference": 25
+     },
+     "closed": {
+      "fieldwork": 16,
+      "reference": 16
+     },
+     "saddles": 2,
+     "agrees": true
+    },
+    {
+     "level": 1400,
+     "pieces": {
+      "fieldwork": 1251,
+      "reference": 1251
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 17,
+      "reference": 17
+     },
+     "closed": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "saddles": 2,
+     "agrees": true
+    },
+    {
+     "level": 1500,
+     "pieces": {
+      "fieldwork": 975,
+      "reference": 975
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "closed": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "saddles": 4,
+     "agrees": true
+    },
+    {
+     "level": 1600,
+     "pieces": {
+      "fieldwork": 701,
+      "reference": 701
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "closed": {
+      "fieldwork": 8,
+      "reference": 8
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 1700,
+     "pieces": {
+      "fieldwork": 526,
+      "reference": 526
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 9,
+      "reference": 9
+     },
+     "closed": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 1800,
+     "pieces": {
+      "fieldwork": 406,
+      "reference": 406
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 1900,
+     "pieces": {
+      "fieldwork": 279,
+      "reference": 279
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "agrees": true
+    },
+    {
+     "level": 2000,
+     "pieces": {
+      "fieldwork": 199,
+      "reference": 199
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 5,
+      "reference": 5
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 1,
+     "agrees": true
+    },
+    {
+     "level": 2100,
+     "pieces": {
+      "fieldwork": 149,
+      "reference": 149
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 2,
+     "agrees": true
+    },
+    {
+     "level": 2200,
+     "pieces": {
+      "fieldwork": 18,
+      "reference": 18
+     },
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 0,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "notEstablished": [
+  "That a line is where the ground is at that height: it is interpolated between cell centres.",
+  "The saddle rule against a second implementation that settles saddles square by square: scikit-image fixes the rule for a grid, so each saddle square is run here on its own with the rule the mean asks for. That choice applies Fieldwork's stated rule.",
+  "How a value exactly at a level is counted: scikit-image and Fieldwork differ by design, and that grid is reported, not held to agree.",
+  "How the lines are drawn: simplified and smoothed lines are not checked; the experiment measured how far they stray."
+ ],
+ "agrees": true
+}
