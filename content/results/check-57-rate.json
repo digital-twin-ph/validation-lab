@@ -1,6 +1,6 @@
 {
  "check": "57-rate",
- "ranAt": "2026-12-02T01:14:11.582106+00:00",
+ "ranAt": "2026-12-09T15:22:52.414071+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -8,14 +8,14 @@
  },
  "fixture": {
   "id": "rate-rio-001",
-  "sha256": "6ffd7654c273677470aa4e1e4d0ef7ccdddfb05f2e8bb663f832a47b9b4712ec",
+  "sha256": "24957801a00f032d1e2b7c8632b505deaf50b640e7414b8045fdb260367a74e0",
   "application": {
    "name": "Fieldwork",
-   "version": "0.211.0"
+   "version": "0.222.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:rate",
-   "release": "0.6.1",
+   "release": "0.8.1",
    "label": "Rate with a denominator: dengue per 100,000, Rio de Janeiro, 2024",
    "implementation": "src/rate.ts#computeRate"
   }
