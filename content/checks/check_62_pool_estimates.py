@@ -11,14 +11,15 @@ The rules Fieldwork states, read here as the specification:
   to its events and its non-events first.
 - A study whose events exceed its total, or whose total is 0, is left out. A group of one study is not pooled.
 - I² is max(0, (Q - df) / Q). The prediction interval uses t on k - 2 and the variance tau² + se², from three studies.
-- Hartung-Knapp scales the variance of the pooled logit by Q* / (k - 1), Q* being Q at the estimated tau², and uses t
-  on k - 1.
+- The modified Hartung-Knapp scales the variance of the pooled logit by Q* / (k - 1), Q* being Q at the estimated tau²,
+  floored at 1 so the interval is never narrower than the normal one (Knapp and Hartung 2003), and uses t on k - 1.
 - Between groups: the groups' pooled logits, weighted by 1 / se², their Q on G - 1 degrees of freedom.
 
 How each figure is recomputed, from the rows alone:
 
 - **DerSimonian-Laird**, the pooled logit, its standard error and the Hartung-Knapp interval: statsmodels
-  `combine_effects`, by other authors (`method_re="chi2"`; its `random effect wls` row with `use_t` is Hartung-Knapp).
+  `combine_effects`, by other authors (`method_re="chi2"`). statsmodels gives the Hartung-Knapp scale unfloored
+  (`scale_hksj_re`); the floor at 1 is applied here to its scale and standard error.
 - **Paule-Mandel**: scipy's `brentq` finds the exact root of Q(tau²) = k - 1. statsmodels' `iterated` method is the
   same estimator but stops early, about 1e-6 away, so it is printed beside it and not used as the reference.
 - **The prediction interval, I², Q's p and Q between groups**: written here from the formulas above, with scipy's t
@@ -99,8 +100,10 @@ def reference_group(studies, options, level):
     sm_iterated = combine_effects(y, v, method_re="iterated", use_t=True, alpha=alpha)
     if options["estimator"] == "dersimonian-laird":
         tau2 = float(sm.tau2)
-    else:
+    elif options["estimator"] == "paule-mandel":
         tau2 = paule_mandel(y, v)
+    else:
+        raise ValueError(f"No reference for the estimator {options['estimator']!r}.")
     qstar, mu, sw, w = q_at(y, v, tau2)
     se = 1 / math.sqrt(sw)
     if options["estimator"] == "dersimonian-laird":
@@ -108,12 +111,19 @@ def reference_group(studies, options, level):
         frame = sm.summary_frame(alpha=alpha)
         assert close(float(frame.loc["random effect", "eff"]), mu)
         if options["hartungKnapp"]:
-            lower, upper = (float(frame.loc["random effect wls", "ci_low"]), float(frame.loc["random effect wls", "ci_upp"]))
+            # The MODIFIED Hartung-Knapp: statsmodels' own scale and standard error, the scale floored at 1 here, which
+            # statsmodels does not do. Where its scale is 1 or more, its `random effect wls` row is the same interval.
+            scale = max(1.0, float(sm.scale_hksj_re))
+            t = stats.t.ppf(1 - alpha / 2, k - 1)
+            half = t * float(sm.sd_eff_w_re) * math.sqrt(scale)
+            lower, upper = mu - half, mu + half
+            if float(sm.scale_hksj_re) >= 1:
+                assert close(lower, float(frame.loc["random effect wls", "ci_low"]))
         else:
-            z = stats.norm.ppf(1 - alpha / 2)
-            lower, upper = mu - z * se, mu + z * se
+            normal = combine_effects(y, v, method_re="chi2", use_t=False, alpha=alpha).summary_frame(alpha=alpha)
+            lower, upper = float(normal.loc["random effect", "ci_low"]), float(normal.loc["random effect", "ci_upp"])
     elif options["hartungKnapp"]:
-        se_hk = se * math.sqrt(qstar / (k - 1))
+        se_hk = se * math.sqrt(max(1.0, qstar / (k - 1)))
         t = stats.t.ppf(1 - alpha / 2, k - 1)
         lower, upper = mu - t * se_hk, mu + t * se_hk
     else:
@@ -151,6 +161,7 @@ def reference_case(case, level):
         g = (str(r.get(o["groupBy"]) or "").strip() or "(none)") if o.get("groupBy") else "all"
         groups.setdefault(g, []).append({"study": study, "events": int(e), "total": int(n)})
     pooled = {g: reference_group(s, o, level) for g, s in groups.items() if len(s) >= 2}
+    unpooled = sorted((g, len(s)) for g, s in groups.items() if len(s) < 2)
     between = None
     if len(pooled) >= 2:
         mu = np.array([p["logit"] for p in pooled.values()])
@@ -158,7 +169,7 @@ def reference_case(case, level):
         mean = (w * mu).sum() / w.sum()
         q = float((w * (mu - mean) ** 2).sum())
         between = {"q": q, "df": len(pooled) - 1, "p": float(stats.chi2.sf(q, len(pooled) - 1))}
-    return {"groups": pooled, "excluded": sorted(excluded), "between": between}
+    return {"groups": pooled, "excluded": sorted(excluded), "between": between, "unpooled": unpooled}
 
 
 FIGURES = ["proportion", "lower", "upper", "predictionLower", "predictionUpper", "tau2", "q", "i2", "qp"]
@@ -168,9 +179,18 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     level = fixture["declaredParameters"]["level"]
     cases = []
-    for case, out in zip(fixture["input"]["cases"], fixture["output"]["cases"]):
+    inputs, outputs = fixture["input"]["cases"], fixture["output"]["cases"]
+    # The same cases, in the same order: a case missing from the output is a divergence, not a shorter check.
+    same_cases = [c["name"] for c in inputs] == [c["name"] for c in outputs]
+    if not same_cases:
+        cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
+                      "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
+    for case, out in zip(inputs, outputs) if same_cases else []:
         ref = reference_case(case, level)
         figures = []
+        unpooled = sorted((u["group"], u["studies"]) for u in out.get("unpooled", []))
+        figures.append({"what": "groups not pooled, with their studies", "fieldwork": unpooled, "reference": ref["unpooled"],
+                        "agrees": unpooled == ref["unpooled"]})
         if sorted(g["label"] for g in out["groups"]) != sorted(ref["groups"]):
             figures.append({"what": "groups pooled", "fieldwork": sorted(g["label"] for g in out["groups"]),
                             "reference": sorted(ref["groups"]), "agrees": False})
@@ -184,14 +204,19 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             for name in FIGURES:
                 figures.append({"what": f"{g['label']}: {name}", "fieldwork": g.get(name), "reference": r[name],
                                 "agrees": close(g.get(name), r[name])})
-            for fs, rs in zip(g["studies"], r["studies"]):
+            labels = ([s["study"] for s in g["studies"]], [s["study"] for s in r["studies"]])
+            figures.append({"what": f"{g['label']}: the studies pooled", "fieldwork": labels[0], "reference": labels[1],
+                            "agrees": labels[0] == labels[1]})
+            if labels[0] != labels[1]:
+                continue
+            for fs, rs in zip(g["studies"], r["studies"], strict=True):
                 for name in ["proportion", "lower", "upper", "weight"]:
                     figures.append({"what": f"{g['label']}: {fs['study']} {name}", "fieldwork": fs[name],
                                     "reference": rs[name], "agrees": close(fs[name], rs[name])})
                 figures.append({"what": f"{g['label']}: {fs['study']} corrected", "fieldwork": fs["corrected"],
                                 "reference": rs["corrected"], "agrees": fs["corrected"] == rs["corrected"]})
         if ref["between"] or out.get("between"):
-            for name in ["q", "p"]:
+            for name in ["q", "df", "p"]:
                 a, b = (out.get("between") or {}).get(name), (ref["between"] or {}).get(name)
                 figures.append({"what": f"between groups: {name}", "fieldwork": a, "reference": b, "agrees": close(a, b)})
         cases.append({"name": case["name"], "figures": figures,
@@ -210,7 +235,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "notEstablished": ["That the studies measure the same thing in comparable people: the reviewer's judgement.",
                            "That the logit model is the right one. The binomial-normal model, which needs no 0.5, is the next step.",
                            "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, "
-                           "so the reference is scipy's root of the estimating equation, written here."],
+                           "so the reference is scipy's root of the estimating equation, written here.",
+                           "The floor of the modified Hartung-Knapp against a second implementation: statsmodels does not floor "
+                           "the scale, so max(1, scale) is applied here to statsmodels' own figures."],
         "agrees": all(c["agrees"] for c in cases),
     }
 
@@ -222,6 +249,8 @@ if __name__ == "__main__":
     for c in report["cases"]:
         bad = [f for f in c["figures"] if not f["agrees"]]
         print(f"  {c['name']:60} {len(c['figures']) - len(bad)}/{len(c['figures'])}")
+        for g, tau2 in c.get("statsmodelsIteratedTau2", {}).items():
+            print(f"      {g}: statsmodels iterated tau² {tau2:.10g}")
         for f in bad[:10]:
             print("    DIVERGES", f)
     print(f"Wrote {RESULT.relative_to(HERE.parent.parent)}")

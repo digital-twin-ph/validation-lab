@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "pool-estimates-001",
-  "exportedAt": "2026-12-08T22:59:23.307Z",
+  "exportedAt": "2026-12-09T01:00:42.989Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.221.0"
@@ -16,7 +16,7 @@
     "level": 95,
     "scale": "logit",
     "continuity": 0.5,
-    "semantics": "Each study log(e/(n-e)) with variance 1/e+1/(n-e), 0.5 added to events and non-events where e is 0 or n. A study whose events exceed its total, or whose total is 0, left out; a group of one not pooled. Random effects: tau² by Paule-Mandel (the root of Q(tau²)=k-1) or DerSimonian-Laird; the interval by Hartung-Knapp (variance times Q*/(k-1), t on k-1) or normal; the prediction interval t on k-2 times sqrt(tau²+se²), from three studies; I² max(0,(Q-df)/Q). Between groups: the pooled logits weighted by 1/se², Q on G-1. Each study's interval is its logit plus or minus z times its standard error."
+    "semantics": "Each study log(e/(n-e)) with variance 1/e+1/(n-e), 0.5 added to events and non-events where e is 0 or n. A study whose events exceed its total, or whose total is 0, left out; a group of one not pooled. Random effects: tau² by Paule-Mandel (the root of Q(tau²)=k-1) or DerSimonian-Laird; the interval by the modified Hartung-Knapp (variance times Q*/(k-1) floored at 1, t on k-1) or normal; the prediction interval t on k-2 times sqrt(tau²+se²), from three studies; I² max(0,(Q-df)/Q). Between groups: the pooled logits weighted by 1/se², Q on G-1. Each study's interval is its logit plus or minus z times its standard error."
   },
   "source": "Studies made up for this check, written in this builder.",
   "input": {
@@ -370,6 +370,82 @@
           "estimator": "paule-mandel",
           "hartungKnapp": true
         }
+      },
+      {
+        "name": "Four identical studies: Paule-Mandel, Hartung-Knapp",
+        "records": [
+          {
+            "study": "I1",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I2",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I3",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I4",
+            "events": 20,
+            "total": 200
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "estimator": "paule-mandel",
+          "hartungKnapp": true
+        }
+      },
+      {
+        "name": "Two studies: Paule-Mandel, Hartung-Knapp",
+        "records": [
+          {
+            "study": "T1",
+            "events": 9,
+            "total": 80
+          },
+          {
+            "study": "T2",
+            "events": 30,
+            "total": 120
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "estimator": "paule-mandel",
+          "hartungKnapp": true
+        }
+      },
+      {
+        "name": "Two studies: DerSimonian-Laird, normal interval",
+        "records": [
+          {
+            "study": "T1",
+            "events": 9,
+            "total": 80
+          },
+          {
+            "study": "T2",
+            "events": 30,
+            "total": 120
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "estimator": "dersimonian-laird",
+          "hartungKnapp": false
+        }
       }
     ]
   },
@@ -696,8 +772,8 @@
           {
             "label": "west",
             "proportion": 0.20172307887504104,
-            "lower": 0.004340533974559504,
-            "upper": 0.9360931555641864,
+            "lower": 0.0043405339745595005,
+            "upper": 0.9360931555641866,
             "predictionLower": 0.0000036078332101895393,
             "predictionUpper": 0.9999435037719709,
             "tau2": 10.152070263571968,
@@ -884,8 +960,8 @@
           {
             "label": "all",
             "proportion": 0.10005560561898227,
-            "lower": 0.09374239755243487,
-            "upper": 0.10674390619701425,
+            "lower": 0.07098292049210113,
+            "upper": 0.13925087206553752,
             "predictionLower": 0.06275452187337044,
             "predictionUpper": 0.15584171343416722,
             "tau2": 0,
@@ -928,6 +1004,136 @@
             ]
           }
         ]
+      },
+      {
+        "name": "Four identical studies: Paule-Mandel, Hartung-Knapp",
+        "excluded": [],
+        "unpooled": [],
+        "between": null,
+        "groups": [
+          {
+            "label": "all",
+            "proportion": 0.09999999999999998,
+            "lower": 0.07094391512166863,
+            "upper": 0.13917373176996864,
+            "predictionLower": 0.06272027178159593,
+            "predictionUpper": 0.1557558398186563,
+            "tau2": 0,
+            "q": 0,
+            "i2": 0,
+            "qp": 1,
+            "studies": [
+              {
+                "study": "I1",
+                "proportion": 0.1,
+                "lower": 0.0654246889762836,
+                "upper": 0.14991643266426036,
+                "weight": 0.25,
+                "corrected": false
+              },
+              {
+                "study": "I2",
+                "proportion": 0.1,
+                "lower": 0.0654246889762836,
+                "upper": 0.14991643266426036,
+                "weight": 0.25,
+                "corrected": false
+              },
+              {
+                "study": "I3",
+                "proportion": 0.1,
+                "lower": 0.0654246889762836,
+                "upper": 0.14991643266426036,
+                "weight": 0.25,
+                "corrected": false
+              },
+              {
+                "study": "I4",
+                "proportion": 0.1,
+                "lower": 0.0654246889762836,
+                "upper": 0.14991643266426036,
+                "weight": 0.25,
+                "corrected": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Two studies: Paule-Mandel, Hartung-Knapp",
+        "excluded": [],
+        "unpooled": [],
+        "between": null,
+        "groups": [
+          {
+            "label": "all",
+            "proportion": 0.1764955101669773,
+            "lower": 0.00047119614562246955,
+            "upper": 0.9898413354423019,
+            "predictionLower": null,
+            "predictionUpper": null,
+            "tau2": 0.3825726726966282,
+            "q": 5.510404757438108,
+            "i2": 0.8185251276414549,
+            "qp": 0.018903671726734,
+            "studies": [
+              {
+                "study": "T1",
+                "proportion": 0.1125,
+                "lower": 0.05958321738697394,
+                "upper": 0.202303140230964,
+                "weight": 0.45680764108071525,
+                "corrected": false
+              },
+              {
+                "study": "T2",
+                "proportion": 0.25,
+                "lower": 0.180670857595602,
+                "upper": 0.33505367049430923,
+                "weight": 0.5431923589192847,
+                "corrected": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Two studies: DerSimonian-Laird, normal interval",
+        "excluded": [],
+        "unpooled": [],
+        "between": null,
+        "groups": [
+          {
+            "label": "all",
+            "proportion": 0.1764955101669773,
+            "lower": 0.07697181516084019,
+            "upper": 0.35518454147692036,
+            "predictionLower": null,
+            "predictionUpper": null,
+            "tau2": 0.38257267269662826,
+            "q": 5.510404757438108,
+            "i2": 0.8185251276414549,
+            "qp": 0.018903671726734,
+            "studies": [
+              {
+                "study": "T1",
+                "proportion": 0.1125,
+                "lower": 0.05958321738697394,
+                "upper": 0.202303140230964,
+                "weight": 0.4568076410807153,
+                "corrected": false
+              },
+              {
+                "study": "T2",
+                "proportion": 0.25,
+                "lower": 0.180670857595602,
+                "upper": 0.33505367049430923,
+                "weight": 0.5431923589192847,
+                "corrected": false
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -935,6 +1141,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "50eb738bb9a43f95f4890e59c239f76c09176e9e9801274e77cc653deb3ffff9"
+    "value": "ef7b131786acf7778808bf6d349514a79f0e0969e3dba9423b33bcd24d68e16c"
   }
 }

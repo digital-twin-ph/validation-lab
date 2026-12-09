@@ -1,6 +1,6 @@
 {
  "check": "62-pool-estimates",
- "ranAt": "2026-12-08T22:59:24.205695+00:00",
+ "ranAt": "2026-12-09T01:01:25.144391+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,7 +10,7 @@
  },
  "fixture": {
   "id": "pool-estimates-001",
-  "sha256": "50eb738bb9a43f95f4890e59c239f76c09176e9e9801274e77cc653deb3ffff9",
+  "sha256": "ef7b131786acf7778808bf6d349514a79f0e0969e3dba9423b33bcd24d68e16c",
   "application": {
    "name": "Fieldwork",
    "version": "0.221.0"
@@ -30,6 +30,12 @@
   {
    "name": "Five studies, one with no events: Paule-Mandel, Hartung-Knapp",
    "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
     {
      "what": "all: proportion",
      "fieldwork": 0.12821151328001704,
@@ -82,6 +88,24 @@
      "what": "all: qp",
      "fieldwork": 0.2721538569580345,
      "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
      "agrees": true
     },
     {
@@ -244,6 +268,12 @@
    "name": "Five studies, one with no events: Paule-Mandel, normal interval",
    "figures": [
     {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
      "what": "all: proportion",
      "fieldwork": 0.12821151328001704,
      "reference": 0.12821151328001704,
@@ -295,6 +325,24 @@
      "what": "all: qp",
      "fieldwork": 0.2721538569580345,
      "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
      "agrees": true
     },
     {
@@ -457,6 +505,12 @@
    "name": "Five studies, one with no events: DerSimonian-Laird, Hartung-Knapp",
    "figures": [
     {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
      "what": "all: proportion",
      "fieldwork": 0.1305537446615772,
      "reference": 0.1305537446615771,
@@ -465,13 +519,13 @@
     {
      "what": "all: lower",
      "fieldwork": 0.07925274669597605,
-     "reference": 0.07925274669597586,
+     "reference": 0.07925274669597589,
      "agrees": true
     },
     {
      "what": "all: upper",
      "fieldwork": 0.20757591463421465,
-     "reference": 0.20757591463421465,
+     "reference": 0.20757591463421468,
      "agrees": true
     },
     {
@@ -508,6 +562,24 @@
      "what": "all: qp",
      "fieldwork": 0.2721538569580345,
      "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
      "agrees": true
     },
     {
@@ -670,6 +742,12 @@
    "name": "Five studies, one with no events: DerSimonian-Laird, normal interval",
    "figures": [
     {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
      "what": "all: proportion",
      "fieldwork": 0.1305537446615772,
      "reference": 0.1305537446615771,
@@ -678,13 +756,13 @@
     {
      "what": "all: lower",
      "fieldwork": 0.09316705444792606,
-     "reference": 0.09316705444792588,
+     "reference": 0.09316705444792585,
      "agrees": true
     },
     {
      "what": "all: upper",
      "fieldwork": 0.17996583136278899,
-     "reference": 0.179965831362789,
+     "reference": 0.17996583136278899,
      "agrees": true
     },
     {
@@ -721,6 +799,24 @@
      "what": "all: qp",
      "fieldwork": 0.2721538569580345,
      "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
      "agrees": true
     },
     {
@@ -883,6 +979,22 @@
    "name": "Three regions, one study each with all events, left out, and alone: Paule-Mandel, Hartung-Knapp",
    "figures": [
     {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "reference": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "agrees": true
+    },
+    {
      "what": "east: proportion",
      "fieldwork": 0.1670006092679669,
      "reference": 0.16700060926796695,
@@ -934,6 +1046,22 @@
      "what": "east: qp",
      "fieldwork": 0.0008822875324658615,
      "reference": 0.0008822875324658625,
+     "agrees": true
+    },
+    {
+     "what": "east: the studies pooled",
+     "fieldwork": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "reference": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
      "agrees": true
     },
     {
@@ -1064,13 +1192,13 @@
     },
     {
      "what": "west: lower",
-     "fieldwork": 0.004340533974559504,
-     "reference": 0.004340533974559508,
+     "fieldwork": 0.0043405339745595005,
+     "reference": 0.004340533974559504,
      "agrees": true
     },
     {
      "what": "west: upper",
-     "fieldwork": 0.9360931555641864,
+     "fieldwork": 0.9360931555641866,
      "reference": 0.9360931555641864,
      "agrees": true
     },
@@ -1108,6 +1236,24 @@
      "what": "west: qp",
      "fieldwork": 3.427143619422807e-07,
      "reference": 3.42714361942282e-07,
+     "agrees": true
+    },
+    {
+     "what": "west: the studies pooled",
+     "fieldwork": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "reference": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
      "agrees": true
     },
     {
@@ -1267,6 +1413,12 @@
      "agrees": true
     },
     {
+     "what": "between groups: df",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
      "what": "between groups: p",
      "fieldwork": 0.8763582480253169,
      "reference": 0.8763582480253169,
@@ -1282,6 +1434,22 @@
   {
    "name": "Three regions as above: DerSimonian-Laird, normal interval",
    "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "reference": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "agrees": true
+    },
     {
      "what": "east: proportion",
      "fieldwork": 0.16690050480843882,
@@ -1334,6 +1502,22 @@
      "what": "east: qp",
      "fieldwork": 0.0008822875324658615,
      "reference": 0.0008822875324658625,
+     "agrees": true
+    },
+    {
+     "what": "east: the studies pooled",
+     "fieldwork": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "reference": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
      "agrees": true
     },
     {
@@ -1511,6 +1695,24 @@
      "agrees": true
     },
     {
+     "what": "west: the studies pooled",
+     "fieldwork": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "reference": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "agrees": true
+    },
+    {
      "what": "west: B1 proportion",
      "fieldwork": 0.041666666666666664,
      "reference": 0.041666666666666664,
@@ -1667,6 +1869,12 @@
      "agrees": true
     },
     {
+     "what": "between groups: df",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
      "what": "between groups: p",
      "fieldwork": 0.7584407793640939,
      "reference": 0.7584407793640936,
@@ -1683,6 +1891,12 @@
    "name": "Four studies that agree, no between-study variance: Paule-Mandel, Hartung-Knapp",
    "figures": [
     {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
      "what": "all: proportion",
      "fieldwork": 0.10005560561898227,
      "reference": 0.10005560561898227,
@@ -1690,14 +1904,14 @@
     },
     {
      "what": "all: lower",
-     "fieldwork": 0.09374239755243487,
-     "reference": 0.09374239755243487,
+     "fieldwork": 0.07098292049210113,
+     "reference": 0.07098292049210113,
      "agrees": true
     },
     {
      "what": "all: upper",
-     "fieldwork": 0.10674390619701425,
-     "reference": 0.10674390619701425,
+     "fieldwork": 0.13925087206553752,
+     "reference": 0.13925087206553755,
      "agrees": true
     },
     {
@@ -1734,6 +1948,22 @@
      "what": "all: qp",
      "fieldwork": 0.9904785547976325,
      "reference": 0.9904785547976325,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+     ],
+     "reference": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+     ],
      "agrees": true
     },
     {
@@ -1861,12 +2091,500 @@
     "all": 0.0
    },
    "agrees": true
+  },
+  {
+   "name": "Four identical studies: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.09999999999999998,
+     "reference": 0.09999999999999998,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07094391512166863,
+     "reference": 0.07094391512166862,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.13917373176996864,
+     "reference": 0.13917373176996867,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.06272027178159593,
+     "reference": 0.06272027178159591,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.1557558398186563,
+     "reference": 0.15575583981865634,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 1,
+     "reference": 1.0,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "reference": [
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: I1 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.0
+   },
+   "agrees": true
+  },
+  {
+   "name": "Two studies: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1764955101669773,
+     "reference": 0.17649551016697726,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.00047119614562246955,
+     "reference": 0.00047119614562246906,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.9898413354423019,
+     "reference": 0.9898413354423019,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.3825726726966282,
+     "reference": 0.3825726726966283,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.510404757438108,
+     "reference": 5.510404757438108,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.8185251276414549,
+     "reference": 0.8185251276414549,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.018903671726734,
+     "reference": 0.018903671726734145,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "T1",
+      "T2"
+     ],
+     "reference": [
+      "T1",
+      "T2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: T1 proportion",
+     "fieldwork": 0.1125,
+     "reference": 0.1125,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 lower",
+     "fieldwork": 0.05958321738697394,
+     "reference": 0.05958321738697394,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 upper",
+     "fieldwork": 0.202303140230964,
+     "reference": 0.202303140230964,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 weight",
+     "fieldwork": 0.45680764108071525,
+     "reference": 0.4568076410807153,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 proportion",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 lower",
+     "fieldwork": 0.180670857595602,
+     "reference": 0.180670857595602,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 upper",
+     "fieldwork": 0.33505367049430923,
+     "reference": 0.33505367049430923,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 weight",
+     "fieldwork": 0.5431923589192847,
+     "reference": 0.5431923589192847,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.38257140290936403
+   },
+   "agrees": true
+  },
+  {
+   "name": "Two studies: DerSimonian-Laird, normal interval",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1764955101669773,
+     "reference": 0.17649551016697732,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07697181516084019,
+     "reference": 0.07697181516084015,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.35518454147692036,
+     "reference": 0.3551845414769206,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.38257267269662826,
+     "reference": 0.382572672696629,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.510404757438108,
+     "reference": 5.510404757438108,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.8185251276414549,
+     "reference": 0.8185251276414549,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.018903671726734,
+     "reference": 0.018903671726734145,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "T1",
+      "T2"
+     ],
+     "reference": [
+      "T1",
+      "T2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: T1 proportion",
+     "fieldwork": 0.1125,
+     "reference": 0.1125,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 lower",
+     "fieldwork": 0.05958321738697394,
+     "reference": 0.05958321738697394,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 upper",
+     "fieldwork": 0.202303140230964,
+     "reference": 0.202303140230964,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 weight",
+     "fieldwork": 0.4568076410807153,
+     "reference": 0.4568076410807153,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 proportion",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 lower",
+     "fieldwork": 0.180670857595602,
+     "reference": 0.180670857595602,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 upper",
+     "fieldwork": 0.33505367049430923,
+     "reference": 0.33505367049430923,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 weight",
+     "fieldwork": 0.5431923589192847,
+     "reference": 0.5431923589192846,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.38257140290936403
+   },
+   "agrees": true
   }
  ],
  "notEstablished": [
   "That the studies measure the same thing in comparable people: the reviewer's judgement.",
   "That the logit model is the right one. The binomial-normal model, which needs no 0.5, is the next step.",
-  "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, so the reference is scipy's root of the estimating equation, written here."
+  "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, so the reference is scipy's root of the estimating equation, written here.",
+  "The floor of the modified Hartung-Knapp against a second implementation: statsmodels does not floor the scale, so max(1, scale) is applied here to statsmodels' own figures."
  ],
  "agrees": true
 }
