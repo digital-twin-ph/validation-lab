@@ -1,0 +1,2592 @@
+{
+ "check": "62-pool-estimates",
+ "ranAt": "2026-12-09T01:05:30.491377+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "statsmodels": "0.15.0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "pool-estimates-001",
+  "sha256": "ef7b131786acf7778808bf6d349514a79f0e0969e3dba9423b33bcd24d68e16c",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.221.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:pool_estimates",
+   "release": "0.1.0",
+   "label": "Pool estimates across studies: proportions on the logit scale",
+   "implementation": "src/pool-estimates.ts#poolEstimates; kernel/src/pool.rs"
+  }
+ },
+ "criterion": {
+  "figures": "within 1e-09 relative (1e-12 absolute near 0) of statsmodels and scipy",
+  "studies": "the same studies left out and corrected, the same groups pooled"
+ },
+ "cases": [
+  {
+   "name": "Five studies, one with no events: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.12821151328001704,
+     "reference": 0.12821151328001704,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07577920988959355,
+     "reference": 0.07577920988959355,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.20872896635359867,
+     "reference": 0.20872896635359867,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.04864066285226146,
+     "reference": 0.04864066285226143,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.2972768810824341,
+     "reference": 0.29727688108243416,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.06593987950026078,
+     "reference": 0.0659398795002608,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.150979865936679,
+     "reference": 5.150979865936679,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.22344872158171006,
+     "reference": 0.22344872158171006,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.2721538569580345,
+     "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: S1 proportion",
+     "fieldwork": 0.12,
+     "reference": 0.12,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 lower",
+     "fieldwork": 0.06942424114964395,
+     "reference": 0.06942424114964395,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 upper",
+     "fieldwork": 0.1995206586401812,
+     "reference": 0.1995206586401812,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 weight",
+     "fieldwork": 0.2756710888364751,
+     "reference": 0.2756710888364752,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 proportion",
+     "fieldwork": 0.075,
+     "reference": 0.075,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 lower",
+     "fieldwork": 0.024390410681310627,
+     "reference": 0.024390410681310627,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 upper",
+     "fieldwork": 0.20821168431192819,
+     "reference": 0.20821168431192819,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 weight",
+     "fieldwork": 0.10387734039262911,
+     "reference": 0.10387734039262914,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 proportion",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 lower",
+     "fieldwork": 0.0010014454858975222,
+     "reference": 0.0010014454858975222,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 upper",
+     "fieldwork": 0.21141138805179774,
+     "reference": 0.21141138805179774,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 weight",
+     "fieldwork": 0.021099904889628228,
+     "reference": 0.02109990488962823,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 proportion",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 lower",
+     "fieldwork": 0.1151844440652334,
+     "reference": 0.1151844440652334,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 upper",
+     "fieldwork": 0.23504656523364537,
+     "reference": 0.23504656523364537,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 weight",
+     "fieldwork": 0.38865176371684534,
+     "reference": 0.3886517637168453,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 proportion",
+     "fieldwork": 0.13333333333333333,
+     "reference": 0.13333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 lower",
+     "fieldwork": 0.06810611585730643,
+     "reference": 0.06810611585730643,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 upper",
+     "fieldwork": 0.24463155415245824,
+     "reference": 0.24463155415245824,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 weight",
+     "fieldwork": 0.21069990216442228,
+     "reference": 0.21069990216442228,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.06593981247924371
+   },
+   "agrees": true
+  },
+  {
+   "name": "Five studies, one with no events: Paule-Mandel, normal interval",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.12821151328001704,
+     "reference": 0.12821151328001704,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.08872437732644713,
+     "reference": 0.08872437732644713,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.18176718428732375,
+     "reference": 0.18176718428732375,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.04864066285226146,
+     "reference": 0.04864066285226143,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.2972768810824341,
+     "reference": 0.29727688108243416,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.06593987950026078,
+     "reference": 0.0659398795002608,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.150979865936679,
+     "reference": 5.150979865936679,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.22344872158171006,
+     "reference": 0.22344872158171006,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.2721538569580345,
+     "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: S1 proportion",
+     "fieldwork": 0.12,
+     "reference": 0.12,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 lower",
+     "fieldwork": 0.06942424114964395,
+     "reference": 0.06942424114964395,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 upper",
+     "fieldwork": 0.1995206586401812,
+     "reference": 0.1995206586401812,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 weight",
+     "fieldwork": 0.2756710888364751,
+     "reference": 0.2756710888364752,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 proportion",
+     "fieldwork": 0.075,
+     "reference": 0.075,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 lower",
+     "fieldwork": 0.024390410681310627,
+     "reference": 0.024390410681310627,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 upper",
+     "fieldwork": 0.20821168431192819,
+     "reference": 0.20821168431192819,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 weight",
+     "fieldwork": 0.10387734039262911,
+     "reference": 0.10387734039262914,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 proportion",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 lower",
+     "fieldwork": 0.0010014454858975222,
+     "reference": 0.0010014454858975222,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 upper",
+     "fieldwork": 0.21141138805179774,
+     "reference": 0.21141138805179774,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 weight",
+     "fieldwork": 0.021099904889628228,
+     "reference": 0.02109990488962823,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 proportion",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 lower",
+     "fieldwork": 0.1151844440652334,
+     "reference": 0.1151844440652334,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 upper",
+     "fieldwork": 0.23504656523364537,
+     "reference": 0.23504656523364537,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 weight",
+     "fieldwork": 0.38865176371684534,
+     "reference": 0.3886517637168453,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 proportion",
+     "fieldwork": 0.13333333333333333,
+     "reference": 0.13333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 lower",
+     "fieldwork": 0.06810611585730643,
+     "reference": 0.06810611585730643,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 upper",
+     "fieldwork": 0.24463155415245824,
+     "reference": 0.24463155415245824,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 weight",
+     "fieldwork": 0.21069990216442228,
+     "reference": 0.21069990216442228,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.06593981247924371
+   },
+   "agrees": true
+  },
+  {
+   "name": "Five studies, one with no events: DerSimonian-Laird, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1305537446615772,
+     "reference": 0.1305537446615771,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07925274669597605,
+     "reference": 0.07925274669597589,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.20757591463421465,
+     "reference": 0.20757591463421468,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.057556319013708425,
+     "reference": 0.05755631901370797,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.2696437369442777,
+     "reference": 0.26964373694427884,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.04242318116316077,
+     "reference": 0.04242318116316171,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.150979865936679,
+     "reference": 5.150979865936679,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.22344872158171006,
+     "reference": 0.22344872158171006,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.2721538569580345,
+     "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: S1 proportion",
+     "fieldwork": 0.12,
+     "reference": 0.12,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 lower",
+     "fieldwork": 0.06942424114964395,
+     "reference": 0.06942424114964395,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 upper",
+     "fieldwork": 0.1995206586401812,
+     "reference": 0.1995206586401812,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 weight",
+     "fieldwork": 0.27340661882111583,
+     "reference": 0.273406618821116,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 proportion",
+     "fieldwork": 0.075,
+     "reference": 0.075,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 lower",
+     "fieldwork": 0.024390410681310627,
+     "reference": 0.024390410681310627,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 upper",
+     "fieldwork": 0.20821168431192819,
+     "reference": 0.20821168431192819,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 weight",
+     "fieldwork": 0.09307618845870923,
+     "reference": 0.09307618845870973,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 proportion",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 lower",
+     "fieldwork": 0.0010014454858975222,
+     "reference": 0.0010014454858975222,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 upper",
+     "fieldwork": 0.21141138805179774,
+     "reference": 0.21141138805179774,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 weight",
+     "fieldwork": 0.018065427411780733,
+     "reference": 0.018065427411780858,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 proportion",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 lower",
+     "fieldwork": 0.1151844440652334,
+     "reference": 0.1151844440652334,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 upper",
+     "fieldwork": 0.23504656523364537,
+     "reference": 0.23504656523364537,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 weight",
+     "fieldwork": 0.4146011712556644,
+     "reference": 0.4146011712556632,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 proportion",
+     "fieldwork": 0.13333333333333333,
+     "reference": 0.13333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 lower",
+     "fieldwork": 0.06810611585730643,
+     "reference": 0.06810611585730643,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 upper",
+     "fieldwork": 0.24463155415245824,
+     "reference": 0.24463155415245824,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 weight",
+     "fieldwork": 0.20085059405272976,
+     "reference": 0.20085059405273023,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.06593981247924371
+   },
+   "agrees": true
+  },
+  {
+   "name": "Five studies, one with no events: DerSimonian-Laird, normal interval",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1305537446615772,
+     "reference": 0.1305537446615771,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.09316705444792606,
+     "reference": 0.09316705444792585,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.17996583136278899,
+     "reference": 0.17996583136278899,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.057556319013708425,
+     "reference": 0.05755631901370797,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.2696437369442777,
+     "reference": 0.26964373694427884,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.04242318116316077,
+     "reference": 0.04242318116316171,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.150979865936679,
+     "reference": 5.150979865936679,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.22344872158171006,
+     "reference": 0.22344872158171006,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.2721538569580345,
+     "reference": 0.2721538569580345,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "reference": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: S1 proportion",
+     "fieldwork": 0.12,
+     "reference": 0.12,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 lower",
+     "fieldwork": 0.06942424114964395,
+     "reference": 0.06942424114964395,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 upper",
+     "fieldwork": 0.1995206586401812,
+     "reference": 0.1995206586401812,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 weight",
+     "fieldwork": 0.27340661882111583,
+     "reference": 0.273406618821116,
+     "agrees": true
+    },
+    {
+     "what": "all: S1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 proportion",
+     "fieldwork": 0.075,
+     "reference": 0.075,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 lower",
+     "fieldwork": 0.024390410681310627,
+     "reference": 0.024390410681310627,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 upper",
+     "fieldwork": 0.20821168431192819,
+     "reference": 0.20821168431192819,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 weight",
+     "fieldwork": 0.09307618845870923,
+     "reference": 0.09307618845870973,
+     "agrees": true
+    },
+    {
+     "what": "all: S2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 proportion",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 lower",
+     "fieldwork": 0.0010014454858975222,
+     "reference": 0.0010014454858975222,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 upper",
+     "fieldwork": 0.21141138805179774,
+     "reference": 0.21141138805179774,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 weight",
+     "fieldwork": 0.018065427411780733,
+     "reference": 0.018065427411780858,
+     "agrees": true
+    },
+    {
+     "what": "all: S3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 proportion",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 lower",
+     "fieldwork": 0.1151844440652334,
+     "reference": 0.1151844440652334,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 upper",
+     "fieldwork": 0.23504656523364537,
+     "reference": 0.23504656523364537,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 weight",
+     "fieldwork": 0.4146011712556644,
+     "reference": 0.4146011712556632,
+     "agrees": true
+    },
+    {
+     "what": "all: S4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 proportion",
+     "fieldwork": 0.13333333333333333,
+     "reference": 0.13333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 lower",
+     "fieldwork": 0.06810611585730643,
+     "reference": 0.06810611585730643,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 upper",
+     "fieldwork": 0.24463155415245824,
+     "reference": 0.24463155415245824,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 weight",
+     "fieldwork": 0.20085059405272976,
+     "reference": 0.20085059405273023,
+     "agrees": true
+    },
+    {
+     "what": "all: S5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.06593981247924371
+   },
+   "agrees": true
+  },
+  {
+   "name": "Three regions, one study each with all events, left out, and alone: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "reference": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "east: proportion",
+     "fieldwork": 0.1670006092679669,
+     "reference": 0.16700060926796695,
+     "agrees": true
+    },
+    {
+     "what": "east: lower",
+     "fieldwork": 0.07727163709586723,
+     "reference": 0.07727163709586726,
+     "agrees": true
+    },
+    {
+     "what": "east: upper",
+     "fieldwork": 0.3243037694576115,
+     "reference": 0.3243037694576116,
+     "agrees": true
+    },
+    {
+     "what": "east: predictionLower",
+     "fieldwork": 0.01760448078833083,
+     "reference": 0.017604480788330816,
+     "agrees": true
+    },
+    {
+     "what": "east: predictionUpper",
+     "fieldwork": 0.69163402379785,
+     "reference": 0.6916340237978502,
+     "agrees": true
+    },
+    {
+     "what": "east: tau2",
+     "fieldwork": 0.23974101099248768,
+     "reference": 0.2397410109924877,
+     "agrees": true
+    },
+    {
+     "what": "east: q",
+     "fieldwork": 16.531186771569846,
+     "reference": 16.531186771569843,
+     "agrees": true
+    },
+    {
+     "what": "east: i2",
+     "fieldwork": 0.8185248257457615,
+     "reference": 0.8185248257457615,
+     "agrees": true
+    },
+    {
+     "what": "east: qp",
+     "fieldwork": 0.0008822875324658615,
+     "reference": 0.0008822875324658625,
+     "agrees": true
+    },
+    {
+     "what": "east: the studies pooled",
+     "fieldwork": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "reference": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "east: A1 proportion",
+     "fieldwork": 0.15,
+     "reference": 0.15,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 lower",
+     "fieldwork": 0.10690696763625243,
+     "reference": 0.10690696763625243,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 upper",
+     "fieldwork": 0.20644802537616583,
+     "reference": 0.20644802537616583,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 weight",
+     "fieldwork": 0.2697380033257887,
+     "reference": 0.2697380033257886,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 proportion",
+     "fieldwork": 0.22777777777777777,
+     "reference": 0.22777777777777777,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 lower",
+     "fieldwork": 0.17232659372320913,
+     "reference": 0.17232659372320913,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 upper",
+     "fieldwork": 0.29471845431064986,
+     "reference": 0.29471845431064986,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 weight",
+     "fieldwork": 0.2773245517801627,
+     "reference": 0.27732455178016263,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 proportion",
+     "fieldwork": 0.09166666666666666,
+     "reference": 0.09166666666666666,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 lower",
+     "fieldwork": 0.06111724147017731,
+     "reference": 0.06111724147017731,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 upper",
+     "fieldwork": 0.13528589989599132,
+     "reference": 0.13528589989599132,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 weight",
+     "fieldwork": 0.2596608400455864,
+     "reference": 0.25966084004558637,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 proportion",
+     "fieldwork": 0.2571428571428571,
+     "reference": 0.2571428571428571,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 lower",
+     "fieldwork": 0.13956824022363942,
+     "reference": 0.13956824022363942,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 upper",
+     "fieldwork": 0.4248576824977693,
+     "reference": 0.42485768249776923,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 weight",
+     "fieldwork": 0.19327660484846224,
+     "reference": 0.19327660484846224,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: proportion",
+     "fieldwork": 0.20172307887504104,
+     "reference": 0.20172307887504104,
+     "agrees": true
+    },
+    {
+     "what": "west: lower",
+     "fieldwork": 0.0043405339745595005,
+     "reference": 0.004340533974559504,
+     "agrees": true
+    },
+    {
+     "what": "west: upper",
+     "fieldwork": 0.9360931555641866,
+     "reference": 0.9360931555641864,
+     "agrees": true
+    },
+    {
+     "what": "west: predictionLower",
+     "fieldwork": 3.6078332101895393e-06,
+     "reference": 3.6078332101895393e-06,
+     "agrees": true
+    },
+    {
+     "what": "west: predictionUpper",
+     "fieldwork": 0.9999435037719709,
+     "reference": 0.9999435037719709,
+     "agrees": true
+    },
+    {
+     "what": "west: tau2",
+     "fieldwork": 10.152070263571968,
+     "reference": 10.152070263571968,
+     "agrees": true
+    },
+    {
+     "what": "west: q",
+     "fieldwork": 35.642721892201784,
+     "reference": 35.64272189220178,
+     "agrees": true
+    },
+    {
+     "what": "west: i2",
+     "fieldwork": 0.8877751252528457,
+     "reference": 0.8877751252528456,
+     "agrees": true
+    },
+    {
+     "what": "west: qp",
+     "fieldwork": 3.427143619422807e-07,
+     "reference": 3.42714361942282e-07,
+     "agrees": true
+    },
+    {
+     "what": "west: the studies pooled",
+     "fieldwork": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "reference": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "west: B1 proportion",
+     "fieldwork": 0.041666666666666664,
+     "reference": 0.041666666666666664,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 lower",
+     "fieldwork": 0.017449018002115273,
+     "reference": 0.017449018002115273,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 upper",
+     "fieldwork": 0.09620514450076754,
+     "reference": 0.09620514450076754,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 weight",
+     "fieldwork": 0.2063714198374873,
+     "reference": 0.2063714198374873,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 proportion",
+     "fieldwork": 0.15555555555555556,
+     "reference": 0.15555555555555556,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 lower",
+     "fieldwork": 0.09434440845771774,
+     "reference": 0.09434440845771774,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 upper",
+     "fieldwork": 0.24570629238273667,
+     "reference": 0.24570629238273672,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 weight",
+     "fieldwork": 0.2088734661215094,
+     "reference": 0.2088734661215094,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 proportion",
+     "fieldwork": 1,
+     "reference": 1.0,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 lower",
+     "fieldwork": 0.8821087453616493,
+     "reference": 0.8821087453616493,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 upper",
+     "fieldwork": 0.9994892035094947,
+     "reference": 0.9994892035094947,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 weight",
+     "fieldwork": 0.1757117593728824,
+     "reference": 0.1757117593728824,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 proportion",
+     "fieldwork": 0.02666666666666667,
+     "reference": 0.02666666666666667,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 lower",
+     "fieldwork": 0.006679085005961149,
+     "reference": 0.006679085005961149,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 upper",
+     "fieldwork": 0.10042134257985698,
+     "reference": 0.10042134257985698,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 weight",
+     "fieldwork": 0.20046993273007138,
+     "reference": 0.20046993273007138,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 proportion",
+     "fieldwork": 0.08461538461538462,
+     "reference": 0.08461538461538462,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 lower",
+     "fieldwork": 0.04747609492739213,
+     "reference": 0.04747609492739213,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 upper",
+     "fieldwork": 0.14634409134946427,
+     "reference": 0.14634409134946427,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 weight",
+     "fieldwork": 0.20857342193804967,
+     "reference": 0.20857342193804967,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "between groups: q",
+     "fieldwork": 0.024207442711219298,
+     "reference": 0.024207442711219305,
+     "agrees": true
+    },
+    {
+     "what": "between groups: df",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "between groups: p",
+     "fieldwork": 0.8763582480253169,
+     "reference": 0.8763582480253169,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "east": 0.2397410109784579,
+    "west": 10.152070259210147
+   },
+   "agrees": true
+  },
+  {
+   "name": "Three regions as above: DerSimonian-Laird, normal interval",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "reference": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "east: proportion",
+     "fieldwork": 0.16690050480843882,
+     "reference": 0.16690050480843885,
+     "agrees": true
+    },
+    {
+     "what": "east: lower",
+     "fieldwork": 0.10559931511789929,
+     "reference": 0.10559931511789933,
+     "agrees": true
+    },
+    {
+     "what": "east: upper",
+     "fieldwork": 0.25369370206878067,
+     "reference": 0.25369370206878067,
+     "agrees": true
+    },
+    {
+     "what": "east: predictionLower",
+     "fieldwork": 0.018424249471889743,
+     "reference": 0.01842424947188972,
+     "agrees": true
+    },
+    {
+     "what": "east: predictionUpper",
+     "fieldwork": 0.6813496179013568,
+     "reference": 0.6813496179013573,
+     "agrees": true
+    },
+    {
+     "what": "east: tau2",
+     "fieldwork": 0.23004877231932094,
+     "reference": 0.230048772319321,
+     "agrees": true
+    },
+    {
+     "what": "east: q",
+     "fieldwork": 16.531186771569846,
+     "reference": 16.531186771569843,
+     "agrees": true
+    },
+    {
+     "what": "east: i2",
+     "fieldwork": 0.8185248257457615,
+     "reference": 0.8185248257457615,
+     "agrees": true
+    },
+    {
+     "what": "east: qp",
+     "fieldwork": 0.0008822875324658615,
+     "reference": 0.0008822875324658625,
+     "agrees": true
+    },
+    {
+     "what": "east: the studies pooled",
+     "fieldwork": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "reference": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "east: A1 proportion",
+     "fieldwork": 0.15,
+     "reference": 0.15,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 lower",
+     "fieldwork": 0.10690696763625243,
+     "reference": 0.10690696763625243,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 upper",
+     "fieldwork": 0.20644802537616583,
+     "reference": 0.20644802537616583,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 weight",
+     "fieldwork": 0.27028392983607147,
+     "reference": 0.2702839298360714,
+     "agrees": true
+    },
+    {
+     "what": "east: A1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 proportion",
+     "fieldwork": 0.22777777777777777,
+     "reference": 0.22777777777777777,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 lower",
+     "fieldwork": 0.17232659372320913,
+     "reference": 0.17232659372320913,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 upper",
+     "fieldwork": 0.29471845431064986,
+     "reference": 0.29471845431064986,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 weight",
+     "fieldwork": 0.2781674463106683,
+     "reference": 0.2781674463106683,
+     "agrees": true
+    },
+    {
+     "what": "east: A2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 proportion",
+     "fieldwork": 0.09166666666666666,
+     "reference": 0.09166666666666666,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 lower",
+     "fieldwork": 0.06111724147017731,
+     "reference": 0.06111724147017731,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 upper",
+     "fieldwork": 0.13528589989599132,
+     "reference": 0.13528589989599132,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 weight",
+     "fieldwork": 0.2598369557624294,
+     "reference": 0.2598369557624294,
+     "agrees": true
+    },
+    {
+     "what": "east: A3 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 proportion",
+     "fieldwork": 0.2571428571428571,
+     "reference": 0.2571428571428571,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 lower",
+     "fieldwork": 0.13956824022363942,
+     "reference": 0.13956824022363942,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 upper",
+     "fieldwork": 0.4248576824977693,
+     "reference": 0.42485768249776923,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 weight",
+     "fieldwork": 0.19171166809083084,
+     "reference": 0.19171166809083084,
+     "agrees": true
+    },
+    {
+     "what": "east: A4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: proportion",
+     "fieldwork": 0.13952713770807998,
+     "reference": 0.13952713770807998,
+     "agrees": true
+    },
+    {
+     "what": "west: lower",
+     "fieldwork": 0.04483424485181206,
+     "reference": 0.04483424485181206,
+     "agrees": true
+    },
+    {
+     "what": "west: upper",
+     "fieldwork": 0.3590399951455531,
+     "reference": 0.3590399951455531,
+     "agrees": true
+    },
+    {
+     "what": "west: predictionLower",
+     "fieldwork": 0.0018200474220182838,
+     "reference": 0.0018200474220182838,
+     "agrees": true
+    },
+    {
+     "what": "west: predictionUpper",
+     "fieldwork": 0.9351497005810873,
+     "reference": 0.9351497005810873,
+     "agrees": true
+    },
+    {
+     "what": "west: tau2",
+     "fieldwork": 1.588566310368156,
+     "reference": 1.5885663103681553,
+     "agrees": true
+    },
+    {
+     "what": "west: q",
+     "fieldwork": 35.642721892201784,
+     "reference": 35.64272189220178,
+     "agrees": true
+    },
+    {
+     "what": "west: i2",
+     "fieldwork": 0.8877751252528457,
+     "reference": 0.8877751252528456,
+     "agrees": true
+    },
+    {
+     "what": "west: qp",
+     "fieldwork": 3.427143619422807e-07,
+     "reference": 3.42714361942282e-07,
+     "agrees": true
+    },
+    {
+     "what": "west: the studies pooled",
+     "fieldwork": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "reference": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "west: B1 proportion",
+     "fieldwork": 0.041666666666666664,
+     "reference": 0.041666666666666664,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 lower",
+     "fieldwork": 0.017449018002115273,
+     "reference": 0.017449018002115273,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 upper",
+     "fieldwork": 0.09620514450076754,
+     "reference": 0.09620514450076754,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 weight",
+     "fieldwork": 0.22259654200159296,
+     "reference": 0.22259654200159296,
+     "agrees": true
+    },
+    {
+     "what": "west: B1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 proportion",
+     "fieldwork": 0.15555555555555556,
+     "reference": 0.15555555555555556,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 lower",
+     "fieldwork": 0.09434440845771774,
+     "reference": 0.09434440845771774,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 upper",
+     "fieldwork": 0.24570629238273667,
+     "reference": 0.24570629238273672,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 weight",
+     "fieldwork": 0.23910805010987252,
+     "reference": 0.23910805010987254,
+     "agrees": true
+    },
+    {
+     "what": "west: B2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 proportion",
+     "fieldwork": 1,
+     "reference": 1.0,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 lower",
+     "fieldwork": 0.8821087453616493,
+     "reference": 0.8821087453616493,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 upper",
+     "fieldwork": 0.9994892035094947,
+     "reference": 0.9994892035094947,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 weight",
+     "fieldwork": 0.11097190829779059,
+     "reference": 0.11097190829779058,
+     "agrees": true
+    },
+    {
+     "what": "west: B3 corrected",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 proportion",
+     "fieldwork": 0.02666666666666667,
+     "reference": 0.02666666666666667,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 lower",
+     "fieldwork": 0.006679085005961149,
+     "reference": 0.006679085005961149,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 upper",
+     "fieldwork": 0.10042134257985698,
+     "reference": 0.10042134257985698,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 weight",
+     "fieldwork": 0.19030156010532703,
+     "reference": 0.190301560105327,
+     "agrees": true
+    },
+    {
+     "what": "west: B4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 proportion",
+     "fieldwork": 0.08461538461538462,
+     "reference": 0.08461538461538462,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 lower",
+     "fieldwork": 0.04747609492739213,
+     "reference": 0.04747609492739213,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 upper",
+     "fieldwork": 0.14634409134946427,
+     "reference": 0.14634409134946427,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 weight",
+     "fieldwork": 0.2370219394854169,
+     "reference": 0.23702193948541694,
+     "agrees": true
+    },
+    {
+     "what": "west: B5 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "between groups: q",
+     "fieldwork": 0.09457406450809924,
+     "reference": 0.09457406450809949,
+     "agrees": true
+    },
+    {
+     "what": "between groups: df",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "between groups: p",
+     "fieldwork": 0.7584407793640939,
+     "reference": 0.7584407793640936,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "east": 0.2397410109784579,
+    "west": 10.152070259210147
+   },
+   "agrees": true
+  },
+  {
+   "name": "Four studies that agree, no between-study variance: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.10005560561898227,
+     "reference": 0.10005560561898227,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07098292049210113,
+     "reference": 0.07098292049210113,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.13925087206553752,
+     "reference": 0.13925087206553755,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.06275452187337044,
+     "reference": 0.06275452187337041,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.15584171343416722,
+     "reference": 0.15584171343416728,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 0.1110550135152117,
+     "reference": 0.1110550135152117,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.9904785547976325,
+     "reference": 0.9904785547976325,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+     ],
+     "reference": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: H1 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: H1 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: H1 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: H1 weight",
+     "fieldwork": 0.25003472704542296,
+     "reference": 0.25003472704542296,
+     "agrees": true
+    },
+    {
+     "what": "all: H1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: H2 proportion",
+     "fieldwork": 0.105,
+     "reference": 0.105,
+     "agrees": true
+    },
+    {
+     "what": "all: H2 lower",
+     "fieldwork": 0.06946378379132892,
+     "reference": 0.06946378379132892,
+     "agrees": true
+    },
+    {
+     "what": "all: H2 upper",
+     "fieldwork": 0.1556744388698811,
+     "reference": 0.1556744388698811,
+     "agrees": true
+    },
+    {
+     "what": "all: H2 weight",
+     "fieldwork": 0.26107792748992914,
+     "reference": 0.26107792748992914,
+     "agrees": true
+    },
+    {
+     "what": "all: H2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: H3 proportion",
+     "fieldwork": 0.095,
+     "reference": 0.095,
+     "agrees": true
+    },
+    {
+     "what": "all: H3 lower",
+     "fieldwork": 0.06141518895367957,
+     "reference": 0.06141518895367957,
+     "agrees": true
+    },
+    {
+     "what": "all: H3 upper",
+     "fieldwork": 0.14413034048486242,
+     "reference": 0.14413034048486242,
+     "agrees": true
+    },
+    {
+     "what": "all: H3 weight",
+     "fieldwork": 0.23885261841922487,
+     "reference": 0.23885261841922487,
+     "agrees": true
+    },
+    {
+     "what": "all: H3 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: H4 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: H4 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: H4 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: H4 weight",
+     "fieldwork": 0.25003472704542296,
+     "reference": 0.25003472704542296,
+     "agrees": true
+    },
+    {
+     "what": "all: H4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.0
+   },
+   "agrees": true
+  },
+  {
+   "name": "Four identical studies: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.09999999999999998,
+     "reference": 0.09999999999999998,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07094391512166863,
+     "reference": 0.07094391512166862,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.13917373176996864,
+     "reference": 0.13917373176996867,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": 0.06272027178159593,
+     "reference": 0.06272027178159591,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": 0.1557558398186563,
+     "reference": 0.15575583981865634,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0,
+     "reference": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 1,
+     "reference": 1.0,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "reference": [
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: I1 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I3 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 proportion",
+     "fieldwork": 0.1,
+     "reference": 0.1,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 lower",
+     "fieldwork": 0.0654246889762836,
+     "reference": 0.0654246889762836,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 upper",
+     "fieldwork": 0.14991643266426036,
+     "reference": 0.14991643266426036,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 weight",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: I4 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.0
+   },
+   "agrees": true
+  },
+  {
+   "name": "Two studies: Paule-Mandel, Hartung-Knapp",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1764955101669773,
+     "reference": 0.17649551016697726,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.00047119614562246955,
+     "reference": 0.00047119614562246906,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.9898413354423019,
+     "reference": 0.9898413354423019,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.3825726726966282,
+     "reference": 0.3825726726966283,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.510404757438108,
+     "reference": 5.510404757438108,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.8185251276414549,
+     "reference": 0.8185251276414549,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.018903671726734,
+     "reference": 0.018903671726734145,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "T1",
+      "T2"
+     ],
+     "reference": [
+      "T1",
+      "T2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: T1 proportion",
+     "fieldwork": 0.1125,
+     "reference": 0.1125,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 lower",
+     "fieldwork": 0.05958321738697394,
+     "reference": 0.05958321738697394,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 upper",
+     "fieldwork": 0.202303140230964,
+     "reference": 0.202303140230964,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 weight",
+     "fieldwork": 0.45680764108071525,
+     "reference": 0.4568076410807153,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 proportion",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 lower",
+     "fieldwork": 0.180670857595602,
+     "reference": 0.180670857595602,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 upper",
+     "fieldwork": 0.33505367049430923,
+     "reference": 0.33505367049430923,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 weight",
+     "fieldwork": 0.5431923589192847,
+     "reference": 0.5431923589192847,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.38257140290936403
+   },
+   "agrees": true
+  },
+  {
+   "name": "Two studies: DerSimonian-Laird, normal interval",
+   "figures": [
+    {
+     "what": "groups not pooled, with their studies",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: proportion",
+     "fieldwork": 0.1764955101669773,
+     "reference": 0.17649551016697732,
+     "agrees": true
+    },
+    {
+     "what": "all: lower",
+     "fieldwork": 0.07697181516084019,
+     "reference": 0.07697181516084015,
+     "agrees": true
+    },
+    {
+     "what": "all: upper",
+     "fieldwork": 0.35518454147692036,
+     "reference": 0.3551845414769206,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionLower",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: predictionUpper",
+     "fieldwork": null,
+     "reference": null,
+     "agrees": true
+    },
+    {
+     "what": "all: tau2",
+     "fieldwork": 0.38257267269662826,
+     "reference": 0.382572672696629,
+     "agrees": true
+    },
+    {
+     "what": "all: q",
+     "fieldwork": 5.510404757438108,
+     "reference": 5.510404757438108,
+     "agrees": true
+    },
+    {
+     "what": "all: i2",
+     "fieldwork": 0.8185251276414549,
+     "reference": 0.8185251276414549,
+     "agrees": true
+    },
+    {
+     "what": "all: qp",
+     "fieldwork": 0.018903671726734,
+     "reference": 0.018903671726734145,
+     "agrees": true
+    },
+    {
+     "what": "all: the studies pooled",
+     "fieldwork": [
+      "T1",
+      "T2"
+     ],
+     "reference": [
+      "T1",
+      "T2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "all: T1 proportion",
+     "fieldwork": 0.1125,
+     "reference": 0.1125,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 lower",
+     "fieldwork": 0.05958321738697394,
+     "reference": 0.05958321738697394,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 upper",
+     "fieldwork": 0.202303140230964,
+     "reference": 0.202303140230964,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 weight",
+     "fieldwork": 0.4568076410807153,
+     "reference": 0.4568076410807153,
+     "agrees": true
+    },
+    {
+     "what": "all: T1 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 proportion",
+     "fieldwork": 0.25,
+     "reference": 0.25,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 lower",
+     "fieldwork": 0.180670857595602,
+     "reference": 0.180670857595602,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 upper",
+     "fieldwork": 0.33505367049430923,
+     "reference": 0.33505367049430923,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 weight",
+     "fieldwork": 0.5431923589192847,
+     "reference": 0.5431923589192846,
+     "agrees": true
+    },
+    {
+     "what": "all: T2 corrected",
+     "fieldwork": false,
+     "reference": false,
+     "agrees": true
+    }
+   ],
+   "statsmodelsIteratedTau2": {
+    "all": 0.38257140290936403
+   },
+   "agrees": true
+  }
+ ],
+ "notEstablished": [
+  "That the method is right. Agreement means Fieldwork and statsmodels give the same numbers on these cases; where both share a method's flaw, they agree on it, as they did on the unfloored Hartung-Knapp.",
+  "That the interval covers the true proportion at its stated rate. Coverage is a property of the method, measured by simulation, which this check does not run; with few or sparse studies the logit model is known to be biased (Lin and Chu 2020).",
+  "That the studies measure the same thing in comparable people: the reviewer's judgement.",
+  "That the logit model is the right one. The binomial-normal model, which needs no 0.5, is the next step.",
+  "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, so the reference is scipy's root of the estimating equation, written here.",
+  "The floor of the modified Hartung-Knapp against a second implementation: statsmodels does not floor the scale, so max(1, scale) is applied here to statsmodels' own figures."
+ ],
+ "agrees": true
+}
