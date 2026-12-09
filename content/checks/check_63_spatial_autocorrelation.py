@@ -11,19 +11,21 @@ The rules Fieldwork states, read here as the specification:
 - Global I = n/S0 * sum(z * Wz) / sum(z^2), with E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum(z^2), z standardised
   by the population standard deviation; quadrant 1 HH, 2 LH, 3 LL, 4 HL.
 - By rate, each area's rate standardised first as Assuncao and Reis (1999).
-- p-values from 999 shuffles: the smaller tail count plus 1, over the shuffles plus 1. Global by permuting all values,
-  local by conditional randomisation.
+- p-values from 999 shuffles: the smaller tail count plus 1, over the shuffles plus 1, a shuffle tied with the observed
+  value counted in either tail. Global by permuting all values, local by conditional randomisation.
 
 How each figure is recomputed, by other authors:
 
-- **Neighbours**: libpysal `Queen.from_dataframe` on the layer dissolved by id; islands joined by
-  `KNN.from_dataframe(k=1)` and `attach_islands`.
+- **Neighbours**: libpysal `Queen.from_dataframe` on the layer dissolved by id; each island joined to its
+  `KNN.from_dataframe(k=1)` nearest both ways, here. libpysal's `attach_islands` is run beside it, and where it joins
+  an island one way only, that is listed as a finding about libpysal.
 - **I, E[I], each local I and quadrant**: esda `Moran`, `Moran_Local`, `Moran_Rate` and `Moran_Local_Rate`
   (`adjusted=True`, esda's `assuncao_rate`).
-- **Global p**: esda's own, from 99,999 permutations. Fieldwork's shuffles are a different random stream (mulberry32
+- **Global p**: exact where every ordering of the values can be listed (n! up to 200,000), a tie counted in either
+  tail; otherwise esda's own, from 99,999 permutations. Fieldwork's shuffles are a different random stream (mulberry32
   with the declared seed), so its p is a 999-draw estimate of the same quantity.
 - **Local p**: exact, wherever the draws can be listed (C(n-1, k) up to 200,000): every set of k values from the other
-  n-1 areas, counted here, a draw within 1e-9 of the observed counting as at or above it, as esda's rule says. Where
+  n-1 areas, counted here, a draw within 1e-9 of the observed counted as at least as extreme in either tail. Where
   they cannot be listed, esda's own p from 99,999 permutations.
 
 **Amended after the first run, 2026-12-08, and recorded as such.** The first run took esda's local p as the reference
@@ -33,6 +35,13 @@ and esda 0.039. Rounding split ties in both implementations, in different direct
 autocorrelation 0.1.1: a tie within 1e-9 counts at or above) and the reference made exact. esda's p is still recorded
 beside each, and where it differs from the exact p beyond the criterion that is listed as a finding about esda, not a
 failure of this check.
+
+**Amended again, 2026-12-09, after the review of Fieldwork PR #10 and #39.** The exact local p counts a tie in either
+tail (esda's folding counts it on the upper tail only, and Fieldwork had followed it). A fifth layer, two islands with
+the first nearest the second, found Fieldwork cutting both islands off from the mainland (repaired), and found
+libpysal's `attach_islands` joining the second island one way only: it sets an island's list to its nearest alone,
+losing the first island's link. The reference now joins islands both ways from libpysal's KNN, and the global p is
+exact where the orderings can be listed.
 
 Criteria, fixed before running:
 
@@ -61,7 +70,7 @@ import geopandas as gpd
 import esda
 import libpysal
 from esda.smoothing import assuncao_rate
-from libpysal.weights import KNN, Queen, attach_islands
+from libpysal.weights import KNN, W, Queen, attach_islands
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
@@ -100,6 +109,30 @@ def exact_local_p(z, i, k, observed_sum):
             up += 1
         if reaches(target, s):
             down += 1
+    return min(up, down) / total
+
+
+def exact_global_p(z, neighbours, ids):
+    """The share of every ordering of the values over the areas whose Moran's I is at least as extreme as the observed,
+    on the smaller tail, a tie counted in either; None where there are more orderings than EXACT_LIMIT. Rows
+    standardised, so I is z'Wz / z'z."""
+    n = len(z)
+    if math.factorial(n) > EXACT_LIMIT:
+        return None
+    index = {fid: k for k, fid in enumerate(ids)}
+    rows = [[index[j] for j in neighbours[fid]] for fid in ids]
+    ss = sum(v * v for v in z)
+
+    def moran(values):
+        return sum(values[i] * sum(values[j] for j in rows[i]) / len(rows[i]) for i in range(n)) / ss
+
+    observed = moran(z)
+    total = up = down = 0
+    for order in itertools.permutations(z):
+        s = moran(order)
+        total += 1
+        up += reaches(s, observed)
+        down += reaches(observed, s)
     return min(up, down) / total
 
 
@@ -148,8 +181,24 @@ def reference_case(case):
     gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
     w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
     islands = sorted(w.islands)
+    attach_finding = None
     if islands:
-        w = attach_islands(w, KNN.from_dataframe(gdf, k=1, use_index=True, silence_warnings=True))
+        knn = KNN.from_dataframe(gdf, k=1, use_index=True, silence_warnings=True)
+        # EACH ISLAND TO ITS NEAREST, BOTH WAYS, joined here from libpysal's own KNN (k = 1). attach_islands means to
+        # join them both ways, and sets an island's list to its nearest alone, so a link an earlier island made to it is
+        # lost and the weights go one way (found 2026-12-09, the review of Fieldwork PR #39). Where it differs, that is
+        # recorded as a finding about libpysal, as esda's p is.
+        joined = {i: list(w.neighbors[i]) for i in ids}
+        for island in islands:
+            nb = knn.neighbors[island][0]
+            if nb not in joined[island]:
+                joined[island].append(nb)
+            if island not in joined[nb]:
+                joined[nb].append(island)
+        theirs = attach_islands(w, knn)
+        if any(sorted(theirs.neighbors[i]) != sorted(joined[i]) for i in ids):
+            attach_finding = {i: sorted(theirs.neighbors[i]) for i in ids if sorted(theirs.neighbors[i]) != sorted(joined[i])}
+        w = W(joined, id_order=ids, silence_warnings=True)
     neighbours = {i: sorted(w.neighbors[i]) for i in ids}
     w.transform = "r"
     np.random.seed(SEED)
@@ -166,11 +215,13 @@ def reference_case(case):
               if o["measure"] == "rate" else np.array([k[2] for k in kept]))
     z = (y_used - y_used.mean()) / y_used.std()
     index = {fid: n for n, fid in enumerate(ids)}
+    exact_global = exact_global_p(list(z), neighbours, ids)
     exact = {fid: exact_local_p(list(z), index[fid], len(neighbours[fid]), sum(z[index[j]] for j in neighbours[fid]))
              for fid in ids}
     return {"ids": ids, "excluded": sorted(excluded), "islands": islands, "neighbours": neighbours, "exact": exact,
+            "attachIslands": attach_finding,
             "links": int(sum(len(v) for v in neighbours.values())),
-            "global": {"i": float(g.I), "expected": float(g.EI), "p": float(g.p_sim)},
+            "global": {"i": float(g.I), "expected": float(g.EI), "p": float(g.p_sim), "exact": exact_global},
             "local": {i: {"localI": float(loc.Is[k]), "quadrant": int(loc.q[k]), "p": float(loc.p_sim[k])}
                       for k, i in enumerate(ids)}}
 
@@ -179,7 +230,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     shuffles = fixture["declaredParameters"]["shuffles"]
     inputs, outputs = fixture["input"]["cases"], fixture["output"]["cases"]
-    cases, esda_findings = [], []
+    cases, esda_findings, libpysal_findings = [], [], []
     if [c["name"] for c in inputs] != [c["name"] for c in outputs]:
         cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
                       "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
@@ -203,8 +254,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("global I", out["global"]["i"], ref["global"]["i"], close(out["global"]["i"], ref["global"]["i"]))
         add("E[I]", out["global"]["expected"], ref["global"]["expected"],
             close(out["global"]["expected"], ref["global"]["expected"]))
-        add("global p (999 shuffles against esda's 99,999)", out["global"]["p"], ref["global"]["p"],
-            p_close(out["global"]["p"], ref["global"]["p"], shuffles))
+        q = ref["global"]["exact"]
+        if q is None:
+            add("global p (999 shuffles against esda's 99,999)", out["global"]["p"], ref["global"]["p"],
+                p_close(out["global"]["p"], ref["global"]["p"], shuffles))
+        else:
+            figures.append({"what": "global p (exact, every ordering)", "fieldwork": out["global"]["p"], "reference": q,
+                            "esda": ref["global"]["p"], "agrees": bool(p_close(out["global"]["p"], q, shuffles))})
+            if not p_close(ref["global"]["p"], q, PERMUTATIONS):
+                esda_findings.append({"case": case["name"], "area": "(global)", "exact": q, "esda": ref["global"]["p"],
+                                      "fieldwork": out["global"]["p"]})
         local = {a["id"]: a for a in out["local"]}
         tested = sorted(a["id"] for a in out["local"])
         add("areas tested", tested, sorted(ref["ids"]), tested == sorted(ref["ids"]))
@@ -222,6 +281,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                             "agrees": bool(p_close(a["p"], reference, shuffles))})
             if q is not None and not p_close(r["p"], q, PERMUTATIONS):
                 esda_findings.append({"case": case["name"], "area": i, "exact": q, "esda": r["p"], "fieldwork": a["p"]})
+        if ref["attachIslands"]:
+            libpysal_findings.append({"case": case["name"], "attachIslands": ref["attachIslands"],
+                                      "bothWays": {i: ref["neighbours"][i] for i in ref["attachIslands"]}})
         cases.append({"name": case["name"], "figures": figures, "agrees": all(f["agrees"] for f in figures)})
     return {
         "check": "63-spatial-autocorrelation",
@@ -233,12 +295,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                     "operation": fixture["operation"]},
         "criterion": {"neighbours": "the same areas left out, islands and neighbour lists, exactly",
                       "statistics": f"I, E[I] and each local I within {REL} relative ({ABS} absolute near 0); each quadrant exactly",
-                      "p": f"|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / {shuffles}) + 0.002; local p_ref exact where at most "
-                             f"{EXACT_LIMIT} draws, else esda with {PERMUTATIONS} permutations; global p_ref esda's"},
+                      "p": f"|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / {shuffles}) + 0.002; p_ref exact, a tie counted in either "
+                             f"tail, where at most {EXACT_LIMIT} draws or orderings, else esda with {PERMUTATIONS} permutations"},
         "cases": cases,
         "esdaFindings": {"note": "Areas where esda's own local p, from 99,999 permutations, is further from the exact p than "
                                  "its permutations allow: ties split by rounding in esda. Recorded, not counted against "
                                  "Fieldwork.", "areas": esda_findings},
+        "libpysalFindings": {"note": "Layers where libpysal's attach_islands joins an island one way only: it sets an island's "
+                                     "list to its nearest alone, losing a link an earlier island made to it. The reference "
+                                     "joins each island to its KNN (k = 1) nearest both ways. Recorded, not counted against "
+                                     "Fieldwork.", "layers": libpysal_findings},
         "notEstablished": [
             "That the method is right. Agreement means Fieldwork and PySAL give the same figures on these layers; where "
             "both share a definition's weakness, they agree on it.",
@@ -265,4 +331,6 @@ if __name__ == "__main__":
             print("    DIVERGES", f)
     for f in report["esdaFindings"]["areas"]:
         print("  esda differs from exact:", f)
+    for f in report["libpysalFindings"]["layers"]:
+        print("  attach_islands one way:", f)
     print(f"Wrote {RESULT.relative_to(HERE.parent.parent)}")

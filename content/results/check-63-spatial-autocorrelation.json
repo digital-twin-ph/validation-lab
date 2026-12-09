@@ -1,6 +1,6 @@
 {
  "check": "63-spatial-autocorrelation",
- "ranAt": "2026-12-09T11:51:57.445649+00:00",
+ "ranAt": "2026-12-09T12:42:27.141228+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "spatial-autocorrelation-001",
-  "sha256": "212bb15d5be36c264d8b2f9f7d244c34b5fe095915930d4196bbc0e721c61606",
+  "sha256": "046609953b88b5410d57b9406a4d94b65e6b88101cf949267d84807cda0bd5ae",
   "application": {
    "name": "Fieldwork",
    "version": "0.222.0"
@@ -26,7 +26,7 @@
  "criterion": {
   "neighbours": "the same areas left out, islands and neighbour lists, exactly",
   "statistics": "I, E[I] and each local I within 1e-12 relative (1e-12 absolute near 0); each quadrant exactly",
-  "p": "|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / 999) + 0.002; local p_ref exact where at most 200000 draws, else esda with 99999 permutations; global p_ref esda's"
+  "p": "|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / 999) + 0.002; p_ref exact, a tie counted in either tail, where at most 200000 draws or orderings, else esda with 99999 permutations"
  },
  "cases": [
   {
@@ -3747,6 +3747,207 @@
     }
    ],
    "agrees": true
+  },
+  {
+   "name": "Two islands, the first nearest the second, and a mainland of two",
+   "figures": [
+    {
+     "what": "areas left out",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "islands",
+     "fieldwork": [
+      "i0",
+      "i1"
+     ],
+     "reference": [
+      "i0",
+      "i1"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "neighbour links",
+     "fieldwork": 6,
+     "reference": 6,
+     "agrees": true
+    },
+    {
+     "what": "areas with neighbour lists",
+     "fieldwork": [
+      "i0",
+      "i1",
+      "i2",
+      "i3"
+     ],
+     "reference": [
+      "i0",
+      "i1",
+      "i2",
+      "i3"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "i0: neighbours",
+     "fieldwork": [
+      "i1"
+     ],
+     "reference": [
+      "i1"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "i1: neighbours",
+     "fieldwork": [
+      "i0",
+      "i2"
+     ],
+     "reference": [
+      "i0",
+      "i2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "i2: neighbours",
+     "fieldwork": [
+      "i1",
+      "i3"
+     ],
+     "reference": [
+      "i1",
+      "i3"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "i3: neighbours",
+     "fieldwork": [
+      "i2"
+     ],
+     "reference": [
+      "i2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "global I",
+     "fieldwork": -0.7266666666666667,
+     "reference": -0.7266666666666667,
+     "agrees": true
+    },
+    {
+     "what": "E[I]",
+     "fieldwork": -0.3333333333333333,
+     "reference": -0.3333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "global p (exact, every ordering)",
+     "fieldwork": 0.238,
+     "reference": 0.25,
+     "esda": 0.16727,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": [
+      "i0",
+      "i1",
+      "i2",
+      "i3"
+     ],
+     "reference": [
+      "i0",
+      "i1",
+      "i2",
+      "i3"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "i0: local I",
+     "fieldwork": -0.10999999999999999,
+     "reference": -0.10999999999999999,
+     "agrees": true
+    },
+    {
+     "what": "i0: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "i0: local p (exact)",
+     "fieldwork": 0.341,
+     "reference": 0.3333333333333333,
+     "esda": 1e-05,
+     "agrees": true
+    },
+    {
+     "what": "i1: local I",
+     "fieldwork": -0.7699999999999999,
+     "reference": -0.7699999999999999,
+     "agrees": true
+    },
+    {
+     "what": "i1: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "i1: local p (exact)",
+     "fieldwork": 0.322,
+     "reference": 0.3333333333333333,
+     "esda": 0.3374,
+     "agrees": true
+    },
+    {
+     "what": "i2: local I",
+     "fieldwork": -0.9099999999999998,
+     "reference": -0.9099999999999998,
+     "agrees": true
+    },
+    {
+     "what": "i2: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "i2: local p (exact)",
+     "fieldwork": 0.334,
+     "reference": 0.3333333333333333,
+     "esda": 0.3298,
+     "agrees": true
+    },
+    {
+     "what": "i3: local I",
+     "fieldwork": -0.3899999999999999,
+     "reference": -0.3899999999999999,
+     "agrees": true
+    },
+    {
+     "what": "i3: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "i3: local p (exact)",
+     "fieldwork": 0.331,
+     "reference": 0.3333333333333333,
+     "esda": 1e-05,
+     "agrees": true
+    }
+   ],
+   "agrees": true
   }
  ],
  "esdaFindings": {
@@ -3898,6 +4099,46 @@
     "exact": 0.319633307868602,
     "esda": 0.30352,
     "fieldwork": 0.302
+   },
+   {
+    "case": "Two islands, the first nearest the second, and a mainland of two",
+    "area": "(global)",
+    "exact": 0.25,
+    "esda": 0.16727,
+    "fieldwork": 0.238
+   },
+   {
+    "case": "Two islands, the first nearest the second, and a mainland of two",
+    "area": "i0",
+    "exact": 0.3333333333333333,
+    "esda": 1e-05,
+    "fieldwork": 0.341
+   },
+   {
+    "case": "Two islands, the first nearest the second, and a mainland of two",
+    "area": "i3",
+    "exact": 0.3333333333333333,
+    "esda": 1e-05,
+    "fieldwork": 0.331
+   }
+  ]
+ },
+ "libpysalFindings": {
+  "note": "Layers where libpysal's attach_islands joins an island one way only: it sets an island's list to its nearest alone, losing a link an earlier island made to it. The reference joins each island to its KNN (k = 1) nearest both ways. Recorded, not counted against Fieldwork.",
+  "layers": [
+   {
+    "case": "Two islands, the first nearest the second, and a mainland of two",
+    "attachIslands": {
+     "i1": [
+      "i2"
+     ]
+    },
+    "bothWays": {
+     "i1": [
+      "i0",
+      "i2"
+     ]
+    }
    }
   ]
  },

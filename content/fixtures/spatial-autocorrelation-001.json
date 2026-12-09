@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-001",
-  "exportedAt": "2026-12-09T11:51:53.712Z",
+  "exportedAt": "2026-12-09T12:41:21.850Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.222.0"
@@ -18,7 +18,7 @@
     "significance": 0.05,
     "neighbours": "queen",
     "weights": "row-standardised",
-    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands). Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). p-values: the smaller tail count plus 1 over shuffles plus 1; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
+    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands). Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). p-values: the smaller tail count plus 1 over shuffles plus 1, a shuffle tied with the observed value counted in either tail; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
   },
   "source": "Layers made up for this check, written in this builder.",
   "input": {
@@ -1240,6 +1240,69 @@
           "shuffles": 999,
           "seed": 20261208
         }
+      },
+      {
+        "name": "Two islands, the first nearest the second, and a mainland of two",
+        "features": [
+          {
+            "id": "i0",
+            "name": "i0",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,0],[1,0],[1,1],[0,1],[0,0]]
+              ]
+            },
+            "properties": {
+              "y": 4
+            }
+          },
+          {
+            "id": "i1",
+            "name": "i1",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[10,0],[11,0],[11,1],[10,1],[10,0]]
+              ]
+            },
+            "properties": {
+              "y": 1
+            }
+          },
+          {
+            "id": "i2",
+            "name": "i2",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[15,0],[16,0],[16,1],[15,1],[15,0]]
+              ]
+            },
+            "properties": {
+              "y": 7
+            }
+          },
+          {
+            "id": "i3",
+            "name": "i3",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[16,0],[17,0],[17,1],[16,1],[16,0]]
+              ]
+            },
+            "properties": {
+              "y": 3
+            }
+          }
+        ],
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 999,
+          "seed": 20261208
+        }
       }
     ]
   },
@@ -1379,9 +1442,9 @@
           "i": 0.5581250000000001,
           "expected": -0.0625,
           "p": 0.001,
-          "meanShuffled": -0.06326737773809848,
-          "sdShuffled": 0.14865064203409156,
-          "z": 4.180219938744619
+          "meanShuffled": -0.06326737773809843,
+          "sdShuffled": 0.14865064203409162,
+          "z": 4.180219938744617
         },
         "local": [
           {
@@ -1623,8 +1686,8 @@
           "expected": -0.0625,
           "p": 0.001,
           "meanShuffled": -0.06426128751232507,
-          "sdShuffled": 0.14720998892752615,
-          "z": 4.176433832703092
+          "sdShuffled": 0.14720998892752624,
+          "z": 4.176433832703089
         },
         "local": [
           {
@@ -1833,9 +1896,9 @@
           "i": -0.0628220551378446,
           "expected": -0.08333333333333333,
           "p": 0.454,
-          "meanShuffled": -0.07678293958118518,
-          "sdShuffled": 0.17803130633126155,
-          "z": 0.07841814302796646
+          "meanShuffled": -0.07678293958118527,
+          "sdShuffled": 0.17803130633126166,
+          "z": 0.07841814302796696
         },
         "local": [
           {
@@ -2222,9 +2285,9 @@
           "i": -0.26001394251394255,
           "expected": -0.02857142857142857,
           "p": 0.002,
-          "meanShuffled": -0.027833303058528276,
-          "sdShuffled": 0.0919096065397359,
-          "z": -2.526184674232438
+          "meanShuffled": -0.02783330305852829,
+          "sdShuffled": 0.09190960653973586,
+          "z": -2.526184674232439
         },
         "local": [
           {
@@ -2444,6 +2507,66 @@
             "quadrant": 4
           }
         ]
+      },
+      {
+        "name": "Two islands, the first nearest the second, and a mainland of two",
+        "areas": 4,
+        "links": 6,
+        "islands": [
+          "i0",
+          "i1"
+        ],
+        "excluded": [],
+        "neighbours": {
+          "i0": [
+            "i1"
+          ],
+          "i1": [
+            "i0",
+            "i2"
+          ],
+          "i2": [
+            "i1",
+            "i3"
+          ],
+          "i3": [
+            "i2"
+          ]
+        },
+        "global": {
+          "i": -0.7266666666666667,
+          "expected": -0.3333333333333333,
+          "p": 0.238,
+          "meanShuffled": -0.32437103770437137,
+          "sdShuffled": 0.37634052368775245,
+          "z": -1.0689670754034388
+        },
+        "local": [
+          {
+            "id": "i0",
+            "localI": -0.10999999999999999,
+            "p": 0.341,
+            "quadrant": 4
+          },
+          {
+            "id": "i1",
+            "localI": -0.7699999999999999,
+            "p": 0.322,
+            "quadrant": 2
+          },
+          {
+            "id": "i2",
+            "localI": -0.9099999999999998,
+            "p": 0.334,
+            "quadrant": 4
+          },
+          {
+            "id": "i3",
+            "localI": -0.3899999999999999,
+            "p": 0.331,
+            "quadrant": 2
+          }
+        ]
       }
     ]
   },
@@ -2451,6 +2574,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "212bb15d5be36c264d8b2f9f7d244c34b5fe095915930d4196bbc0e721c61606"
+    "value": "046609953b88b5410d57b9406a4d94b65e6b88101cf949267d84807cda0bd5ae"
   }
 }
