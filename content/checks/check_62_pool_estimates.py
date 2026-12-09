@@ -232,7 +232,12 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "criterion": {"figures": f"within {REL} relative ({ABS} absolute near 0) of statsmodels and scipy",
                       "studies": "the same studies left out and corrected, the same groups pooled"},
         "cases": cases,
-        "notEstablished": ["That the studies measure the same thing in comparable people: the reviewer's judgement.",
+        "notEstablished": ["That the method is right. Agreement means Fieldwork and statsmodels give the same numbers on these "
+                           "cases; where both share a method's flaw, they agree on it, as they did on the unfloored Hartung-Knapp.",
+                           "That the interval covers the true proportion at its stated rate. Coverage is a property of the method, "
+                           "measured by simulation, which this check does not run; with few or sparse studies the logit model is "
+                           "known to be biased (Lin and Chu 2020).",
+                           "That the studies measure the same thing in comparable people: the reviewer's judgement.",
                            "That the logit model is the right one. The binomial-normal model, which needs no 0.5, is the next step.",
                            "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, "
                            "so the reference is scipy's root of the estimating equation, written here.",

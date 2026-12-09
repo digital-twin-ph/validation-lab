@@ -1,6 +1,6 @@
 {
  "check": "62-pool-estimates",
- "ranAt": "2026-12-09T01:01:25.144391+00:00",
+ "ranAt": "2026-12-09T01:05:30.491377+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -2581,6 +2581,8 @@
   }
  ],
  "notEstablished": [
+  "That the method is right. Agreement means Fieldwork and statsmodels give the same numbers on these cases; where both share a method's flaw, they agree on it, as they did on the unfloored Hartung-Knapp.",
+  "That the interval covers the true proportion at its stated rate. Coverage is a property of the method, measured by simulation, which this check does not run; with few or sparse studies the logit model is known to be biased (Lin and Chu 2020).",
   "That the studies measure the same thing in comparable people: the reviewer's judgement.",
   "That the logit model is the right one. The binomial-normal model, which needs no 0.5, is the next step.",
   "Paule-Mandel against a second implementation's exact root: statsmodels' iterated estimate stops early, so the reference is scipy's root of the estimating equation, written here.",
