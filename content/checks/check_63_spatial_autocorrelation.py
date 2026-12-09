@@ -82,18 +82,25 @@ def reaches(s, observed):
 
 
 def exact_local_p(z, i, k, observed_sum):
-    """The share of all k-subsets of the other areas whose sum, times z_i, is at or above z_i times the observed sum;
-    folded to the smaller tail as esda folds it. None where there are too many subsets to list."""
+    """The share of all k-subsets of the other areas whose local statistic is at least as extreme as the observed one,
+    on the smaller tail: those at or above it, or those at or below it, A TIE COUNTED IN EITHER TAIL. Fieldwork's rule
+    (CHANGELOG 0.222.0) is that a draw matching the observed value counts as at least as extreme. esda folds instead to
+    min(at or above, all less at or above), which counts a tie only on the upper tail; and where an area's value is
+    the layer's mean every draw ties, so that folding gives the smallest p there is to an area that is evidence of
+    nothing (the review of PR #10, 2026-12-09). Here that area's p is 1. None where there are too many subsets to list."""
     others = [z[j] for j in range(len(z)) if j != i]
     if math.comb(len(others), k) > EXACT_LIMIT:
         return None
-    total = up = 0
+    total = up = down = 0
     target = z[i] * observed_sum
     for c in itertools.combinations(others, k):
         total += 1
-        if reaches(z[i] * sum(c), target):
+        s = z[i] * sum(c)
+        if reaches(s, target):
             up += 1
-    return min(up, total - up) / total
+        if reaches(target, s):
+            down += 1
+    return min(up, down) / total
 
 
 def close(a, b) -> bool:
@@ -129,12 +136,14 @@ def reference_case(case):
                 excluded.append(fid)
                 continue
             kept.append((fid, unary_union([shape(p["geometry"]) for p in parts]), e, b))
-        else:
+        elif o["measure"] == "value":
             y = number(props.get(o["valueField"]))
             if y is None:
                 excluded.append(fid)
                 continue
             kept.append((fid, unary_union([shape(p["geometry"]) for p in parts]), y, None))
+        else:
+            raise ValueError(f"a measure this check does not know: {o['measure']!r}")
     ids = [k[0] for k in kept]
     gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
     w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
@@ -174,8 +183,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     if [c["name"] for c in inputs] != [c["name"] for c in outputs]:
         cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
                       "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
-        inputs = []
-    for case, out in zip(inputs, outputs):
+        inputs = outputs = []
+    for case, out in zip(inputs, outputs, strict=True):
         ref = reference_case(case)
         figures = []
 
@@ -186,6 +195,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("areas left out", left, ref["excluded"], left == ref["excluded"])
         add("islands", sorted(out["islands"]), ref["islands"], sorted(out["islands"]) == ref["islands"])
         add("neighbour links", out["links"], ref["links"], out["links"] == ref["links"])
+        add("areas with neighbour lists", sorted(out["neighbours"]), sorted(ref["ids"]),
+            sorted(out["neighbours"]) == sorted(ref["ids"]))
         for i in ref["ids"]:
             a = out["neighbours"].get(i)
             add(f"{i}: neighbours", a, ref["neighbours"][i], a == ref["neighbours"][i])
@@ -195,6 +206,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("global p (999 shuffles against esda's 99,999)", out["global"]["p"], ref["global"]["p"],
             p_close(out["global"]["p"], ref["global"]["p"], shuffles))
         local = {a["id"]: a for a in out["local"]}
+        tested = sorted(a["id"] for a in out["local"])
+        add("areas tested", tested, sorted(ref["ids"]), tested == sorted(ref["ids"]))
         for i in ref["ids"]:
             a, r = local.get(i), ref["local"][i]
             if a is None:
