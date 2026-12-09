@@ -184,7 +184,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     same_cases = [c["name"] for c in inputs] == [c["name"] for c in outputs]
     if not same_cases:
         cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
-                      "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
+                      "reference": [c["name"] for c in inputs], "agrees": False}],
+                      "statsmodelsIteratedTau2": {}, "agrees": False})
     for case, out in zip(inputs, outputs) if same_cases else []:
         ref = reference_case(case, level)
         figures = []
