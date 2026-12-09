@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-rio-001",
-  "exportedAt": "2026-12-02T01:14:06.410Z",
+  "exportedAt": "2026-12-09T14:43:27.931Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.211.0"
+    "version": "0.222.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:rate",
-    "release": "0.6.1",
+    "release": "0.8.1",
     "label": "Rate with a denominator: dengue per 100,000, Rio de Janeiro, 2024",
     "implementation": "src/rate.ts#computeRate"
   },
@@ -21,467 +21,467 @@
     "rateKind": "ratio",
     "semantics": "Within each group, the summed numerator over the summed denominator, times the multiplier; no rate where the denominator is zero or below the minimum; the overall rate is the sums over all groups."
   },
-  "source": "Dengue in Rio de Janeiro state, 2024: the example repository at 948b30e9047c4380150798d7f07607831717ab5c",
+  "source": "Dengue in Rio de Janeiro state, 2024: the example repository at 81012718472ada581e669090577cd4d574592d00",
   "input": {
     "records": [
       {
         "casos": 17118,
-        "pop": 181228,
+        "pop": "181228",
         "municipio": "Angra dos Reis"
       },
       {
         "casos": 267,
-        "pop": 10893,
+        "pop": "10893",
         "municipio": "Aperibé"
       },
       {
         "casos": 3163,
-        "pop": 126726,
+        "pop": "126726",
         "municipio": "Araruama"
       },
       {
         "casos": 923,
-        "pop": 11765,
+        "pop": "11765",
         "municipio": "Areal"
       },
       {
         "casos": 972,
-        "pop": 39033,
+        "pop": "39033",
         "municipio": "Armação dos Búzios"
       },
       {
         "casos": 1102,
-        "pop": 31030,
+        "pop": "31030",
         "municipio": "Arraial do Cabo"
       },
       {
         "casos": 2735,
-        "pop": 91025,
+        "pop": "91025",
         "municipio": "Barra do Piraí"
       },
       {
         "casos": 7902,
-        "pop": 166654,
+        "pop": "166654",
         "municipio": "Barra Mansa"
       },
       {
         "casos": 1766,
-        "pop": 446731,
+        "pop": "446731",
         "municipio": "Belford Roxo"
       },
       {
         "casos": 3135,
-        "pop": 28166,
+        "pop": "28166",
         "municipio": "Bom Jardim"
       },
       {
         "casos": 1816,
-        "pop": 35797,
+        "pop": "35797",
         "municipio": "Bom Jesus do Itabapoana"
       },
       {
         "casos": 1279,
-        "pop": 214057,
+        "pop": "214057",
         "municipio": "Cabo Frio"
       },
       {
         "casos": 2444,
-        "pop": 53887,
+        "pop": "53887",
         "municipio": "Cachoeiras de Macacu"
       },
       {
         "casos": 443,
-        "pop": 14245,
+        "pop": "14245",
         "municipio": "Cambuci"
       },
       {
         "casos": 798,
-        "pop": 13360,
+        "pop": "13360",
         "municipio": "Carapebus"
       },
       {
         "casos": 320,
-        "pop": 8769,
+        "pop": "8769",
         "municipio": "Comendador Levy Gasparian"
       },
       {
         "casos": 25754,
-        "pop": 474667,
+        "pop": "474667",
         "municipio": "Campos dos Goytacazes"
       },
       {
         "casos": 2840,
-        "pop": 19443,
+        "pop": "19443",
         "municipio": "Cantagalo"
       },
       {
         "casos": 440,
-        "pop": 12686,
+        "pop": "12686",
         "municipio": "Cardoso Moreira"
       },
       {
         "casos": 2040,
-        "pop": 17149,
+        "pop": "17149",
         "municipio": "Carmo"
       },
       {
         "casos": 1809,
-        "pop": 45570,
+        "pop": "45570",
         "municipio": "Casimiro de Abreu"
       },
       {
         "casos": 159,
-        "pop": 20814,
+        "pop": "20814",
         "municipio": "Conceição de Macabu"
       },
       {
         "casos": 1867,
-        "pop": 20843,
+        "pop": "20843",
         "municipio": "Cordeiro"
       },
       {
         "casos": 1169,
-        "pop": 11102,
+        "pop": "11102",
         "municipio": "Duas Barras"
       },
       {
         "casos": 8480,
-        "pop": 782799,
+        "pop": "782799",
         "municipio": "Duque de Caxias"
       },
       {
         "casos": 430,
-        "pop": 11822,
+        "pop": "11822",
         "municipio": "Engenheiro Paulo de Frontin"
       },
       {
         "casos": 577,
-        "pop": 50409,
+        "pop": "50409",
         "municipio": "Guapimirim"
       },
       {
         "casos": 1740,
-        "pop": 27651,
+        "pop": "27651",
         "municipio": "Iguaba Grande"
       },
       {
         "casos": 8500,
-        "pop": 231004,
+        "pop": "231004",
         "municipio": "Itaboraí"
       },
       {
         "casos": 508,
-        "pop": 132867,
+        "pop": "132867",
         "municipio": "Itaguaí"
       },
       {
         "casos": 971,
-        "pop": 13729,
+        "pop": "13729",
         "municipio": "Italva"
       },
       {
         "casos": 776,
-        "pop": 22989,
+        "pop": "22989",
         "municipio": "Itaocara"
       },
       {
         "casos": 2857,
-        "pop": 99300,
+        "pop": "99300",
         "municipio": "Itaperuna"
       },
       {
         "casos": 3596,
-        "pop": 30766,
+        "pop": "30766",
         "municipio": "Itatiaia"
       },
       {
         "casos": 414,
-        "pop": 96595,
+        "pop": "96595",
         "municipio": "Japeri"
       },
       {
         "casos": 223,
-        "pop": 6767,
+        "pop": "6767",
         "municipio": "Laje do Muriaé"
       },
       {
         "casos": 6258,
-        "pop": 262692,
+        "pop": "262692",
         "municipio": "Macaé"
       },
       {
         "casos": 500,
-        "pop": 5446,
+        "pop": "5446",
         "municipio": "Macuco"
       },
       {
         "casos": 3676,
-        "pop": 248208,
+        "pop": "248208",
         "municipio": "Magé"
       },
       {
         "casos": 1058,
-        "pop": 38953,
+        "pop": "38953",
         "municipio": "Mangaratiba"
       },
       {
         "casos": 8833,
-        "pop": 223938,
+        "pop": "223938",
         "municipio": "Maricá"
       },
       {
         "casos": 1091,
-        "pop": 17461,
+        "pop": "17461",
         "municipio": "Mendes"
       },
       {
         "casos": 698,
-        "pop": 168849,
+        "pop": "168849",
         "municipio": "Mesquita"
       },
       {
         "casos": 1064,
-        "pop": 26301,
+        "pop": "26301",
         "municipio": "Miguel Pereira"
       },
       {
         "casos": 507,
-        "pop": 26644,
+        "pop": "26644",
         "municipio": "Miracema"
       },
       {
         "casos": 733,
-        "pop": 14938,
+        "pop": "14938",
         "municipio": "Natividade"
       },
       {
         "casos": 82,
-        "pop": 150281,
+        "pop": "150281",
         "municipio": "Nilópolis"
       },
       {
         "casos": 3467,
-        "pop": 523664,
+        "pop": "523664",
         "municipio": "Niterói"
       },
       {
         "casos": 12190,
-        "pop": 204625,
+        "pop": "204625",
         "municipio": "Nova Friburgo"
       },
       {
         "casos": 8979,
-        "pop": 819134,
+        "pop": "819134",
         "municipio": "Nova Iguaçu"
       },
       {
         "casos": 743,
-        "pop": 41146,
+        "pop": "41146",
         "municipio": "Paracambi"
       },
       {
         "casos": 812,
-        "pop": 41786,
+        "pop": "41786",
         "municipio": "Paraíba do Sul"
       },
       {
         "casos": 5270,
-        "pop": 50592,
+        "pop": "50592",
         "municipio": "Paraty"
       },
       {
         "casos": 1711,
-        "pop": 29390,
+        "pop": "29390",
         "municipio": "Paty do Alferes"
       },
       {
         "casos": 11810,
-        "pop": 304758,
+        "pop": "304758",
         "municipio": "Petrópolis"
       },
       {
         "casos": 1624,
-        "pop": 24553,
+        "pop": "24553",
         "municipio": "Pinheiral"
       },
       {
         "casos": 4198,
-        "pop": 27996,
+        "pop": "27996",
         "municipio": "Piraí"
       },
       {
         "casos": 672,
-        "pop": 16958,
+        "pop": "16958",
         "municipio": "Porciúncula"
       },
       {
         "casos": 1021,
-        "pop": 20375,
+        "pop": "20375",
         "municipio": "Porto Real"
       },
       {
         "casos": 323,
-        "pop": 12646,
+        "pop": "12646",
         "municipio": "Quatis"
       },
       {
         "casos": 1098,
-        "pop": 139194,
+        "pop": "139194",
         "municipio": "Queimados"
       },
       {
         "casos": 2723,
-        "pop": 21749,
+        "pop": "21749",
         "municipio": "Quissamã"
       },
       {
         "casos": 19373,
-        "pop": 128460,
+        "pop": "128460",
         "municipio": "Resende"
       },
       {
         "casos": 1743,
-        "pop": 55068,
+        "pop": "55068",
         "municipio": "Rio Bonito"
       },
       {
         "casos": 605,
-        "pop": 18544,
+        "pop": "18544",
         "municipio": "Rio Claro"
       },
       {
         "casos": 26,
-        "pop": 9387,
+        "pop": "9387",
         "municipio": "Rio das Flores"
       },
       {
         "casos": 5598,
-        "pop": 149562,
+        "pop": "149562",
         "municipio": "Rio das Ostras"
       },
       {
         "casos": 139433,
-        "pop": 6625849,
+        "pop": "6625849",
         "municipio": "Rio de Janeiro"
       },
       {
         "casos": 28,
-        "pop": 9704,
+        "pop": "9704",
         "municipio": "Santa Maria Madalena"
       },
       {
         "casos": 1514,
-        "pop": 40870,
+        "pop": "40870",
         "municipio": "Santo Antônio de Pádua"
       },
       {
         "casos": 3412,
-        "pop": 44939,
+        "pop": "44939",
         "municipio": "São Francisco de Itabapoana"
       },
       {
         "casos": 225,
-        "pop": 38711,
+        "pop": "38711",
         "municipio": "São Fidélis"
       },
       {
         "casos": 5701,
-        "pop": 929446,
+        "pop": "929446",
         "municipio": "São Gonçalo"
       },
       {
         "casos": 597,
-        "pop": 36518,
+        "pop": "36518",
         "municipio": "São João da Barra"
       },
       {
         "casos": 4119,
-        "pop": 393773,
+        "pop": "393773",
         "municipio": "São João de Meriti"
       },
       {
         "casos": 472,
-        "pop": 7070,
+        "pop": "7070",
         "municipio": "São José de Ubá"
       },
       {
         "casos": 759,
-        "pop": 22125,
+        "pop": "22125",
         "municipio": "São José do Vale do Rio Preto"
       },
       {
         "casos": 622,
-        "pop": 102290,
+        "pop": "102290",
         "municipio": "São Pedro da Aldeia"
       },
       {
         "casos": 186,
-        "pop": 7707,
+        "pop": "7707",
         "municipio": "São Sebastião do Alto"
       },
       {
         "casos": 1957,
-        "pop": 18585,
+        "pop": "18585",
         "municipio": "Sapucaia"
       },
       {
         "casos": 2253,
-        "pop": 88755,
+        "pop": "88755",
         "municipio": "Saquarema"
       },
       {
         "casos": 228,
-        "pop": 85359,
+        "pop": "85359",
         "municipio": "Seropédica"
       },
       {
         "casos": 195,
-        "pop": 21509,
+        "pop": "21509",
         "municipio": "Silva Jardim"
       },
       {
         "casos": 897,
-        "pop": 18286,
+        "pop": "18286",
         "municipio": "Sumidouro"
       },
       {
         "casos": 207,
-        "pop": 31169,
+        "pop": "31169",
         "municipio": "Tanguá"
       },
       {
         "casos": 2059,
-        "pop": 189036,
+        "pop": "189036",
         "municipio": "Teresópolis"
       },
       {
         "casos": 89,
-        "pop": 10303,
+        "pop": "10303",
         "municipio": "Trajano de Moraes"
       },
       {
         "casos": 3348,
-        "pop": 76789,
+        "pop": "76789",
         "municipio": "Três Rios"
       },
       {
         "casos": 1274,
-        "pop": 72264,
+        "pop": "72264",
         "municipio": "Valença"
       },
       {
         "casos": 255,
-        "pop": 10209,
+        "pop": "10209",
         "municipio": "Varre-Sai"
       },
       {
         "casos": 4261,
-        "pop": 38081,
+        "pop": "38081",
         "municipio": "Vassouras"
       },
       {
         "casos": 29885,
-        "pop": 270543,
+        "pop": "270543",
         "municipio": "Volta Redonda"
       }
     ]
@@ -1047,6 +1047,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "6ffd7654c273677470aa4e1e4d0ef7ccdddfb05f2e8bb663f832a47b9b4712ec"
+    "value": "24957801a00f032d1e2b7c8632b505deaf50b640e7414b8045fdb260367a74e0"
   }
 }
