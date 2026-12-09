@@ -11,6 +11,7 @@ The rules Fieldwork states, read here as the specification:
 - The log-likelihood is -n/2 (log(2 pi RSS / n) + 1).
 - A categorical term against its first value in sorted order; a spline as R's bs(z, df = 4).
 - A row missing any column the model reads is left out and has no fitted value.
+- Every term is reported, the intercept and a spline's basis columns aside, and the model's columns are all counted.
 
 How each figure is recomputed, by other authors: statsmodels `smf.ols`, with patsy building the columns (`C(g)`,
 `bs(z, df=4)`), on the fixture's rows with the left-out rows dropped by pandas. Nothing is shared with Fieldwork but
@@ -60,6 +61,16 @@ def patsy_name(term, column, kind):
     return f"C({column})[T.{term[len(column):]}]" if kind == "categorical" else column
 
 
+def fieldwork_name(name, kinds):
+    """statsmodels' name for a coefficient as Fieldwork names the term: `C(g)[T.north]` is `gnorth`."""
+    if name.startswith("C("):
+        column = name[2:name.index(")")]
+        return column + name[name.index("[T.") + 3:-1]
+    if name not in kinds:
+        raise ValueError(f"a coefficient no term explains: {name}")
+    return name
+
+
 def number(x):
     try:
         v = float(x)
@@ -74,6 +85,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     alpha = 1 - level / 100
     raw = fixture["input"]["rows"]
     cases = []
+    if not fixture["output"]["cases"]:
+        cases.append({"name": "the cases", "figures": [{"what": "cases in the fixture", "fieldwork": 0,
+                      "reference": "at least 1", "agrees": False}], "agrees": False})
     for c in fixture["output"]["cases"]:
         params = c["params"]
         terms = [params["exposure"], *params["adjust"]]
@@ -94,6 +108,13 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("rows left out", c["rows"]["leftOut"], int((~used).sum()), c["rows"]["leftOut"] == int((~used).sum()))
         add("residual degrees of freedom", c["residualDf"], float(fit.df_resid), c["residualDf"] == fit.df_resid)
         add("log-likelihood", c["loglik"], float(fit.llf), close(c["loglik"], float(fit.llf)))
+        # EVERY TERM REPORTED, NO MORE AND NO FEWER: each coefficient statsmodels fits but the intercept and a spline's
+        # basis columns, which Fieldwork fits and does not report one by one. And the model's width, all of them counted.
+        expected = sorted(fieldwork_name(name, kinds) for name in fit.params.index
+                          if name != "Intercept" and not name.startswith("bs("))
+        reported = sorted(e["term"] for e in c["estimates"])
+        add("terms reported", reported, expected, reported == expected)
+        add("columns in the model", len(c["columns"]), len(fit.params), len(c["columns"]) == len(fit.params))
         for e in c["estimates"]:
             name = patsy_name(e["term"], e["column"], kinds[e["column"]])
             if name not in fit.params.index:

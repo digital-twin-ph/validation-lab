@@ -1,6 +1,6 @@
 {
  "check": "64-regression-linear",
- "ranAt": "2026-12-09T03:36:05.347764+00:00",
+ "ranAt": "2026-12-09T11:48:35.634547+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -54,6 +54,22 @@
      "what": "log-likelihood",
      "fieldwork": -89.86666354045374,
      "reference": -89.86666354045374,
+     "agrees": true
+    },
+    {
+     "what": "terms reported",
+     "fieldwork": [
+      "x"
+     ],
+     "reference": [
+      "x"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns in the model",
+     "fieldwork": 2,
+     "reference": 2,
      "agrees": true
     },
     {
@@ -127,6 +143,26 @@
      "what": "log-likelihood",
      "fieldwork": -84.12147566582257,
      "reference": -84.12147566582257,
+     "agrees": true
+    },
+    {
+     "what": "terms reported",
+     "fieldwork": [
+      "gnorth",
+      "gsouth",
+      "x"
+     ],
+     "reference": [
+      "gnorth",
+      "gsouth",
+      "x"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns in the model",
+     "fieldwork": 4,
+     "reference": 4,
      "agrees": true
     },
     {
@@ -263,6 +299,22 @@
      "agrees": true
     },
     {
+     "what": "terms reported",
+     "fieldwork": [
+      "x"
+     ],
+     "reference": [
+      "x"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns in the model",
+     "fieldwork": 6,
+     "reference": 6,
+     "agrees": true
+    },
+    {
      "what": "x: coefficient",
      "fieldwork": 0.6182464881423518,
      "reference": 0.6182464881423513,
@@ -333,6 +385,24 @@
      "what": "log-likelihood",
      "fieldwork": -115.70394146129411,
      "reference": -115.7039414612941,
+     "agrees": true
+    },
+    {
+     "what": "terms reported",
+     "fieldwork": [
+      "gnorth",
+      "gsouth"
+     ],
+     "reference": [
+      "gnorth",
+      "gsouth"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns in the model",
+     "fieldwork": 3,
+     "reference": 3,
      "agrees": true
     },
     {
