@@ -1,0 +1,912 @@
+{
+ "check": "66-contour-lines",
+ "ranAt": "2026-12-09T21:43:16.356668+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "scikit-image": "0.26.0",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "contours-001",
+  "sha256": "ca0d433c70c9fc05a36f3c0c4161a69c28c66a23a2ae43e08c58acc96613d91d",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.223.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:contour_lines",
+   "release": "0.1.0",
+   "label": "Contour lines: marching squares over cell centres",
+   "implementation": "src/contour-lines.ts#traceLevel"
+  }
+ },
+ "criterion": {
+  "pieces": "the same pieces in every square, each matched once, both ends within 1e-09 of a cell",
+  "lines": "the same number of lines and of closed lines at each level; each line two positions or more, no piece of no length, and closed exactly where it returns to its start",
+  "labels": "each level labelled as asked, each grid named as its input",
+  "valuesAtALevel": "a level a cell's value equals is reported, not held to agree: scikit-image counts a corner above only when greater",
+  "nothingHeld": "no level held to agree is a divergence, not an agreement"
+ },
+ "cases": [
+  {
+   "name": "A hill: closed lines around its top",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 25,
+     "valuesAtALevel": true,
+     "pieces": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 30,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 28,
+      "reference": 28
+     },
+     "largestEndDistance": 3.3306690738754696e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 35,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 12,
+      "reference": 12
+     },
+     "largestEndDistance": 8.881784197001252e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 2,
+   "agrees": true
+  },
+  {
+   "name": "A ramp crossed between centres",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 5,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "largestEndDistance": 5.551115123125783e-17,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 15,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 25.25,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 40,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 4,
+   "agrees": true
+  },
+  {
+   "name": "Values exactly at the level",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 10,
+     "valuesAtALevel": true,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 20,
+     "valuesAtALevel": true,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 0,
+   "agrees": true
+  },
+  {
+   "name": "A hole: a cell with no value stops the line",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 25,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 1,
+   "agrees": true
+  },
+  {
+   "name": "Two saddles: the centre above, then below",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 5,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "largestEndDistance": 2.220446049250313e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 3,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 1,
+   "agrees": true
+  },
+  {
+   "name": "Two peaks and a pass between them",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 20,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "largestEndDistance": 0.0,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 26.5,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "largestEndDistance": 1.1102230246251565e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 30,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 16,
+      "reference": 16
+     },
+     "largestEndDistance": 2.220446049250313e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 40,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 24,
+      "reference": 24
+     },
+     "largestEndDistance": 8.881784197001252e-16,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 4,
+   "agrees": true
+  },
+  {
+   "name": "Copernicus DEM GLO-90 over the Serra dos Órgãos, every 100 m",
+   "nameMatches": true,
+   "figures": [
+    {
+     "level": 100,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "largestEndDistance": 3.836930773104541e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 200,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 44,
+      "reference": 44
+     },
+     "largestEndDistance": 5.5138116294983774e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 300,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 119,
+      "reference": 119
+     },
+     "largestEndDistance": 6.820766174087112e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 400,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 214,
+      "reference": 214
+     },
+     "largestEndDistance": 8.148148822328949e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 500,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 322,
+      "reference": 322
+     },
+     "largestEndDistance": 7.673861546209082e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 7,
+      "reference": 7
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 600,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 374,
+      "reference": 374
+     },
+     "largestEndDistance": 7.219114195322618e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 5,
+      "reference": 5
+     },
+     "closed": {
+      "fieldwork": 0,
+      "reference": 0
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 700,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 904,
+      "reference": 904
+     },
+     "largestEndDistance": 8.15703060652595e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 22,
+      "reference": 22
+     },
+     "closed": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "saddles": 13,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 800,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 2246,
+      "reference": 2246
+     },
+     "largestEndDistance": 7.986500349943526e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 35,
+      "reference": 35
+     },
+     "closed": {
+      "fieldwork": 20,
+      "reference": 20
+     },
+     "saddles": 10,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 900,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3764,
+      "reference": 3764
+     },
+     "largestEndDistance": 8.071765478234738e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 63,
+      "reference": 63
+     },
+     "closed": {
+      "fieldwork": 52,
+      "reference": 52
+     },
+     "saddles": 24,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1000,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 3042,
+      "reference": 3042
+     },
+     "largestEndDistance": 8.128608897095546e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 44,
+      "reference": 44
+     },
+     "closed": {
+      "fieldwork": 32,
+      "reference": 32
+     },
+     "saddles": 5,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1100,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 2471,
+      "reference": 2471
+     },
+     "largestEndDistance": 7.986500349943526e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 28,
+      "reference": 28
+     },
+     "closed": {
+      "fieldwork": 21,
+      "reference": 21
+     },
+     "saddles": 10,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1200,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 2058,
+      "reference": 2058
+     },
+     "largestEndDistance": 8.071765478234738e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 22,
+      "reference": 22
+     },
+     "closed": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "saddles": 6,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1300,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 1689,
+      "reference": 1689
+     },
+     "largestEndDistance": 8.29913915367797e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 25,
+      "reference": 25
+     },
+     "closed": {
+      "fieldwork": 16,
+      "reference": 16
+     },
+     "saddles": 2,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1400,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 1251,
+      "reference": 1251
+     },
+     "largestEndDistance": 7.958078640513122e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 17,
+      "reference": 17
+     },
+     "closed": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "saddles": 2,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1500,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 975,
+      "reference": 975
+     },
+     "largestEndDistance": 8.071765478234738e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 15,
+      "reference": 15
+     },
+     "closed": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "saddles": 4,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1600,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 701,
+      "reference": 701
+     },
+     "largestEndDistance": 7.73070496506989e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 13,
+      "reference": 13
+     },
+     "closed": {
+      "fieldwork": 8,
+      "reference": 8
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1700,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 526,
+      "reference": 526
+     },
+     "largestEndDistance": 7.894129794294713e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 9,
+      "reference": 9
+     },
+     "closed": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1800,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 406,
+      "reference": 406
+     },
+     "largestEndDistance": 7.8053119523247e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 4,
+      "reference": 4
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 1900,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 279,
+      "reference": 279
+     },
+     "largestEndDistance": 7.30437932361383e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 3,
+      "reference": 3
+     },
+     "closed": {
+      "fieldwork": 1,
+      "reference": 1
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 2000,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 199,
+      "reference": 199
+     },
+     "largestEndDistance": 6.963318810448982e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 5,
+      "reference": 5
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 1,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 2100,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 149,
+      "reference": 149
+     },
+     "largestEndDistance": 7.418066161335446e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 6,
+      "reference": 6
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 2,
+     "faults": [],
+     "agrees": true
+    },
+    {
+     "level": 2200,
+     "valuesAtALevel": false,
+     "pieces": {
+      "fieldwork": 18,
+      "reference": 18
+     },
+     "largestEndDistance": 6.224354365258478e-12,
+     "notInFieldwork": [],
+     "notInReference": [],
+     "lines": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "closed": {
+      "fieldwork": 2,
+      "reference": 2
+     },
+     "saddles": 0,
+     "faults": [],
+     "agrees": true
+    }
+   ],
+   "held": 22,
+   "agrees": true
+  }
+ ],
+ "levelsHeld": 34,
+ "levelsReported": 37,
+ "notEstablished": [
+  "That a line is where the ground is at that height: it is interpolated between cell centres.",
+  "The saddle rule against a second implementation that settles saddles square by square: scikit-image fixes the rule for a grid, so each saddle square is run here on its own with the rule the mean asks for. That choice applies Fieldwork's stated rule.",
+  "How a value exactly at a level is counted: scikit-image and Fieldwork differ by design, and that level is reported, not held to agree.",
+  "How the lines are drawn: simplified and smoothed lines are not checked; the experiment measured how far they stray."
+ ],
+ "agrees": true
+}
