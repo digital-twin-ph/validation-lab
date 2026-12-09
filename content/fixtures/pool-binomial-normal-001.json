@@ -1,0 +1,455 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "pool-binomial-normal-001",
+  "exportedAt": "2026-12-09T10:28:19.859Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.222.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:pool_estimates",
+    "release": "0.2.0",
+    "label": "Pool estimates across studies: the binomial-normal model",
+    "implementation": "src/pool-estimates.ts#poolEstimates; kernel/src/pool.rs#binomial_normal"
+  },
+  "declaredParameters": {
+    "level": 95,
+    "scale": "logit",
+    "model": "binomial-normal",
+    "semantics": "Each study's events binomial with probability expit(mu + u), u normal with mean 0 and variance tau², fitted by maximum likelihood over mu and tau ≥ 0; no correction at zero. The standard error of mu from the inverse of the observed information in (mu, tau²), or in mu alone where tau² is 0. The interval mu ± c·se and the prediction interval mu ± c·sqrt(tau² + se²), c the normal quantile or, with hartungKnapp, t on k-1. I² = tau²/(tau² + s²), s² = (k-1)Σw/((Σw)²-Σw²), w = 1/v, v = 1/e+1/(n-e) with 0.5 added to events and non-events where e is 0 or n. Heterogeneity: twice the binomial log likelihood of each study its own proportion less that of one pooled proportion Σe/Σn, on k-1. Studies left out and groups of one as in pool-estimates-001."
+  },
+  "source": "Studies made up for this check, written in this builder.",
+  "input": {
+    "cases": [
+      {
+        "name": "Five studies, one with no events: normal interval",
+        "records": [
+          {
+            "study": "S1",
+            "events": 12,
+            "total": 100
+          },
+          {
+            "study": "S2",
+            "events": 3,
+            "total": 40
+          },
+          {
+            "study": "S3",
+            "events": 0,
+            "total": 30
+          },
+          {
+            "study": "S4",
+            "events": 25,
+            "total": 150
+          },
+          {
+            "study": "S5",
+            "events": 8,
+            "total": 60
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "hartungKnapp": false
+        }
+      },
+      {
+        "name": "Five studies, one with no events: interval on t",
+        "records": [
+          {
+            "study": "S1",
+            "events": 12,
+            "total": 100
+          },
+          {
+            "study": "S2",
+            "events": 3,
+            "total": 40
+          },
+          {
+            "study": "S3",
+            "events": 0,
+            "total": 30
+          },
+          {
+            "study": "S4",
+            "events": 25,
+            "total": 150
+          },
+          {
+            "study": "S5",
+            "events": 8,
+            "total": 60
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "hartungKnapp": true
+        }
+      },
+      {
+        "name": "Three regions, one study with all events, two left out, one alone: normal interval",
+        "records": [
+          {
+            "study": "A1",
+            "region": "east",
+            "events": 30,
+            "total": 200
+          },
+          {
+            "study": "A2",
+            "region": "east",
+            "events": 41,
+            "total": 180
+          },
+          {
+            "study": "A3",
+            "region": "east",
+            "events": 22,
+            "total": 240
+          },
+          {
+            "study": "A4",
+            "region": "east",
+            "events": 9,
+            "total": 35
+          },
+          {
+            "study": "B1",
+            "region": "west",
+            "events": 5,
+            "total": 120
+          },
+          {
+            "study": "B2",
+            "region": "west",
+            "events": 14,
+            "total": 90
+          },
+          {
+            "study": "B3",
+            "region": "west",
+            "events": 60,
+            "total": 60
+          },
+          {
+            "study": "B4",
+            "region": "west",
+            "events": 2,
+            "total": 75
+          },
+          {
+            "study": "B5",
+            "region": "west",
+            "events": 11,
+            "total": 130
+          },
+          {
+            "study": "C1",
+            "region": "north",
+            "events": 7,
+            "total": 50
+          },
+          {
+            "study": "X1",
+            "region": "east",
+            "events": 12,
+            "total": 10
+          },
+          {
+            "study": "X2",
+            "region": "west",
+            "events": 4,
+            "total": 0
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "groupBy": "region",
+          "hartungKnapp": false
+        }
+      },
+      {
+        "name": "Four studies, two with no events, no between-study variance: normal interval",
+        "records": [
+          {
+            "study": "Z1",
+            "events": 0,
+            "total": 20
+          },
+          {
+            "study": "Z2",
+            "events": 5,
+            "total": 50
+          },
+          {
+            "study": "Z3",
+            "events": 10,
+            "total": 80
+          },
+          {
+            "study": "Z4",
+            "events": 0,
+            "total": 15
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "hartungKnapp": false
+        }
+      },
+      {
+        "name": "Four identical studies: normal interval",
+        "records": [
+          {
+            "study": "I1",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I2",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I3",
+            "events": 20,
+            "total": 200
+          },
+          {
+            "study": "I4",
+            "events": 20,
+            "total": 200
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "hartungKnapp": false
+        }
+      },
+      {
+        "name": "Two studies: interval on t",
+        "records": [
+          {
+            "study": "T1",
+            "events": 9,
+            "total": 80
+          },
+          {
+            "study": "T2",
+            "events": 30,
+            "total": 120
+          }
+        ],
+        "options": {
+          "studyField": "study",
+          "eventsField": "events",
+          "totalField": "total",
+          "model": "binomial-normal",
+          "estimator": "paule-mandel",
+          "hartungKnapp": true
+        }
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "Five studies, one with no events: normal interval",
+        "excluded": [],
+        "unpooled": [],
+        "groups": [
+          {
+            "label": "all",
+            "logit": -2.0214005270197934,
+            "se": 0.26565320983010376,
+            "proportion": 0.11697425103307395,
+            "lower": 0.07296095491283125,
+            "upper": 0.18231670144847043,
+            "predictionLower": 0.06180760479118045,
+            "predictionUpper": 0.21034079366493202,
+            "tau2": 0.056448218251716746,
+            "i2": 0.2768677965857156,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 11.300181616648729,
+            "df": 4,
+            "lrtP": 0.023389681898708926
+          }
+        ]
+      },
+      {
+        "name": "Five studies, one with no events: interval on t",
+        "excluded": [],
+        "unpooled": [],
+        "groups": [
+          {
+            "label": "all",
+            "logit": -2.0214005270197934,
+            "se": 0.26565320983010376,
+            "proportion": 0.11697425103307395,
+            "lower": 0.05958193618565057,
+            "upper": 0.21689915260055706,
+            "predictionLower": 0.04693492025651122,
+            "predictionUpper": 0.26271982222791995,
+            "tau2": 0.056448218251716746,
+            "i2": 0.2768677965857156,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 11.300181616648729,
+            "df": 4,
+            "lrtP": 0.023389681898708926
+          }
+        ]
+      },
+      {
+        "name": "Three regions, one study with all events, two left out, one alone: normal interval",
+        "excluded": [
+          {
+            "study": "X1",
+            "why": "its events is more than its total"
+          },
+          {
+            "study": "X2",
+            "why": "its total is 0"
+          }
+        ],
+        "unpooled": [
+          {
+            "group": "north",
+            "studies": 1
+          }
+        ],
+        "groups": [
+          {
+            "label": "east",
+            "logit": -1.633113287738778,
+            "se": 0.23757006261773164,
+            "proportion": 0.16340431825470908,
+            "lower": 0.10921914699480605,
+            "upper": 0.2373099698214567,
+            "predictionLower": 0.07239832353942248,
+            "predictionUpper": 0.3283169099337419,
+            "tau2": 0.16260492286117723,
+            "i2": 0.7612267638928191,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 17.3760467102627,
+            "df": 3,
+            "lrtP": 0.0005913981424543154
+          },
+          {
+            "label": "west",
+            "logit": -1.099957775905526,
+            "se": 1.62222158329731,
+            "proportion": 0.24974780601197885,
+            "lower": 0.013661018822136134,
+            "upper": 0.8888984253822211,
+            "predictionLower": 0.00017687038570468258,
+            "predictionUpper": 0.9984061392674682,
+            "tau2": 12.16771689587287,
+            "i2": 0.9837642099339508,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 253.75782696012527,
+            "df": 4,
+            "lrtP": 1.0092225443570083e-53
+          }
+        ]
+      },
+      {
+        "name": "Four studies, two with no events, no between-study variance: normal interval",
+        "excluded": [],
+        "unpooled": [],
+        "groups": [
+          {
+            "label": "all",
+            "logit": -2.3025850929940455,
+            "se": 0.27080128015453203,
+            "proportion": 0.09090909090909093,
+            "lower": 0.05554860354171551,
+            "upper": 0.14531560151223089,
+            "predictionLower": 0.05554860354171551,
+            "predictionUpper": 0.14531560151223089,
+            "tau2": 0,
+            "i2": 0,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 7.738388985073897,
+            "df": 3,
+            "lrtP": 0.05173944509115755
+          }
+        ]
+      },
+      {
+        "name": "Four identical studies: normal interval",
+        "excluded": [],
+        "unpooled": [],
+        "groups": [
+          {
+            "label": "all",
+            "logit": -2.1972245773362196,
+            "se": 0.11785113019775795,
+            "proportion": 0.09999999999999998,
+            "lower": 0.08104679124720969,
+            "upper": 0.12279325625455384,
+            "predictionLower": 0.08104679124720969,
+            "predictionUpper": 0.12279325625455384,
+            "tau2": 0,
+            "i2": 0,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 0,
+            "df": 3,
+            "lrtP": 1
+          }
+        ]
+      },
+      {
+        "name": "Two studies: interval on t",
+        "excluded": [],
+        "unpooled": [],
+        "groups": [
+          {
+            "label": "all",
+            "logit": -1.525877125084043,
+            "se": 0.34386311714674433,
+            "proportion": 0.1785977126326706,
+            "lower": 0.0027454192386307183,
+            "upper": 0.9449722543713674,
+            "predictionLower": 0.000290583828724434,
+            "predictionUpper": 0.9938892336827992,
+            "tau2": 0.15299565608609023,
+            "i2": 0.6433371060102053,
+            "heterogeneity": "likelihood-ratio",
+            "lrt": 6.122821371688872,
+            "df": 1,
+            "lrtP": 0.013344764492176826
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "0d7e73bf92c06560743e70ae2f841e7dbab42d30d4d3237594d9aa353612b692"
+  }
+}
