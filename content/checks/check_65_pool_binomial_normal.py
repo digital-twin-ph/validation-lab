@@ -18,10 +18,13 @@ Criteria, fixed before running:
 
 - Against scipy: the pooled logit, its standard error, tau², the intervals, I² and the test within 1e-4 relative
   (1e-6 absolute near 0). scipy's optimiser, and the differences that give its standard error, are not finer than that.
-- Against metafor: the same figures within 1e-4 relative; or, where they differ by more, Fieldwork's log likelihood
-  (by quad) at least metafor's, so that the difference is metafor stopping short of the maximum, not Fieldwork.
-  Where metafor cannot fit, that is recorded and only scipy is the reference.
-- The same studies left out and the same groups pooled.
+- The pooled proportion is the pooled logit's inverse, and the degrees of freedom are the studies less one, exactly.
+- Against metafor: the same figures within 1e-4 relative; or, where they differ by more, a figure resting on the fit
+  that agrees with scipy while Fieldwork's log likelihood (by quad) is above metafor's, so that the difference is
+  metafor stopping short of the maximum, not Fieldwork. The likelihood ratio test and its p rest on the counts alone and
+  are never excused. metafor's figures must have been made from this fixture, by its digest. Where metafor cannot fit,
+  that is recorded and only scipy is the reference.
+- The same studies left out, the same groups pooled, and the same groups said to be too small to pool.
 
 What this cannot establish: that the binomial-normal model is the right one for a review, which is the reviewer's
 judgement; the coverage of its interval, a property measured by simulation, which this does not run.
@@ -46,7 +49,10 @@ FIXTURE = HERE.parent / "fixtures" / "pool-binomial-normal-001.json"
 METAFOR = HERE / "check_65_metafor.json"
 RESULT = HERE.parent / "results" / "check-65-pool-binomial-normal.json"
 REL, ABS = 1e-4, 1e-6
-FIGURES = ["logit", "se", "lower", "upper", "predictionLower", "predictionUpper", "tau2", "i2", "lrt", "lrtP"]
+# EXACT FROM THE COUNTS: the likelihood ratio test compares each study's own proportion with the pooled one, and
+# depends on neither the random effect nor quadrature. metafor stopping short of the maximum cannot excuse them.
+EXACT = {"lrt", "lrtP"}
+FIGURES = ["logit", "proportion", "se", "lower", "upper", "predictionLower", "predictionUpper", "tau2", "i2", "lrt", "lrtP"]
 
 
 def expit(x: float) -> float:
@@ -66,18 +72,18 @@ def close(a, b) -> bool:
 def log_likelihood(e, n, mu, tau):
     """The binomial-normal log likelihood, the binomial coefficients left out, each study's integral by quad."""
     total = 0.0
-    for x, m in zip(e, n):
-        def integrand(u):
-            eta = mu + tau * u
-            return math.exp(x * eta - m * np.logaddexp(0.0, eta) - 0.5 * u * u) / math.sqrt(2 * math.pi)
+    for x, m in zip(e, n, strict=True):
+        log_f = lambda u: x * (mu + tau * u) - m * np.logaddexp(0.0, mu + tau * u) - 0.5 * u * u
         if tau == 0:
-            value = integrand(0.0) * math.sqrt(2 * math.pi)
-        else:
-            # The integrand's mode, so quad is told where the mass is.
-            mode = optimize.minimize_scalar(lambda u: -(x * (mu + tau * u) - m * np.logaddexp(0.0, mu + tau * u) - 0.5 * u * u),
-                                            bounds=(-50, 50), method="bounded", options={"xatol": 1e-10}).x
-            value, _ = integrate.quad(integrand, -60, 60, points=[mode], epsabs=0, epsrel=1e-13, limit=500)
-        total += math.log(value)
+            total += float(log_f(0.0))
+            continue
+        # The integrand's mode, so quad is told where the mass is; and its value there taken out before integrating,
+        # so a study with a large total does not underflow to 0 and then to log(0).
+        mode = optimize.minimize_scalar(lambda u: -log_f(u), bounds=(-50, 50), method="bounded", options={"xatol": 1e-10}).x
+        top = float(log_f(mode))
+        value, _ = integrate.quad(lambda u: math.exp(log_f(u) - top) / math.sqrt(2 * math.pi), -60, 60, points=[mode],
+                                  epsabs=0, epsrel=1e-13, limit=500)
+        total += math.log(value) + top
     return float(total)
 
 
@@ -116,7 +122,7 @@ def reference_group(studies, on_t, level):
     alpha = 1 - level / 100
     c = stats.t.ppf(1 - alpha / 2, k - 1) if on_t else stats.norm.ppf(1 - alpha / 2)
     w = []
-    for x, m in zip(e, n):
+    for x, m in zip(e, n, strict=True):
         a = 0.5 if x == 0 or x == m else 0.0
         w.append(1 / (1 / (x + a) + 1 / (m - x + a)))
     w = np.array(w)
@@ -125,7 +131,7 @@ def reference_group(studies, on_t, level):
     binomial = lambda x, m, p: (x * math.log(p) if x > 0 else 0.0) + ((m - x) * math.log(1 - p) if x < m else 0.0)
     lrt = max(0.0, 2 * sum(binomial(x, m, x / m) - binomial(x, m, pooled) for x, m in zip(e, n)))
     half = c * math.sqrt(tau2 + se * se)
-    return {"logit": mu, "se": se, "lower": mu - c * se, "upper": mu + c * se,
+    return {"logit": mu, "proportion": expit(mu), "df": k - 1, "se": se, "lower": mu - c * se, "upper": mu + c * se,
             "predictionLower": mu - half, "predictionUpper": mu + half, "tau2": tau2,
             "i2": tau2 / (tau2 + typical), "lrt": lrt, "lrtP": float(stats.chi2.sf(lrt, k - 1)), "logLikelihood": ll,
             "e": e, "n": n}
@@ -157,7 +163,15 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     if not same_cases:
         cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
                       "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
-    for case, out in zip(inputs, outputs) if same_cases else []:
+    made_from = metafor["fixtureIntegrity"]["value"]
+    if made_from != digest:
+        cases.append({"name": "metafor's figures", "figures": [{"what": "made from this fixture", "fieldwork": digest,
+                      "reference": made_from, "agrees": False, "note": "check_65_metafor.R was run on another fixture: run it again"}],
+                      "agrees": False})
+    if not inputs:
+        cases.append({"name": "the cases", "figures": [{"what": "cases in the fixture", "fieldwork": 0, "reference": "at least 1",
+                      "agrees": False}], "agrees": False})
+    for case, out in zip(inputs, outputs, strict=True) if same_cases else []:
         groups, excluded = groups_of(case)
         figures = []
         left = sorted(e["study"] for e in out["excluded"])
@@ -165,14 +179,19 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         pooled = sorted(g for g, s in groups.items() if len(s) >= 2)
         labels = sorted(g["label"] for g in out["groups"])
         figures.append({"what": "groups pooled", "fieldwork": labels, "reference": pooled, "agrees": labels == pooled})
+        alone = sorted((g, len(s)) for g, s in groups.items() if len(s) < 2)
+        said = sorted((u["group"], u["studies"]) for u in out.get("unpooled", []))
+        figures.append({"what": "groups too small to pool", "fieldwork": said, "reference": alone, "agrees": said == alone})
         for g in out["groups"]:
-            if g["label"] not in groups:
+            if g["label"] not in pooled:
                 continue
             ref = reference_group(groups[g["label"]], case["options"]["hartungKnapp"], level)
             fw = {**g, "lrt": g["lrt"], "lrtP": g["lrtP"]}
             # Fieldwork reports the intervals as proportions; the logit scale is compared.
             for name in ["lower", "upper", "predictionLower", "predictionUpper"]:
                 fw[name] = None if g[name] is None else logit(g[name])
+            figures.append({"what": f"{g['label']}: degrees of freedom", "fieldwork": g.get("df"), "reference": ref["df"],
+                            "agrees": g.get("df") == ref["df"]})
             for name in FIGURES:
                 figures.append({"what": f"{g['label']}: {name}, against scipy", "fieldwork": fw[name], "reference": ref[name],
                                 "agrees": close(fw[name], ref[name])})
@@ -184,13 +203,17 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                 figures.append({"what": f"{g['label']}: metafor cannot fit", "fieldwork": fw["logit"],
                                 "reference": m["refused"], "agrees": True, "note": "only scipy is the reference here"})
             else:
-                apart = [name for name in FIGURES if not close(fw[name], m[name])]
+                apart = [name for name in FIGURES if not close(fw[name], m.get(name, expit(m["logit"]) if name == "proportion" else None))]
                 ll_fw = log_likelihood(ref["e"], ref["n"], fw["logit"], math.sqrt(fw["tau2"]))
                 ll_mf = log_likelihood(ref["e"], ref["n"], m["logit"], math.sqrt(m["tau2"]))
                 for name in FIGURES:
-                    figures.append({"what": f"{g['label']}: {name}, against metafor", "fieldwork": fw[name], "reference": m[name],
-                                    "agrees": bool(close(fw[name], m[name]) or ll_fw >= ll_mf),
-                                    **({} if close(fw[name], m[name]) else
+                    held_figure = m.get(name, expit(m["logit"]) if name == "proportion" else None)
+                    # METAFOR SHORT OF THE MAXIMUM excuses a figure only where it rests on the fit, Fieldwork's figure
+                    # agrees with scipy's, and Fieldwork's log likelihood is above metafor's: never the exact test.
+                    excused = (name not in EXACT and close(fw[name], ref[name]) and ll_fw > ll_mf)
+                    figures.append({"what": f"{g['label']}: {name}, against metafor", "fieldwork": fw[name], "reference": held_figure,
+                                    "agrees": bool(close(fw[name], held_figure) or excused),
+                                    **({} if close(fw[name], held_figure) else
                                        {"note": f"metafor short of the maximum: its log likelihood {ll_mf:.10f}, Fieldwork's {ll_fw:.10f}"})})
                 if apart:
                     figures.append({"what": f"{g['label']}: log likelihood by quad, Fieldwork against metafor",
@@ -205,8 +228,10 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"],
                     "metaforMadeFrom": metafor["fixtureIntegrity"]},
         "criterion": {"scipy": f"within {REL} relative ({ABS} absolute near 0)",
-                      "metafor": f"within {REL} relative, or Fieldwork's log likelihood by quad at least metafor's",
-                      "studies": "the same studies left out, the same groups pooled"},
+                      "metafor": f"within {REL} relative, or, for a figure resting on the fit that agrees with scipy, Fieldwork's log "
+                                   "likelihood by quad above metafor's; the likelihood ratio test never excused; made from this fixture",
+                      "studies": "the same studies left out, the same groups pooled, the same groups too small to pool",
+                      "exact": "the degrees of freedom, studies less one"},
         "cases": cases,
         "notEstablished": ["That the method is right. Agreement means Fieldwork, scipy and metafor give the same numbers on these "
                            "cases; the semantics they share are not tested by their agreeing.",

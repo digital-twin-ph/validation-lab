@@ -1,6 +1,6 @@
 {
  "check": "65-pool-binomial-normal",
- "ranAt": "2026-12-09T10:28:23.596955+00:00",
+ "ranAt": "2026-12-09T11:44:18.625067+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -31,8 +31,9 @@
  },
  "criterion": {
   "scipy": "within 0.0001 relative (1e-06 absolute near 0)",
-  "metafor": "within 0.0001 relative, or Fieldwork's log likelihood by quad at least metafor's",
-  "studies": "the same studies left out, the same groups pooled"
+  "metafor": "within 0.0001 relative, or, for a figure resting on the fit that agrees with scipy, Fieldwork's log likelihood by quad above metafor's; the likelihood ratio test never excused; made from this fixture",
+  "studies": "the same studies left out, the same groups pooled, the same groups too small to pool",
+  "exact": "the degrees of freedom, studies less one"
  },
  "cases": [
   {
@@ -55,51 +56,69 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: degrees of freedom",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
      "what": "all: logit, against scipy",
      "fieldwork": -2.0214005270197934,
-     "reference": -2.0214005506494015,
+     "reference": -2.021400504848506,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against scipy",
+     "fieldwork": 0.11697425103307395,
+     "reference": 0.11697425332317454,
      "agrees": true
     },
     {
      "what": "all: se, against scipy",
      "fieldwork": 0.26565320983010376,
-     "reference": 0.2656532351140619,
+     "reference": 0.26565319048767894,
      "agrees": true
     },
     {
      "what": "all: lower, against scipy",
      "fieldwork": -2.5420712506642587,
-     "reference": -2.5420713238495143,
+     "reference": -2.542071190582515,
      "agrees": true
     },
     {
      "what": "all: upper, against scipy",
      "fieldwork": -1.500729803375328,
-     "reference": -1.500729777449289,
+     "reference": -1.5007298191144969,
      "agrees": true
     },
     {
      "what": "all: predictionLower, against scipy",
      "fieldwork": -2.7199286283700363,
-     "reference": -2.7199287497301254,
+     "reference": -2.7199285375528093,
      "agrees": true
     },
     {
      "what": "all: predictionUpper, against scipy",
      "fieldwork": -1.32287242566955,
-     "reference": -1.3228723515686776,
+     "reference": -1.3228724721442027,
      "agrees": true
     },
     {
      "what": "all: tau2, against scipy",
      "fieldwork": 0.056448218251716746,
-     "reference": 0.05644824036066963,
+     "reference": 0.05644820356341576,
      "agrees": true
     },
     {
      "what": "all: i2, against scipy",
      "fieldwork": 0.2768677965857156,
-     "reference": 0.2768678750023206,
+     "reference": 0.276867744488861,
      "agrees": true
     },
     {
@@ -118,6 +137,12 @@
      "what": "all: logit, against metafor",
      "fieldwork": -2.0214005270197934,
      "reference": -2.0213968417344,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against metafor",
+     "fieldwork": 0.11697425103307395,
+     "reference": 0.1169746316914406,
      "agrees": true
     },
     {
@@ -197,51 +222,69 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: degrees of freedom",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
      "what": "all: logit, against scipy",
      "fieldwork": -2.0214005270197934,
-     "reference": -2.0214005506494015,
+     "reference": -2.021400504848506,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against scipy",
+     "fieldwork": 0.11697425103307395,
+     "reference": 0.11697425332317454,
      "agrees": true
     },
     {
      "what": "all: se, against scipy",
      "fieldwork": 0.26565320983010376,
-     "reference": 0.2656532351140619,
+     "reference": 0.26565319048767894,
      "agrees": true
     },
     {
      "what": "all: lower, against scipy",
      "fieldwork": -2.7589720811326672,
-     "reference": -2.758972174961797,
+     "reference": -2.758972005258199,
      "agrees": true
     },
     {
      "what": "all: upper, against scipy",
      "fieldwork": -1.2838289729069197,
-     "reference": -1.2838289263370057,
+     "reference": -1.2838290044388128,
      "agrees": true
     },
     {
      "what": "all: predictionLower, against scipy",
      "fieldwork": -3.010921223897352,
-     "reference": -3.010921385969971,
+     "reference": -3.010921104483623,
      "agrees": true
     },
     {
      "what": "all: predictionUpper, against scipy",
      "fieldwork": -1.031879830142235,
-     "reference": -1.0318797153288322,
+     "reference": -1.0318799052133891,
      "agrees": true
     },
     {
      "what": "all: tau2, against scipy",
      "fieldwork": 0.056448218251716746,
-     "reference": 0.05644824036066963,
+     "reference": 0.05644820356341576,
      "agrees": true
     },
     {
      "what": "all: i2, against scipy",
      "fieldwork": 0.2768677965857156,
-     "reference": 0.2768678750023206,
+     "reference": 0.276867744488861,
      "agrees": true
     },
     {
@@ -260,6 +303,12 @@
      "what": "all: logit, against metafor",
      "fieldwork": -2.0214005270197934,
      "reference": -2.0213968417344,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against metafor",
+     "fieldwork": 0.11697425103307395,
+     "reference": 0.1169746316914406,
      "agrees": true
     },
     {
@@ -347,39 +396,67 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "reference": [
+      [
+       "north",
+       1
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "east: degrees of freedom",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
      "what": "east: logit, against scipy",
      "fieldwork": -1.633113287738778,
      "reference": -1.633113266171077,
      "agrees": true
     },
     {
+     "what": "east: proportion, against scipy",
+     "fieldwork": 0.16340431825470908,
+     "reference": 0.163404321203086,
+     "agrees": true
+    },
+    {
      "what": "east: se, against scipy",
      "fieldwork": 0.23757006261773164,
-     "reference": 0.2375700993953933,
+     "reference": 0.23757009939425866,
      "agrees": true
     },
     {
      "what": "east: lower, against scipy",
      "fieldwork": -2.0987420542744575,
-     "reference": -2.0987421047896486,
+     "reference": -2.098742104787425,
      "agrees": true
     },
     {
      "what": "east: upper, against scipy",
      "fieldwork": -1.1674845212030984,
-     "reference": -1.1674844275525054,
+     "reference": -1.1674844275547291,
      "agrees": true
     },
     {
      "what": "east: predictionLower, against scipy",
      "fieldwork": -2.5504192690988123,
-     "reference": -2.5504194245762233,
+     "reference": -2.5504194245750944,
      "agrees": true
     },
     {
      "what": "east: predictionUpper, against scipy",
      "fieldwork": -0.7158073063787438,
-     "reference": -0.7158071077659306,
+     "reference": -0.7158071077670595,
      "agrees": true
     },
     {
@@ -410,6 +487,12 @@
      "what": "east: logit, against metafor",
      "fieldwork": -1.633113287738778,
      "reference": -1.63311038776932,
+     "agrees": true
+    },
+    {
+     "what": "east: proportion, against metafor",
+     "fieldwork": 0.16340431825470908,
+     "reference": 0.16340471469062723,
      "agrees": true
     },
     {
@@ -467,51 +550,63 @@
      "agrees": true
     },
     {
+     "what": "west: degrees of freedom",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
      "what": "west: logit, against scipy",
      "fieldwork": -1.099957775905526,
-     "reference": -1.0998748633401465,
+     "reference": -1.0998748924407382,
+     "agrees": true
+    },
+    {
+     "what": "west: proportion, against scipy",
+     "fieldwork": 0.24974780601197885,
+     "reference": 0.24976333652712068,
      "agrees": true
     },
     {
      "what": "west: se, against scipy",
      "fieldwork": 1.62222158329731,
-     "reference": 1.6222121174604243,
+     "reference": 1.62221207818875,
      "agrees": true
     },
     {
      "what": "west: lower, against scipy",
      "fieldwork": -4.279453654111796,
-     "reference": -4.279352188847038,
+     "reference": -4.279352140976562,
      "agrees": true
     },
     {
      "what": "west: upper, against scipy",
      "fieldwork": 2.079538102300745,
-     "reference": 2.0796024621667444,
+     "reference": 2.0796023560950854,
      "agrees": true
     },
     {
      "what": "west: predictionLower, against scipy",
      "fieldwork": -8.639916491766671,
-     "reference": -8.639721105187073,
+     "reference": -8.639721235528436,
      "agrees": true
     },
     {
      "what": "west: predictionUpper, against scipy",
      "fieldwork": 6.440000939955652,
-     "reference": 6.4399713785067805,
+     "reference": 6.43997145064696,
      "agrees": true
     },
     {
      "what": "west: tau2, against scipy",
      "fieldwork": 12.16771689587287,
-     "reference": 12.16730608577372,
+     "reference": 12.167306610609549,
      "agrees": true
     },
     {
      "what": "west: i2, against scipy",
      "fieldwork": 0.9837642099339508,
-     "reference": 0.983763670658208,
+     "reference": 0.9837636713471897,
      "agrees": true
     },
     {
@@ -530,6 +625,13 @@
      "what": "west: logit, against metafor",
      "fieldwork": -1.099957775905526,
      "reference": -1.10266459501723,
+     "agrees": true,
+     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
+    },
+    {
+     "what": "west: proportion, against metafor",
+     "fieldwork": 0.24974780601197885,
+     "reference": 0.24924096256128897,
      "agrees": true,
      "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
     },
@@ -623,9 +725,27 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: degrees of freedom",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
      "what": "all: logit, against scipy",
      "fieldwork": -2.3025850929940455,
      "reference": -2.3025850933865195,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against scipy",
+     "fieldwork": 0.09090909090909093,
+     "reference": 0.09090909087665505,
      "agrees": true
     },
     {
@@ -686,6 +806,12 @@
      "what": "all: logit, against metafor",
      "fieldwork": -2.3025850929940455,
      "reference": -2.30258509299219,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against metafor",
+     "fieldwork": 0.09090909090909093,
+     "reference": 0.09090909090924426,
      "agrees": true
     },
     {
@@ -765,9 +891,27 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: degrees of freedom",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
      "what": "all: logit, against scipy",
      "fieldwork": -2.1972245773362196,
      "reference": -2.197224577601489,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against scipy",
+     "fieldwork": 0.09999999999999998,
+     "reference": 0.09999999997612573,
      "agrees": true
     },
     {
@@ -854,9 +998,27 @@
      "agrees": true
     },
     {
+     "what": "groups too small to pool",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "all: degrees of freedom",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
      "what": "all: logit, against scipy",
      "fieldwork": -1.525877125084043,
      "reference": -1.5258771095563484,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against scipy",
+     "fieldwork": 0.1785977126326706,
+     "reference": 0.17859771491059226,
      "agrees": true
     },
     {
@@ -917,6 +1079,12 @@
      "what": "all: logit, against metafor",
      "fieldwork": -1.525877125084043,
      "reference": -1.52587701653809,
+     "agrees": true
+    },
+    {
+     "what": "all: proportion, against metafor",
+     "fieldwork": 0.1785977126326706,
+     "reference": 0.1785977285564243,
      "agrees": true
     },
     {
