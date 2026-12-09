@@ -1,0 +1,421 @@
+{
+ "check": "64-regression-linear",
+ "ranAt": "2026-12-09T03:36:05.347764+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "statsmodels": "0.15.0",
+  "patsy": "1.0.3",
+  "pandas": "2.3.3",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "regression-linear-001",
+  "sha256": "7985db359a44e9abefccb78143a129dcd266452d11beff4de2b1657c774665e2",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.222.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:regression",
+   "release": "0.11.0",
+   "label": "Regression: linear",
+   "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs"
+  }
+ },
+ "criterion": {
+  "figures": "within 1e-09 relative (1e-12 absolute near 0) of statsmodels OLS",
+  "rows": "the same rows used and left out; no fitted value where a row was left out"
+ },
+ "cases": [
+  {
+   "name": "y on x",
+   "formula": "y ~ x",
+   "figures": [
+    {
+     "what": "rows used",
+     "fieldwork": 39,
+     "reference": 39,
+     "agrees": true
+    },
+    {
+     "what": "rows left out",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "residual degrees of freedom",
+     "fieldwork": 37,
+     "reference": 37.0,
+     "agrees": true
+    },
+    {
+     "what": "log-likelihood",
+     "fieldwork": -89.86666354045374,
+     "reference": -89.86666354045374,
+     "agrees": true
+    },
+    {
+     "what": "x: coefficient",
+     "fieldwork": 0.630137637460092,
+     "reference": 0.6301376374600918,
+     "agrees": true
+    },
+    {
+     "what": "x: se",
+     "fieldwork": 0.05974569864218694,
+     "reference": 0.059745698642186915,
+     "agrees": true
+    },
+    {
+     "what": "x: lower",
+     "fieldwork": 0.5090813531728842,
+     "reference": 0.5090813531728842,
+     "agrees": true
+    },
+    {
+     "what": "x: upper",
+     "fieldwork": 0.7511939217472998,
+     "reference": 0.7511939217472994,
+     "agrees": true
+    },
+    {
+     "what": "x: p",
+     "fieldwork": 1.0532827632053394e-12,
+     "reference": 1.05328276320533e-12,
+     "agrees": true
+    },
+    {
+     "what": "fitted values: one per input row",
+     "fieldwork": 40,
+     "reference": 40,
+     "agrees": true
+    },
+    {
+     "what": "fitted values, and none where a row was left out",
+     "fieldwork": "worst relative difference 3.8e-16",
+     "reference": "statsmodels fittedvalues",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "y on x, adjusted for g as categories",
+   "formula": "y ~ x + C(g)",
+   "figures": [
+    {
+     "what": "rows used",
+     "fieldwork": 39,
+     "reference": 39,
+     "agrees": true
+    },
+    {
+     "what": "rows left out",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "residual degrees of freedom",
+     "fieldwork": 35,
+     "reference": 35.0,
+     "agrees": true
+    },
+    {
+     "what": "log-likelihood",
+     "fieldwork": -84.12147566582257,
+     "reference": -84.12147566582257,
+     "agrees": true
+    },
+    {
+     "what": "x: coefficient",
+     "fieldwork": 0.6313036363636361,
+     "reference": 0.6313036363636365,
+     "agrees": true
+    },
+    {
+     "what": "x: se",
+     "fieldwork": 0.053017071150606096,
+     "reference": 0.05301707115060617,
+     "agrees": true
+    },
+    {
+     "what": "x: lower",
+     "fieldwork": 0.5236732598881783,
+     "reference": 0.5236732598881784,
+     "agrees": true
+    },
+    {
+     "what": "x: upper",
+     "fieldwork": 0.7389340128390939,
+     "reference": 0.7389340128390947,
+     "agrees": true
+    },
+    {
+     "what": "x: p",
+     "fieldwork": 7.286937544152963e-14,
+     "reference": 7.286937544153138e-14,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: coefficient",
+     "fieldwork": 0.906438181818187,
+     "reference": 0.906438181818181,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: se",
+     "fieldwork": 0.8660948685196355,
+     "reference": 0.8660948685196351,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: lower",
+     "fieldwork": -0.8518278773804613,
+     "reference": -0.8518278773804682,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: upper",
+     "fieldwork": 2.6647042410168353,
+     "reference": 2.66470424101683,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: p",
+     "fieldwork": 0.3024672147308123,
+     "reference": 0.3024672147308157,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: coefficient",
+     "fieldwork": 2.9291772027972107,
+     "reference": 2.9291772027972027,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: se",
+     "fieldwork": 0.8660948685196354,
+     "reference": 0.8660948685196355,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: lower",
+     "fieldwork": 1.1709111435985626,
+     "reference": 1.1709111435985529,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: upper",
+     "fieldwork": 4.687443261995859,
+     "reference": 4.687443261995853,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: p",
+     "fieldwork": 0.0017833849474488944,
+     "reference": 0.0017833849474489399,
+     "agrees": true
+    },
+    {
+     "what": "fitted values: one per input row",
+     "fieldwork": 40,
+     "reference": 40,
+     "agrees": true
+    },
+    {
+     "what": "fitted values, and none where a row was left out",
+     "fieldwork": "worst relative difference 2.1e-15",
+     "reference": "statsmodels fittedvalues",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "y on x, adjusted for a spline of z with 4 df",
+   "formula": "y ~ x + bs(z, df=4)",
+   "figures": [
+    {
+     "what": "rows used",
+     "fieldwork": 39,
+     "reference": 39,
+     "agrees": true
+    },
+    {
+     "what": "rows left out",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "residual degrees of freedom",
+     "fieldwork": 33,
+     "reference": 33.0,
+     "agrees": true
+    },
+    {
+     "what": "log-likelihood",
+     "fieldwork": -69.67430802122503,
+     "reference": -69.67430802122503,
+     "agrees": true
+    },
+    {
+     "what": "x: coefficient",
+     "fieldwork": 0.6182464881423518,
+     "reference": 0.6182464881423513,
+     "agrees": true
+    },
+    {
+     "what": "x: se",
+     "fieldwork": 0.03898362471675653,
+     "reference": 0.0389836247167566,
+     "agrees": true
+    },
+    {
+     "what": "x: lower",
+     "fieldwork": 0.5389337073060865,
+     "reference": 0.5389337073060858,
+     "agrees": true
+    },
+    {
+     "what": "x: upper",
+     "fieldwork": 0.6975592689786172,
+     "reference": 0.6975592689786168,
+     "agrees": true
+    },
+    {
+     "what": "x: p",
+     "fieldwork": 5.337872572476066e-17,
+     "reference": 5.3378725724764397e-17,
+     "agrees": true
+    },
+    {
+     "what": "fitted values: one per input row",
+     "fieldwork": 40,
+     "reference": 40,
+     "agrees": true
+    },
+    {
+     "what": "fitted values, and none where a row was left out",
+     "fieldwork": "worst relative difference 2.4e-15",
+     "reference": "statsmodels fittedvalues",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "y on g as categories, reference its first value",
+   "formula": "y ~ C(g)",
+   "figures": [
+    {
+     "what": "rows used",
+     "fieldwork": 39,
+     "reference": 39,
+     "agrees": true
+    },
+    {
+     "what": "rows left out",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "residual degrees of freedom",
+     "fieldwork": 36,
+     "reference": 36.0,
+     "agrees": true
+    },
+    {
+     "what": "log-likelihood",
+     "fieldwork": -115.70394146129411,
+     "reference": -115.7039414612941,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: coefficient",
+     "fieldwork": 0.9550000000000051,
+     "reference": 0.9549999999999962,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: se",
+     "fieldwork": 1.9192787452681626,
+     "reference": 1.9192787452681626,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: lower",
+     "fieldwork": -2.9374777094876405,
+     "reference": -2.9374777094876503,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: upper",
+     "fieldwork": 4.84747770948765,
+     "reference": 4.8474777094876424,
+     "agrees": true
+    },
+    {
+     "what": "gnorth: p",
+     "fieldwork": 0.6218039809855175,
+     "reference": 0.6218039809855194,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: coefficient",
+     "fieldwork": 2.880615384615393,
+     "reference": 2.88061538461538,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: se",
+     "fieldwork": 1.9192787452681626,
+     "reference": 1.9192787452681628,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: lower",
+     "fieldwork": -1.0118623248722525,
+     "reference": -1.0118623248722667,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: upper",
+     "fieldwork": 6.7730930941030385,
+     "reference": 6.773093094103027,
+     "agrees": true
+    },
+    {
+     "what": "gsouth: p",
+     "fieldwork": 0.14210607450200663,
+     "reference": 0.14210607450200496,
+     "agrees": true
+    },
+    {
+     "what": "fitted values: one per input row",
+     "fieldwork": 40,
+     "reference": 40,
+     "agrees": true
+    },
+    {
+     "what": "fitted values, and none where a row was left out",
+     "fieldwork": "worst relative difference 8.7e-16",
+     "reference": "statsmodels fittedvalues",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "notEstablished": [
+  "That the method is right for any data. Agreement means Fieldwork and statsmodels give the same numbers on these made-up rows.",
+  "That a straight line, or any of these models, suits the data, or that the residuals are independent and of equal variance, which the t intervals assume.",
+  "Residuals with strata or an offset: Fieldwork refuses linear regression with either, so they are not here.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ],
+ "agrees": true
+}

@@ -29,3 +29,9 @@ h5py==3.16.0
 # the standard asks for; OpenCV reads the one Fieldwork drew. CPython only: OpenCV is not in the browser kernel.
 segno==1.6.6
 opencv-python-headless==5.0.0.93
+# Check 63: neighbours and Moran's I by other authors than Fieldwork's kernel. libpysal finds the neighbours (queen
+# contiguity, islands joined by KNN); esda computes Moran's I, local Moran and the Assuncao-Reis rate.
+libpysal==4.15.1
+esda==2.10.0
+# patsy builds the model columns for checks 33 and 64 (C(g), bs(z, df=4)); pinned with them.
+patsy==1.0.3

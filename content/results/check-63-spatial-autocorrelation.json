@@ -1,0 +1,3481 @@
+{
+ "check": "63-spatial-autocorrelation",
+ "ranAt": "2026-12-09T03:36:04.547806+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "esda": "2.10.0",
+  "libpysal": "4.15.1",
+  "geopandas": "1.2.0",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "spatial-autocorrelation-001",
+  "sha256": "d4262c1a96bb4afd74f8d71befb20237fd87673550a505bd677f7b02d3441d06",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.222.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:spatial_autocorrelation",
+   "release": "0.1.1",
+   "label": "Spatial autocorrelation: Moran's I and local Moran over areas",
+   "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs"
+  }
+ },
+ "criterion": {
+  "neighbours": "the same areas left out, islands and neighbour lists, exactly",
+  "statistics": "I, E[I] and each local I within 1e-12 relative (1e-12 absolute near 0); each quadrant exactly",
+  "p": "|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / 999) + 0.002; local p_ref exact where at most 200000 draws, else esda with 99999 permutations; global p_ref esda's"
+ },
+ "cases": [
+  {
+   "name": "A 4 by 4 grid and an island, by value",
+   "figures": [
+    {
+     "what": "areas left out",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "islands",
+     "fieldwork": [
+      "a16"
+     ],
+     "reference": [
+      "a16"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "neighbour links",
+     "fieldwork": 86,
+     "reference": 86,
+     "agrees": true
+    },
+    {
+     "what": "a0: neighbours",
+     "fieldwork": [
+      "a1",
+      "a4",
+      "a5"
+     ],
+     "reference": [
+      "a1",
+      "a4",
+      "a5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a1: neighbours",
+     "fieldwork": [
+      "a0",
+      "a2",
+      "a4",
+      "a5",
+      "a6"
+     ],
+     "reference": [
+      "a0",
+      "a2",
+      "a4",
+      "a5",
+      "a6"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a2: neighbours",
+     "fieldwork": [
+      "a1",
+      "a3",
+      "a5",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a1",
+      "a3",
+      "a5",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a3: neighbours",
+     "fieldwork": [
+      "a2",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a2",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a4: neighbours",
+     "fieldwork": [
+      "a0",
+      "a1",
+      "a5",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a0",
+      "a1",
+      "a5",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a5: neighbours",
+     "fieldwork": [
+      "a0",
+      "a1",
+      "a10",
+      "a2",
+      "a4",
+      "a6",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a0",
+      "a1",
+      "a10",
+      "a2",
+      "a4",
+      "a6",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a6: neighbours",
+     "fieldwork": [
+      "a1",
+      "a10",
+      "a11",
+      "a2",
+      "a3",
+      "a5",
+      "a7",
+      "a9"
+     ],
+     "reference": [
+      "a1",
+      "a10",
+      "a11",
+      "a2",
+      "a3",
+      "a5",
+      "a7",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a7: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a16",
+      "a2",
+      "a3",
+      "a6"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a16",
+      "a2",
+      "a3",
+      "a6"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a8: neighbours",
+     "fieldwork": [
+      "a12",
+      "a13",
+      "a4",
+      "a5",
+      "a9"
+     ],
+     "reference": [
+      "a12",
+      "a13",
+      "a4",
+      "a5",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a9: neighbours",
+     "fieldwork": [
+      "a10",
+      "a12",
+      "a13",
+      "a14",
+      "a4",
+      "a5",
+      "a6",
+      "a8"
+     ],
+     "reference": [
+      "a10",
+      "a12",
+      "a13",
+      "a14",
+      "a4",
+      "a5",
+      "a6",
+      "a8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a10: neighbours",
+     "fieldwork": [
+      "a11",
+      "a13",
+      "a14",
+      "a15",
+      "a5",
+      "a6",
+      "a7",
+      "a9"
+     ],
+     "reference": [
+      "a11",
+      "a13",
+      "a14",
+      "a15",
+      "a5",
+      "a6",
+      "a7",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a11: neighbours",
+     "fieldwork": [
+      "a10",
+      "a14",
+      "a15",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a10",
+      "a14",
+      "a15",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a12: neighbours",
+     "fieldwork": [
+      "a13",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a13",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a13: neighbours",
+     "fieldwork": [
+      "a10",
+      "a12",
+      "a14",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a10",
+      "a12",
+      "a14",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a14: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a13",
+      "a15",
+      "a9"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a13",
+      "a15",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a15: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a14"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a14"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a16: neighbours",
+     "fieldwork": [
+      "a7"
+     ],
+     "reference": [
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "global I",
+     "fieldwork": 0.5581250000000001,
+     "reference": 0.5581250000000001,
+     "agrees": true
+    },
+    {
+     "what": "E[I]",
+     "fieldwork": -0.0625,
+     "reference": -0.0625,
+     "agrees": true
+    },
+    {
+     "what": "global p (999 shuffles against esda's 99,999)",
+     "fieldwork": 0.001,
+     "reference": 4e-05,
+     "agrees": true
+    },
+    {
+     "what": "a0: local I",
+     "fieldwork": 1.1308956014838367,
+     "reference": 1.130895601483837,
+     "agrees": true
+    },
+    {
+     "what": "a0: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a0: local p (exact)",
+     "fieldwork": 0.041,
+     "reference": 0.039285714285714285,
+     "esda": 0.03925,
+     "agrees": true
+    },
+    {
+     "what": "a1: local I",
+     "fieldwork": 0.7539586645468999,
+     "reference": 0.7539586645469,
+     "agrees": true
+    },
+    {
+     "what": "a1: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a1: local p (exact)",
+     "fieldwork": 0.009,
+     "reference": 0.009157509157509158,
+     "esda": 0.00902,
+     "agrees": true
+    },
+    {
+     "what": "a2: local I",
+     "fieldwork": 0.3431478537360891,
+     "reference": 0.3431478537360892,
+     "agrees": true
+    },
+    {
+     "what": "a2: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a2: local p (exact)",
+     "fieldwork": 0.166,
+     "reference": 0.16346153846153846,
+     "esda": 0.1278,
+     "agrees": true
+    },
+    {
+     "what": "a3: local I",
+     "fieldwork": 0.129093799682035,
+     "reference": 0.12909379968203502,
+     "agrees": true
+    },
+    {
+     "what": "a3: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a3: local p (exact)",
+     "fieldwork": 0.346,
+     "reference": 0.36964285714285716,
+     "esda": 0.36089,
+     "agrees": true
+    },
+    {
+     "what": "a4: local I",
+     "fieldwork": 0.5896343402225754,
+     "reference": 0.5896343402225757,
+     "agrees": true
+    },
+    {
+     "what": "a4: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a4: local p (exact)",
+     "fieldwork": 0.035,
+     "reference": 0.04006410256410257,
+     "esda": 0.03992,
+     "agrees": true
+    },
+    {
+     "what": "a5: local I",
+     "fieldwork": 0.2520667726550079,
+     "reference": 0.252066772655008,
+     "agrees": true
+    },
+    {
+     "what": "a5: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a5: local p (exact)",
+     "fieldwork": 0.03,
+     "reference": 0.028515928515928515,
+     "esda": 0.0289,
+     "agrees": true
+    },
+    {
+     "what": "a6: local I",
+     "fieldwork": 0.004769475357710653,
+     "reference": 0.004769475357710654,
+     "agrees": true
+    },
+    {
+     "what": "a6: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a6: local p (exact)",
+     "fieldwork": 0.466,
+     "reference": 0.45998445998445997,
+     "esda": 0.45574,
+     "agrees": true
+    },
+    {
+     "what": "a7: local I",
+     "fieldwork": -0.03306836248012719,
+     "reference": -0.0330683624801272,
+     "agrees": true
+    },
+    {
+     "what": "a7: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "a7: local p (exact)",
+     "fieldwork": 0.345,
+     "reference": 0.3728771228771229,
+     "esda": 0.38073,
+     "agrees": true
+    },
+    {
+     "what": "a8: local I",
+     "fieldwork": 0.05341812400635934,
+     "reference": 0.05341812400635932,
+     "agrees": true
+    },
+    {
+     "what": "a8: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a8: local p (exact)",
+     "fieldwork": 0.416,
+     "reference": 0.41620879120879123,
+     "esda": 0.39812,
+     "agrees": true
+    },
+    {
+     "what": "a9: local I",
+     "fieldwork": 0.03720190779014307,
+     "reference": 0.037201907790143075,
+     "agrees": true
+    },
+    {
+     "what": "a9: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a9: local p (exact)",
+     "fieldwork": 0.366,
+     "reference": 0.34374514374514376,
+     "esda": 0.33431,
+     "agrees": true
+    },
+    {
+     "what": "a10: local I",
+     "fieldwork": 0.5317965023847375,
+     "reference": 0.5317965023847376,
+     "agrees": true
+    },
+    {
+     "what": "a10: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a10: local p (exact)",
+     "fieldwork": 0.003,
+     "reference": 0.0005439005439005439,
+     "esda": 0.00054,
+     "agrees": true
+    },
+    {
+     "what": "a11: local I",
+     "fieldwork": 1.0999046104928454,
+     "reference": 1.0999046104928458,
+     "agrees": true
+    },
+    {
+     "what": "a11: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a11: local p (exact)",
+     "fieldwork": 0.004,
+     "reference": 0.003891941391941392,
+     "esda": 0.00411,
+     "agrees": true
+    },
+    {
+     "what": "a12: local I",
+     "fieldwork": -0.018653948065712772,
+     "reference": -0.018653948065712772,
+     "agrees": true
+    },
+    {
+     "what": "a12: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "a12: local p (exact)",
+     "fieldwork": 0.303,
+     "reference": 0.31607142857142856,
+     "esda": 0.33166,
+     "agrees": true
+    },
+    {
+     "what": "a13: local I",
+     "fieldwork": 0.3128775834658187,
+     "reference": 0.31287758346581873,
+     "agrees": true
+    },
+    {
+     "what": "a13: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a13: local p (exact)",
+     "fieldwork": 0.14,
+     "reference": 0.14033882783882784,
+     "esda": 0.11308,
+     "agrees": true
+    },
+    {
+     "what": "a14: local I",
+     "fieldwork": 1.6361208267090617,
+     "reference": 1.6361208267090623,
+     "agrees": true
+    },
+    {
+     "what": "a14: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a14: local p (exact)",
+     "fieldwork": 0.001,
+     "reference": 0.0004578754578754579,
+     "esda": 1e-05,
+     "agrees": true
+    },
+    {
+     "what": "a15: local I",
+     "fieldwork": 2.420985691573926,
+     "reference": 2.4209856915739274,
+     "agrees": true
+    },
+    {
+     "what": "a15: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a15: local p (exact)",
+     "fieldwork": 0.006,
+     "reference": 0.0035714285714285713,
+     "esda": 1e-05,
+     "agrees": true
+    },
+    {
+     "what": "a16: local I",
+     "fieldwork": -0.3141494435612082,
+     "reference": -0.3141494435612083,
+     "agrees": true
+    },
+    {
+     "what": "a16: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "a16: local p (exact)",
+     "fieldwork": 0.307,
+     "reference": 0.3125,
+     "esda": 0.31165,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "The same grid by rate, adjusted for each area's size",
+   "figures": [
+    {
+     "what": "areas left out",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "islands",
+     "fieldwork": [
+      "a16"
+     ],
+     "reference": [
+      "a16"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "neighbour links",
+     "fieldwork": 86,
+     "reference": 86,
+     "agrees": true
+    },
+    {
+     "what": "a0: neighbours",
+     "fieldwork": [
+      "a1",
+      "a4",
+      "a5"
+     ],
+     "reference": [
+      "a1",
+      "a4",
+      "a5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a1: neighbours",
+     "fieldwork": [
+      "a0",
+      "a2",
+      "a4",
+      "a5",
+      "a6"
+     ],
+     "reference": [
+      "a0",
+      "a2",
+      "a4",
+      "a5",
+      "a6"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a2: neighbours",
+     "fieldwork": [
+      "a1",
+      "a3",
+      "a5",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a1",
+      "a3",
+      "a5",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a3: neighbours",
+     "fieldwork": [
+      "a2",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a2",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a4: neighbours",
+     "fieldwork": [
+      "a0",
+      "a1",
+      "a5",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a0",
+      "a1",
+      "a5",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a5: neighbours",
+     "fieldwork": [
+      "a0",
+      "a1",
+      "a10",
+      "a2",
+      "a4",
+      "a6",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a0",
+      "a1",
+      "a10",
+      "a2",
+      "a4",
+      "a6",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a6: neighbours",
+     "fieldwork": [
+      "a1",
+      "a10",
+      "a11",
+      "a2",
+      "a3",
+      "a5",
+      "a7",
+      "a9"
+     ],
+     "reference": [
+      "a1",
+      "a10",
+      "a11",
+      "a2",
+      "a3",
+      "a5",
+      "a7",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a7: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a16",
+      "a2",
+      "a3",
+      "a6"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a16",
+      "a2",
+      "a3",
+      "a6"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a8: neighbours",
+     "fieldwork": [
+      "a12",
+      "a13",
+      "a4",
+      "a5",
+      "a9"
+     ],
+     "reference": [
+      "a12",
+      "a13",
+      "a4",
+      "a5",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a9: neighbours",
+     "fieldwork": [
+      "a10",
+      "a12",
+      "a13",
+      "a14",
+      "a4",
+      "a5",
+      "a6",
+      "a8"
+     ],
+     "reference": [
+      "a10",
+      "a12",
+      "a13",
+      "a14",
+      "a4",
+      "a5",
+      "a6",
+      "a8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a10: neighbours",
+     "fieldwork": [
+      "a11",
+      "a13",
+      "a14",
+      "a15",
+      "a5",
+      "a6",
+      "a7",
+      "a9"
+     ],
+     "reference": [
+      "a11",
+      "a13",
+      "a14",
+      "a15",
+      "a5",
+      "a6",
+      "a7",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a11: neighbours",
+     "fieldwork": [
+      "a10",
+      "a14",
+      "a15",
+      "a6",
+      "a7"
+     ],
+     "reference": [
+      "a10",
+      "a14",
+      "a15",
+      "a6",
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a12: neighbours",
+     "fieldwork": [
+      "a13",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a13",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a13: neighbours",
+     "fieldwork": [
+      "a10",
+      "a12",
+      "a14",
+      "a8",
+      "a9"
+     ],
+     "reference": [
+      "a10",
+      "a12",
+      "a14",
+      "a8",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a14: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a13",
+      "a15",
+      "a9"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a13",
+      "a15",
+      "a9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a15: neighbours",
+     "fieldwork": [
+      "a10",
+      "a11",
+      "a14"
+     ],
+     "reference": [
+      "a10",
+      "a11",
+      "a14"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "a16: neighbours",
+     "fieldwork": [
+      "a7"
+     ],
+     "reference": [
+      "a7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "global I",
+     "fieldwork": 0.5505514907564426,
+     "reference": 0.5505514907564426,
+     "agrees": true
+    },
+    {
+     "what": "E[I]",
+     "fieldwork": -0.0625,
+     "reference": -0.0625,
+     "agrees": true
+    },
+    {
+     "what": "global p (999 shuffles against esda's 99,999)",
+     "fieldwork": 0.001,
+     "reference": 6e-05,
+     "agrees": true
+    },
+    {
+     "what": "a0: local I",
+     "fieldwork": 1.0369283266859446,
+     "reference": 1.036928326685945,
+     "agrees": true
+    },
+    {
+     "what": "a0: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a0: local p (exact)",
+     "fieldwork": 0.03,
+     "reference": 0.023214285714285715,
+     "esda": 0.02294,
+     "agrees": true
+    },
+    {
+     "what": "a1: local I",
+     "fieldwork": 0.7450821832629472,
+     "reference": 0.7450821832629474,
+     "agrees": true
+    },
+    {
+     "what": "a1: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a1: local p (exact)",
+     "fieldwork": 0.008,
+     "reference": 0.009157509157509158,
+     "esda": 0.0089,
+     "agrees": true
+    },
+    {
+     "what": "a2: local I",
+     "fieldwork": 0.35870760774110416,
+     "reference": 0.35870760774110444,
+     "agrees": true
+    },
+    {
+     "what": "a2: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a2: local p (exact)",
+     "fieldwork": 0.123,
+     "reference": 0.12156593406593406,
+     "esda": 0.12209,
+     "agrees": true
+    },
+    {
+     "what": "a3: local I",
+     "fieldwork": 0.10733235147423165,
+     "reference": 0.10733235147423174,
+     "agrees": true
+    },
+    {
+     "what": "a3: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a3: local p (exact)",
+     "fieldwork": 0.355,
+     "reference": 0.37857142857142856,
+     "esda": 0.37763,
+     "agrees": true
+    },
+    {
+     "what": "a4: local I",
+     "fieldwork": 0.5776417305987734,
+     "reference": 0.5776417305987737,
+     "agrees": true
+    },
+    {
+     "what": "a4: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a4: local p (exact)",
+     "fieldwork": 0.016,
+     "reference": 0.01694139194139194,
+     "esda": 0.01671,
+     "agrees": true
+    },
+    {
+     "what": "a5: local I",
+     "fieldwork": 0.3025987276908599,
+     "reference": 0.30259872769086005,
+     "agrees": true
+    },
+    {
+     "what": "a5: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a5: local p (exact)",
+     "fieldwork": 0.027,
+     "reference": 0.020046620046620046,
+     "esda": 0.02064,
+     "agrees": true
+    },
+    {
+     "what": "a6: local I",
+     "fieldwork": -0.003954054128339872,
+     "reference": -0.003954054128339874,
+     "agrees": true
+    },
+    {
+     "what": "a6: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "a6: local p (exact)",
+     "fieldwork": 0.397,
+     "reference": 0.4007770007770008,
+     "esda": 0.40058,
+     "agrees": true
+    },
+    {
+     "what": "a7: local I",
+     "fieldwork": -0.019117991438111596,
+     "reference": -0.01911799143811161,
+     "agrees": true
+    },
+    {
+     "what": "a7: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "a7: local p (exact)",
+     "fieldwork": 0.47,
+     "reference": 0.49075924075924077,
+     "esda": 0.4903,
+     "agrees": true
+    },
+    {
+     "what": "a8: local I",
+     "fieldwork": 0.09853195235799656,
+     "reference": 0.09853195235799658,
+     "agrees": true
+    },
+    {
+     "what": "a8: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "a8: local p (exact)",
+     "fieldwork": 0.33,
+     "reference": 0.3269230769230769,
+     "esda": 0.32558,
+     "agrees": true
+    },
+    {
+     "what": "a9: local I",
+     "fieldwork": 0.010752511498456423,
+     "reference": 0.010752511498456425,
+     "agrees": true
+    },
+    {
+     "what": "a9: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a9: local p (exact)",
+     "fieldwork": 0.415,
+     "reference": 0.38749028749028747,
+     "esda": 0.38866,
+     "agrees": true
+    },
+    {
+     "what": "a10: local I",
+     "fieldwork": 0.5050045963975514,
+     "reference": 0.5050045963975515,
+     "agrees": true
+    },
+    {
+     "what": "a10: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a10: local p (exact)",
+     "fieldwork": 0.001,
+     "reference": 0.0001554001554001554,
+     "esda": 0.00012,
+     "agrees": true
+    },
+    {
+     "what": "a11: local I",
+     "fieldwork": 1.3763913734843458,
+     "reference": 1.3763913734843463,
+     "agrees": true
+    },
+    {
+     "what": "a11: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a11: local p (exact)",
+     "fieldwork": 0.001,
+     "reference": 0.0016025641025641025,
+     "esda": 0.00148,
+     "agrees": true
+    },
+    {
+     "what": "a12: local I",
+     "fieldwork": -0.0014168785139010752,
+     "reference": -0.0014168785139010746,
+     "agrees": true
+    },
+    {
+     "what": "a12: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "a12: local p (exact)",
+     "fieldwork": 0.441,
+     "reference": 0.45,
+     "esda": 0.45015,
+     "agrees": true
+    },
+    {
+     "what": "a13: local I",
+     "fieldwork": 0.18923637362955772,
+     "reference": 0.1892363736295577,
+     "agrees": true
+    },
+    {
+     "what": "a13: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a13: local p (exact)",
+     "fieldwork": 0.195,
+     "reference": 0.19391025641025642,
+     "esda": 0.19467,
+     "agrees": true
+    },
+    {
+     "what": "a14: local I",
+     "fieldwork": 1.3629279198645265,
+     "reference": 1.3629279198645265,
+     "agrees": true
+    },
+    {
+     "what": "a14: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a14: local p (exact)",
+     "fieldwork": 0.001,
+     "reference": 0.0004578754578754579,
+     "esda": 0.00051,
+     "agrees": true
+    },
+    {
+     "what": "a15: local I",
+     "fieldwork": 2.5228620465490903,
+     "reference": 2.522862046549091,
+     "agrees": true
+    },
+    {
+     "what": "a15: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "a15: local p (exact)",
+     "fieldwork": 0.003,
+     "reference": 0.0017857142857142857,
+     "esda": 0.00156,
+     "agrees": true
+    },
+    {
+     "what": "a16: local I",
+     "fieldwork": -0.3606849250519518,
+     "reference": -0.360684925051952,
+     "agrees": true
+    },
+    {
+     "what": "a16: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "a16: local p (exact)",
+     "fieldwork": 0.307,
+     "reference": 0.3125,
+     "esda": 0.31165,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "An area in two parts, one with no value, a corner, a gap and a far square",
+   "figures": [
+    {
+     "what": "areas left out",
+     "fieldwork": [
+      "blank"
+     ],
+     "reference": [
+      "blank"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "islands",
+     "fieldwork": [
+      "far",
+      "gap"
+     ],
+     "reference": [
+      "far",
+      "gap"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "neighbour links",
+     "fieldwork": 56,
+     "reference": 56,
+     "agrees": true
+    },
+    {
+     "what": "g0: neighbours",
+     "fieldwork": [
+      "far",
+      "g1",
+      "g3",
+      "g4",
+      "p"
+     ],
+     "reference": [
+      "far",
+      "g1",
+      "g3",
+      "g4",
+      "p"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g1: neighbours",
+     "fieldwork": [
+      "g0",
+      "g2",
+      "g3",
+      "g4",
+      "g5"
+     ],
+     "reference": [
+      "g0",
+      "g2",
+      "g3",
+      "g4",
+      "g5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g2: neighbours",
+     "fieldwork": [
+      "g1",
+      "g4",
+      "g5"
+     ],
+     "reference": [
+      "g1",
+      "g4",
+      "g5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g3: neighbours",
+     "fieldwork": [
+      "g0",
+      "g1",
+      "g4",
+      "g6",
+      "g7",
+      "gap",
+      "p"
+     ],
+     "reference": [
+      "g0",
+      "g1",
+      "g4",
+      "g6",
+      "g7",
+      "gap",
+      "p"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g4: neighbours",
+     "fieldwork": [
+      "g0",
+      "g1",
+      "g2",
+      "g3",
+      "g5",
+      "g6",
+      "g7",
+      "g8"
+     ],
+     "reference": [
+      "g0",
+      "g1",
+      "g2",
+      "g3",
+      "g5",
+      "g6",
+      "g7",
+      "g8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g5: neighbours",
+     "fieldwork": [
+      "g1",
+      "g2",
+      "g4",
+      "g7",
+      "g8",
+      "p"
+     ],
+     "reference": [
+      "g1",
+      "g2",
+      "g4",
+      "g7",
+      "g8",
+      "p"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g6: neighbours",
+     "fieldwork": [
+      "g3",
+      "g4",
+      "g7"
+     ],
+     "reference": [
+      "g3",
+      "g4",
+      "g7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g7: neighbours",
+     "fieldwork": [
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g8"
+     ],
+     "reference": [
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "g8: neighbours",
+     "fieldwork": [
+      "corner",
+      "g4",
+      "g5",
+      "g7",
+      "p"
+     ],
+     "reference": [
+      "corner",
+      "g4",
+      "g5",
+      "g7",
+      "p"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "p: neighbours",
+     "fieldwork": [
+      "corner",
+      "g0",
+      "g3",
+      "g5",
+      "g8"
+     ],
+     "reference": [
+      "corner",
+      "g0",
+      "g3",
+      "g5",
+      "g8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "corner: neighbours",
+     "fieldwork": [
+      "g8",
+      "p"
+     ],
+     "reference": [
+      "g8",
+      "p"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "gap: neighbours",
+     "fieldwork": [
+      "g3"
+     ],
+     "reference": [
+      "g3"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "far: neighbours",
+     "fieldwork": [
+      "g0"
+     ],
+     "reference": [
+      "g0"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "global I",
+     "fieldwork": -0.0628220551378446,
+     "reference": -0.0628220551378446,
+     "agrees": true
+    },
+    {
+     "what": "E[I]",
+     "fieldwork": -0.08333333333333333,
+     "reference": -0.08333333333333333,
+     "agrees": true
+    },
+    {
+     "what": "global p (999 shuffles against esda's 99,999)",
+     "fieldwork": 0.454,
+     "reference": 0.43824,
+     "agrees": true
+    },
+    {
+     "what": "g0: local I",
+     "fieldwork": -0.03886639676113361,
+     "reference": -0.03886639676113361,
+     "agrees": true
+    },
+    {
+     "what": "g0: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "g0: local p (exact)",
+     "fieldwork": 0.254,
+     "reference": 0.22853535353535354,
+     "esda": 0.28846,
+     "agrees": true
+    },
+    {
+     "what": "g1: local I",
+     "fieldwork": 0.1278704453441293,
+     "reference": 0.12787044534412934,
+     "agrees": true
+    },
+    {
+     "what": "g1: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "g1: local p (exact)",
+     "fieldwork": 0.307,
+     "reference": 0.30808080808080807,
+     "esda": 0.24534,
+     "agrees": true
+    },
+    {
+     "what": "g2: local I",
+     "fieldwork": 0.062186234817813706,
+     "reference": 0.0621862348178137,
+     "agrees": true
+    },
+    {
+     "what": "g2: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "g2: local p (exact)",
+     "fieldwork": 0.36,
+     "reference": 0.36363636363636365,
+     "esda": 0.33765,
+     "agrees": true
+    },
+    {
+     "what": "g3: local I",
+     "fieldwork": -0.28788895315211127,
+     "reference": -0.2878889531521112,
+     "agrees": true
+    },
+    {
+     "what": "g3: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "g3: local p (exact)",
+     "fieldwork": 0.186,
+     "reference": 0.19823232323232323,
+     "esda": 0.20666,
+     "agrees": true
+    },
+    {
+     "what": "g4: local I",
+     "fieldwork": 0.005344129554656168,
+     "reference": 0.005344129554656167,
+     "agrees": true
+    },
+    {
+     "what": "g4: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "g4: local p (exact)",
+     "fieldwork": 0.319,
+     "reference": 0.3333333333333333,
+     "esda": 0.25362,
+     "agrees": true
+    },
+    {
+     "what": "g5: local I",
+     "fieldwork": -0.2788663967611336,
+     "reference": -0.2788663967611336,
+     "agrees": true
+    },
+    {
+     "what": "g5: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "g5: local p (exact)",
+     "fieldwork": 0.085,
+     "reference": 0.08874458874458875,
+     "esda": 0.11107,
+     "agrees": true
+    },
+    {
+     "what": "g6: local I",
+     "fieldwork": 0.28113360323886666,
+     "reference": 0.2811336032388666,
+     "agrees": true
+    },
+    {
+     "what": "g6: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "g6: local p (exact)",
+     "fieldwork": 0.28,
+     "reference": 0.2772727272727273,
+     "esda": 0.27801,
+     "agrees": true
+    },
+    {
+     "what": "g7: local I",
+     "fieldwork": 0.26934412955465614,
+     "reference": 0.2693441295546561,
+     "agrees": true
+    },
+    {
+     "what": "g7: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "g7: local p (exact)",
+     "fieldwork": 0.089,
+     "reference": 0.08838383838383838,
+     "esda": 0.08808,
+     "agrees": true
+    },
+    {
+     "what": "g8: local I",
+     "fieldwork": 0.2769230769230774,
+     "reference": 0.2769230769230774,
+     "agrees": true
+    },
+    {
+     "what": "g8: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "g8: local p (exact)",
+     "fieldwork": 0.181,
+     "reference": 0.19823232323232323,
+     "esda": 0.13856,
+     "agrees": true
+    },
+    {
+     "what": "p: local I",
+     "fieldwork": -0.09444534412955462,
+     "reference": -0.09444534412955462,
+     "agrees": true
+    },
+    {
+     "what": "p: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "p: local p (exact)",
+     "fieldwork": 0.334,
+     "reference": 0.33207070707070707,
+     "esda": 0.33538,
+     "agrees": true
+    },
+    {
+     "what": "corner: local I",
+     "fieldwork": -1.238866396761134,
+     "reference": -1.2388663967611337,
+     "agrees": true
+    },
+    {
+     "what": "corner: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "corner: local p (exact)",
+     "fieldwork": 0.026,
+     "reference": 0.030303030303030304,
+     "esda": 0.0305,
+     "agrees": true
+    },
+    {
+     "what": "gap: local I",
+     "fieldwork": 0.2642914979757084,
+     "reference": 0.26429149797570833,
+     "agrees": true
+    },
+    {
+     "what": "gap: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "gap: local p (exact)",
+     "fieldwork": 0.242,
+     "reference": 0.25,
+     "esda": 0.24766,
+     "agrees": true
+    },
+    {
+     "what": "far: local I",
+     "fieldwork": -0.1020242914979758,
+     "reference": -0.10202429149797579,
+     "agrees": true
+    },
+    {
+     "what": "far: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "far: local p (exact)",
+     "fieldwork": 0.39,
+     "reference": 0.4166666666666667,
+     "esda": 0.49991,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A 6 by 6 grid of 1 to 36 in a fixed shuffled order",
+   "figures": [
+    {
+     "what": "areas left out",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "islands",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "neighbour links",
+     "fieldwork": 220,
+     "reference": 220,
+     "agrees": true
+    },
+    {
+     "what": "c0: neighbours",
+     "fieldwork": [
+      "c1",
+      "c6",
+      "c7"
+     ],
+     "reference": [
+      "c1",
+      "c6",
+      "c7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c1: neighbours",
+     "fieldwork": [
+      "c0",
+      "c2",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "reference": [
+      "c0",
+      "c2",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c2: neighbours",
+     "fieldwork": [
+      "c1",
+      "c3",
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "reference": [
+      "c1",
+      "c3",
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c3: neighbours",
+     "fieldwork": [
+      "c10",
+      "c2",
+      "c4",
+      "c8",
+      "c9"
+     ],
+     "reference": [
+      "c10",
+      "c2",
+      "c4",
+      "c8",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c4: neighbours",
+     "fieldwork": [
+      "c10",
+      "c11",
+      "c3",
+      "c5",
+      "c9"
+     ],
+     "reference": [
+      "c10",
+      "c11",
+      "c3",
+      "c5",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c5: neighbours",
+     "fieldwork": [
+      "c10",
+      "c11",
+      "c4"
+     ],
+     "reference": [
+      "c10",
+      "c11",
+      "c4"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c6: neighbours",
+     "fieldwork": [
+      "c0",
+      "c1",
+      "c12",
+      "c13",
+      "c7"
+     ],
+     "reference": [
+      "c0",
+      "c1",
+      "c12",
+      "c13",
+      "c7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c7: neighbours",
+     "fieldwork": [
+      "c0",
+      "c1",
+      "c12",
+      "c13",
+      "c14",
+      "c2",
+      "c6",
+      "c8"
+     ],
+     "reference": [
+      "c0",
+      "c1",
+      "c12",
+      "c13",
+      "c14",
+      "c2",
+      "c6",
+      "c8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c8: neighbours",
+     "fieldwork": [
+      "c1",
+      "c13",
+      "c14",
+      "c15",
+      "c2",
+      "c3",
+      "c7",
+      "c9"
+     ],
+     "reference": [
+      "c1",
+      "c13",
+      "c14",
+      "c15",
+      "c2",
+      "c3",
+      "c7",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c9: neighbours",
+     "fieldwork": [
+      "c10",
+      "c14",
+      "c15",
+      "c16",
+      "c2",
+      "c3",
+      "c4",
+      "c8"
+     ],
+     "reference": [
+      "c10",
+      "c14",
+      "c15",
+      "c16",
+      "c2",
+      "c3",
+      "c4",
+      "c8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c10: neighbours",
+     "fieldwork": [
+      "c11",
+      "c15",
+      "c16",
+      "c17",
+      "c3",
+      "c4",
+      "c5",
+      "c9"
+     ],
+     "reference": [
+      "c11",
+      "c15",
+      "c16",
+      "c17",
+      "c3",
+      "c4",
+      "c5",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c11: neighbours",
+     "fieldwork": [
+      "c10",
+      "c16",
+      "c17",
+      "c4",
+      "c5"
+     ],
+     "reference": [
+      "c10",
+      "c16",
+      "c17",
+      "c4",
+      "c5"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c12: neighbours",
+     "fieldwork": [
+      "c13",
+      "c18",
+      "c19",
+      "c6",
+      "c7"
+     ],
+     "reference": [
+      "c13",
+      "c18",
+      "c19",
+      "c6",
+      "c7"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c13: neighbours",
+     "fieldwork": [
+      "c12",
+      "c14",
+      "c18",
+      "c19",
+      "c20",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "reference": [
+      "c12",
+      "c14",
+      "c18",
+      "c19",
+      "c20",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c14: neighbours",
+     "fieldwork": [
+      "c13",
+      "c15",
+      "c19",
+      "c20",
+      "c21",
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "reference": [
+      "c13",
+      "c15",
+      "c19",
+      "c20",
+      "c21",
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c15: neighbours",
+     "fieldwork": [
+      "c10",
+      "c14",
+      "c16",
+      "c20",
+      "c21",
+      "c22",
+      "c8",
+      "c9"
+     ],
+     "reference": [
+      "c10",
+      "c14",
+      "c16",
+      "c20",
+      "c21",
+      "c22",
+      "c8",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c16: neighbours",
+     "fieldwork": [
+      "c10",
+      "c11",
+      "c15",
+      "c17",
+      "c21",
+      "c22",
+      "c23",
+      "c9"
+     ],
+     "reference": [
+      "c10",
+      "c11",
+      "c15",
+      "c17",
+      "c21",
+      "c22",
+      "c23",
+      "c9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c17: neighbours",
+     "fieldwork": [
+      "c10",
+      "c11",
+      "c16",
+      "c22",
+      "c23"
+     ],
+     "reference": [
+      "c10",
+      "c11",
+      "c16",
+      "c22",
+      "c23"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c18: neighbours",
+     "fieldwork": [
+      "c12",
+      "c13",
+      "c19",
+      "c24",
+      "c25"
+     ],
+     "reference": [
+      "c12",
+      "c13",
+      "c19",
+      "c24",
+      "c25"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c19: neighbours",
+     "fieldwork": [
+      "c12",
+      "c13",
+      "c14",
+      "c18",
+      "c20",
+      "c24",
+      "c25",
+      "c26"
+     ],
+     "reference": [
+      "c12",
+      "c13",
+      "c14",
+      "c18",
+      "c20",
+      "c24",
+      "c25",
+      "c26"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c20: neighbours",
+     "fieldwork": [
+      "c13",
+      "c14",
+      "c15",
+      "c19",
+      "c21",
+      "c25",
+      "c26",
+      "c27"
+     ],
+     "reference": [
+      "c13",
+      "c14",
+      "c15",
+      "c19",
+      "c21",
+      "c25",
+      "c26",
+      "c27"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c21: neighbours",
+     "fieldwork": [
+      "c14",
+      "c15",
+      "c16",
+      "c20",
+      "c22",
+      "c26",
+      "c27",
+      "c28"
+     ],
+     "reference": [
+      "c14",
+      "c15",
+      "c16",
+      "c20",
+      "c22",
+      "c26",
+      "c27",
+      "c28"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c22: neighbours",
+     "fieldwork": [
+      "c15",
+      "c16",
+      "c17",
+      "c21",
+      "c23",
+      "c27",
+      "c28",
+      "c29"
+     ],
+     "reference": [
+      "c15",
+      "c16",
+      "c17",
+      "c21",
+      "c23",
+      "c27",
+      "c28",
+      "c29"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c23: neighbours",
+     "fieldwork": [
+      "c16",
+      "c17",
+      "c22",
+      "c28",
+      "c29"
+     ],
+     "reference": [
+      "c16",
+      "c17",
+      "c22",
+      "c28",
+      "c29"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c24: neighbours",
+     "fieldwork": [
+      "c18",
+      "c19",
+      "c25",
+      "c30",
+      "c31"
+     ],
+     "reference": [
+      "c18",
+      "c19",
+      "c25",
+      "c30",
+      "c31"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c25: neighbours",
+     "fieldwork": [
+      "c18",
+      "c19",
+      "c20",
+      "c24",
+      "c26",
+      "c30",
+      "c31",
+      "c32"
+     ],
+     "reference": [
+      "c18",
+      "c19",
+      "c20",
+      "c24",
+      "c26",
+      "c30",
+      "c31",
+      "c32"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c26: neighbours",
+     "fieldwork": [
+      "c19",
+      "c20",
+      "c21",
+      "c25",
+      "c27",
+      "c31",
+      "c32",
+      "c33"
+     ],
+     "reference": [
+      "c19",
+      "c20",
+      "c21",
+      "c25",
+      "c27",
+      "c31",
+      "c32",
+      "c33"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c27: neighbours",
+     "fieldwork": [
+      "c20",
+      "c21",
+      "c22",
+      "c26",
+      "c28",
+      "c32",
+      "c33",
+      "c34"
+     ],
+     "reference": [
+      "c20",
+      "c21",
+      "c22",
+      "c26",
+      "c28",
+      "c32",
+      "c33",
+      "c34"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c28: neighbours",
+     "fieldwork": [
+      "c21",
+      "c22",
+      "c23",
+      "c27",
+      "c29",
+      "c33",
+      "c34",
+      "c35"
+     ],
+     "reference": [
+      "c21",
+      "c22",
+      "c23",
+      "c27",
+      "c29",
+      "c33",
+      "c34",
+      "c35"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c29: neighbours",
+     "fieldwork": [
+      "c22",
+      "c23",
+      "c28",
+      "c34",
+      "c35"
+     ],
+     "reference": [
+      "c22",
+      "c23",
+      "c28",
+      "c34",
+      "c35"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c30: neighbours",
+     "fieldwork": [
+      "c24",
+      "c25",
+      "c31"
+     ],
+     "reference": [
+      "c24",
+      "c25",
+      "c31"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c31: neighbours",
+     "fieldwork": [
+      "c24",
+      "c25",
+      "c26",
+      "c30",
+      "c32"
+     ],
+     "reference": [
+      "c24",
+      "c25",
+      "c26",
+      "c30",
+      "c32"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c32: neighbours",
+     "fieldwork": [
+      "c25",
+      "c26",
+      "c27",
+      "c31",
+      "c33"
+     ],
+     "reference": [
+      "c25",
+      "c26",
+      "c27",
+      "c31",
+      "c33"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c33: neighbours",
+     "fieldwork": [
+      "c26",
+      "c27",
+      "c28",
+      "c32",
+      "c34"
+     ],
+     "reference": [
+      "c26",
+      "c27",
+      "c28",
+      "c32",
+      "c34"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c34: neighbours",
+     "fieldwork": [
+      "c27",
+      "c28",
+      "c29",
+      "c33",
+      "c35"
+     ],
+     "reference": [
+      "c27",
+      "c28",
+      "c29",
+      "c33",
+      "c35"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "c35: neighbours",
+     "fieldwork": [
+      "c28",
+      "c29",
+      "c34"
+     ],
+     "reference": [
+      "c28",
+      "c29",
+      "c34"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "global I",
+     "fieldwork": -0.26001394251394255,
+     "reference": -0.26001394251394255,
+     "agrees": true
+    },
+    {
+     "what": "E[I]",
+     "fieldwork": -0.02857142857142857,
+     "reference": -0.02857142857142857,
+     "agrees": true
+    },
+    {
+     "what": "global p (999 shuffles against esda's 99,999)",
+     "fieldwork": 0.002,
+     "reference": 0.00105,
+     "agrees": true
+    },
+    {
+     "what": "c0: local I",
+     "fieldwork": 0.12837837837837837,
+     "reference": 0.12837837837837837,
+     "agrees": true
+    },
+    {
+     "what": "c0: quadrant",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "c0: local p (exact)",
+     "fieldwork": 0.071,
+     "reference": 0.05897631779984721,
+     "esda": 0.05589,
+     "agrees": true
+    },
+    {
+     "what": "c1: local I",
+     "fieldwork": -0.3265765765765765,
+     "reference": -0.3265765765765765,
+     "agrees": true
+    },
+    {
+     "what": "c1: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c1: local p (esda, 99,999)",
+     "fieldwork": 0.301,
+     "reference": 0.31688,
+     "esda": 0.31688,
+     "agrees": true
+    },
+    {
+     "what": "c2: local I",
+     "fieldwork": -0.5013513513513512,
+     "reference": -0.5013513513513513,
+     "agrees": true
+    },
+    {
+     "what": "c2: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c2: local p (esda, 99,999)",
+     "fieldwork": 0.13,
+     "reference": 0.12456,
+     "esda": 0.12456,
+     "agrees": true
+    },
+    {
+     "what": "c3: local I",
+     "fieldwork": -0.6148648648648648,
+     "reference": -0.6148648648648648,
+     "agrees": true
+    },
+    {
+     "what": "c3: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c3: local p (esda, 99,999)",
+     "fieldwork": 0.026,
+     "reference": 0.01845,
+     "esda": 0.01845,
+     "agrees": true
+    },
+    {
+     "what": "c4: local I",
+     "fieldwork": -0.7445945945945943,
+     "reference": -0.7445945945945945,
+     "agrees": true
+    },
+    {
+     "what": "c4: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c4: local p (esda, 99,999)",
+     "fieldwork": 0.1,
+     "reference": 0.10828,
+     "esda": 0.10828,
+     "agrees": true
+    },
+    {
+     "what": "c5: local I",
+     "fieldwork": -0.2680180180180179,
+     "reference": -0.26801801801801795,
+     "agrees": true
+    },
+    {
+     "what": "c5: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c5: local p (exact)",
+     "fieldwork": 0.339,
+     "reference": 0.33124522536287243,
+     "esda": 0.33529,
+     "agrees": true
+    },
+    {
+     "what": "c6: local I",
+     "fieldwork": -0.12927927927927926,
+     "reference": -0.1292792792792793,
+     "agrees": true
+    },
+    {
+     "what": "c6: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c6: local p (esda, 99,999)",
+     "fieldwork": 0.193,
+     "reference": 0.18242,
+     "esda": 0.18242,
+     "agrees": true
+    },
+    {
+     "what": "c7: local I",
+     "fieldwork": -0.3744369369369368,
+     "reference": -0.37443693693693686,
+     "agrees": true
+    },
+    {
+     "what": "c7: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c7: local p (esda, 99,999)",
+     "fieldwork": 0.273,
+     "reference": 0.28012,
+     "esda": 0.28012,
+     "agrees": true
+    },
+    {
+     "what": "c8: local I",
+     "fieldwork": -0.7291666666666666,
+     "reference": -0.7291666666666667,
+     "agrees": true
+    },
+    {
+     "what": "c8: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c8: local p (esda, 99,999)",
+     "fieldwork": 0.099,
+     "reference": 0.09628,
+     "esda": 0.09628,
+     "agrees": true
+    },
+    {
+     "what": "c9: local I",
+     "fieldwork": -0.11148648648648647,
+     "reference": -0.11148648648648649,
+     "agrees": true
+    },
+    {
+     "what": "c9: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c9: local p (esda, 99,999)",
+     "fieldwork": 0.227,
+     "reference": 0.21253,
+     "esda": 0.21253,
+     "agrees": true
+    },
+    {
+     "what": "c10: local I",
+     "fieldwork": -0.1351351351351351,
+     "reference": -0.13513513513513506,
+     "agrees": true
+    },
+    {
+     "what": "c10: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c10: local p (esda, 99,999)",
+     "fieldwork": 0.286,
+     "reference": 0.30415,
+     "esda": 0.30415,
+     "agrees": true
+    },
+    {
+     "what": "c11: local I",
+     "fieldwork": -0.27972972972972965,
+     "reference": -0.2797297297297297,
+     "agrees": true
+    },
+    {
+     "what": "c11: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c11: local p (esda, 99,999)",
+     "fieldwork": 0.318,
+     "reference": 0.32666,
+     "esda": 0.32666,
+     "agrees": true
+    },
+    {
+     "what": "c12: local I",
+     "fieldwork": -0.23648648648648637,
+     "reference": -0.23648648648648646,
+     "agrees": true
+    },
+    {
+     "what": "c12: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c12: local p (esda, 99,999)",
+     "fieldwork": 0.342,
+     "reference": 0.34316,
+     "esda": 0.34316,
+     "agrees": true
+    },
+    {
+     "what": "c13: local I",
+     "fieldwork": -0.0016891891891891893,
+     "reference": -0.001689189189189189,
+     "agrees": true
+    },
+    {
+     "what": "c13: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c13: local p (esda, 99,999)",
+     "fieldwork": 0.421,
+     "reference": 0.45318,
+     "esda": 0.45318,
+     "agrees": true
+    },
+    {
+     "what": "c14: local I",
+     "fieldwork": -9.253933918035261e-18,
+     "reference": -9.25393391803526e-18,
+     "agrees": true
+    },
+    {
+     "what": "c14: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c14: local p (esda, 99,999)",
+     "fieldwork": 0.486,
+     "reference": 0.46953,
+     "esda": 0.46953,
+     "agrees": true
+    },
+    {
+     "what": "c15: local I",
+     "fieldwork": -0.12387387387387386,
+     "reference": -0.12387387387387386,
+     "agrees": true
+    },
+    {
+     "what": "c15: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c15: local p (esda, 99,999)",
+     "fieldwork": 0.23,
+     "reference": 0.23914,
+     "esda": 0.23914,
+     "agrees": true
+    },
+    {
+     "what": "c16: local I",
+     "fieldwork": -0.4645270270270269,
+     "reference": -0.4645270270270269,
+     "agrees": true
+    },
+    {
+     "what": "c16: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c16: local p (esda, 99,999)",
+     "fieldwork": 0.175,
+     "reference": 0.20515,
+     "esda": 0.20515,
+     "agrees": true
+    },
+    {
+     "what": "c17: local I",
+     "fieldwork": -0.31216216216216197,
+     "reference": -0.3121621621621622,
+     "agrees": true
+    },
+    {
+     "what": "c17: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c17: local p (esda, 99,999)",
+     "fieldwork": 0.356,
+     "reference": 0.34637,
+     "esda": 0.34637,
+     "agrees": true
+    },
+    {
+     "what": "c18: local I",
+     "fieldwork": -0.15810810810810808,
+     "reference": -0.15810810810810813,
+     "agrees": true
+    },
+    {
+     "what": "c18: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c18: local p (esda, 99,999)",
+     "fieldwork": 0.31,
+     "reference": 0.28164,
+     "esda": 0.28164,
+     "agrees": true
+    },
+    {
+     "what": "c19: local I",
+     "fieldwork": -0.3209459459459459,
+     "reference": -0.3209459459459459,
+     "agrees": true
+    },
+    {
+     "what": "c19: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c19: local p (esda, 99,999)",
+     "fieldwork": 0.153,
+     "reference": 0.14767,
+     "esda": 0.14767,
+     "agrees": true
+    },
+    {
+     "what": "c20: local I",
+     "fieldwork": -0.28153153153153143,
+     "reference": -0.2815315315315315,
+     "agrees": true
+    },
+    {
+     "what": "c20: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c20: local p (esda, 99,999)",
+     "fieldwork": 0.226,
+     "reference": 0.2528,
+     "esda": 0.2528,
+     "agrees": true
+    },
+    {
+     "what": "c21: local I",
+     "fieldwork": -0.07094594594594593,
+     "reference": -0.07094594594594593,
+     "agrees": true
+    },
+    {
+     "what": "c21: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c21: local p (esda, 99,999)",
+     "fieldwork": 0.061,
+     "reference": 0.05995,
+     "esda": 0.05995,
+     "agrees": true
+    },
+    {
+     "what": "c22: local I",
+     "fieldwork": -0.10641891891891889,
+     "reference": -0.1064189189189189,
+     "agrees": true
+    },
+    {
+     "what": "c22: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c22: local p (esda, 99,999)",
+     "fieldwork": 0.143,
+     "reference": 0.15884,
+     "esda": 0.15884,
+     "agrees": true
+    },
+    {
+     "what": "c23: local I",
+     "fieldwork": -0.2932432432432432,
+     "reference": -0.29324324324324325,
+     "agrees": true
+    },
+    {
+     "what": "c23: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c23: local p (esda, 99,999)",
+     "fieldwork": 0.339,
+     "reference": 0.34839,
+     "esda": 0.34839,
+     "agrees": true
+    },
+    {
+     "what": "c24: local I",
+     "fieldwork": -0.4049549549549549,
+     "reference": -0.404954954954955,
+     "agrees": true
+    },
+    {
+     "what": "c24: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c24: local p (esda, 99,999)",
+     "fieldwork": 0.263,
+     "reference": 0.28095,
+     "esda": 0.28095,
+     "agrees": true
+    },
+    {
+     "what": "c25: local I",
+     "fieldwork": -0.19031531531531531,
+     "reference": -0.19031531531531531,
+     "agrees": true
+    },
+    {
+     "what": "c25: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c25: local p (esda, 99,999)",
+     "fieldwork": 0.154,
+     "reference": 0.17515,
+     "esda": 0.17515,
+     "agrees": true
+    },
+    {
+     "what": "c26: local I",
+     "fieldwork": -0.23536036036036034,
+     "reference": -0.23536036036036034,
+     "agrees": true
+    },
+    {
+     "what": "c26: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c26: local p (esda, 99,999)",
+     "fieldwork": 0.079,
+     "reference": 0.07967,
+     "esda": 0.07967,
+     "agrees": true
+    },
+    {
+     "what": "c27: local I",
+     "fieldwork": -0.33671171171171155,
+     "reference": -0.3367117117117116,
+     "agrees": true
+    },
+    {
+     "what": "c27: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c27: local p (esda, 99,999)",
+     "fieldwork": 0.185,
+     "reference": 0.19166,
+     "esda": 0.19166,
+     "agrees": true
+    },
+    {
+     "what": "c28: local I",
+     "fieldwork": -0.4921171171171169,
+     "reference": -0.49211711711711703,
+     "agrees": true
+    },
+    {
+     "what": "c28: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c28: local p (esda, 99,999)",
+     "fieldwork": 0.088,
+     "reference": 0.08542,
+     "esda": 0.08542,
+     "agrees": true
+    },
+    {
+     "what": "c29: local I",
+     "fieldwork": 0.004054054054054064,
+     "reference": 0.004054054054054069,
+     "agrees": true
+    },
+    {
+     "what": "c29: quadrant",
+     "fieldwork": 1,
+     "reference": 1,
+     "agrees": true
+    },
+    {
+     "what": "c29: local p (esda, 99,999)",
+     "fieldwork": 0.492,
+     "reference": 0.46865,
+     "esda": 0.46865,
+     "agrees": true
+    },
+    {
+     "what": "c30: local I",
+     "fieldwork": -0.11486486486486483,
+     "reference": -0.11486486486486479,
+     "agrees": true
+    },
+    {
+     "what": "c30: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c30: local p (exact)",
+     "fieldwork": 0.436,
+     "reference": 0.4110007639419404,
+     "esda": 0.42531,
+     "agrees": true
+    },
+    {
+     "what": "c31: local I",
+     "fieldwork": -0.5716216216216216,
+     "reference": -0.5716216216216216,
+     "agrees": true
+    },
+    {
+     "what": "c31: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c31: local p (esda, 99,999)",
+     "fieldwork": 0.157,
+     "reference": 0.16033,
+     "esda": 0.16033,
+     "agrees": true
+    },
+    {
+     "what": "c32: local I",
+     "fieldwork": -0.03108108108108107,
+     "reference": -0.031081081081081072,
+     "agrees": true
+    },
+    {
+     "what": "c32: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c32: local p (esda, 99,999)",
+     "fieldwork": 0.081,
+     "reference": 0.0639,
+     "esda": 0.0639,
+     "agrees": true
+    },
+    {
+     "what": "c33: local I",
+     "fieldwork": -0.13018018018018016,
+     "reference": -0.13018018018018016,
+     "agrees": true
+    },
+    {
+     "what": "c33: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c33: local p (esda, 99,999)",
+     "fieldwork": 0.347,
+     "reference": 0.36926,
+     "esda": 0.36926,
+     "agrees": true
+    },
+    {
+     "what": "c34: local I",
+     "fieldwork": -0.0698198198198198,
+     "reference": -0.06981981981981981,
+     "agrees": true
+    },
+    {
+     "what": "c34: quadrant",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "c34: local p (esda, 99,999)",
+     "fieldwork": 0.252,
+     "reference": 0.24567,
+     "esda": 0.24567,
+     "agrees": true
+    },
+    {
+     "what": "c35: local I",
+     "fieldwork": -0.0713213213213213,
+     "reference": -0.07132132132132131,
+     "agrees": true
+    },
+    {
+     "what": "c35: quadrant",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "c35: local p (exact)",
+     "fieldwork": 0.285,
+     "reference": 0.3002291825821238,
+     "esda": 0.30352,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "esdaFindings": {
+  "note": "Areas where esda's own local p, from 99,999 permutations, is further from the exact p than its permutations allow: ties split by rounding in esda. Recorded, not counted against Fieldwork.",
+  "areas": [
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a2",
+    "exact": 0.16346153846153846,
+    "esda": 0.1278,
+    "fieldwork": 0.166
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a3",
+    "exact": 0.36964285714285716,
+    "esda": 0.36089,
+    "fieldwork": 0.346
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a8",
+    "exact": 0.41620879120879123,
+    "esda": 0.39812,
+    "fieldwork": 0.416
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a9",
+    "exact": 0.34374514374514376,
+    "esda": 0.33431,
+    "fieldwork": 0.366
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a12",
+    "exact": 0.31607142857142856,
+    "esda": 0.33166,
+    "fieldwork": 0.303
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a13",
+    "exact": 0.14033882783882784,
+    "esda": 0.11308,
+    "fieldwork": 0.14
+   },
+   {
+    "case": "A 4 by 4 grid and an island, by value",
+    "area": "a15",
+    "exact": 0.0035714285714285713,
+    "esda": 1e-05,
+    "fieldwork": 0.006
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g0",
+    "exact": 0.22853535353535354,
+    "esda": 0.28846,
+    "fieldwork": 0.254
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g1",
+    "exact": 0.30808080808080807,
+    "esda": 0.24534,
+    "fieldwork": 0.307
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g2",
+    "exact": 0.36363636363636365,
+    "esda": 0.33765,
+    "fieldwork": 0.36
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g3",
+    "exact": 0.19823232323232323,
+    "esda": 0.20666,
+    "fieldwork": 0.186
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g4",
+    "exact": 0.3333333333333333,
+    "esda": 0.25362,
+    "fieldwork": 0.319
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g5",
+    "exact": 0.08874458874458875,
+    "esda": 0.11107,
+    "fieldwork": 0.085
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "g8",
+    "exact": 0.19823232323232323,
+    "esda": 0.13856,
+    "fieldwork": 0.181
+   },
+   {
+    "case": "An area in two parts, one with no value, a corner, a gap and a far square",
+    "area": "far",
+    "exact": 0.4166666666666667,
+    "esda": 0.49991,
+    "fieldwork": 0.39
+   },
+   {
+    "case": "A 6 by 6 grid of 1 to 36 in a fixed shuffled order",
+    "area": "c30",
+    "exact": 0.4110007639419404,
+    "esda": 0.42531,
+    "fieldwork": 0.436
+   }
+  ]
+ },
+ "notEstablished": [
+  "That the method is right. Agreement means Fieldwork and PySAL give the same figures on these layers; where both share a definition's weakness, they agree on it.",
+  "Each p-value exactly: the two use different random streams, so agreement is within what the shuffles allow, and with this many comparisons one may fall outside by chance alone.",
+  "A real layer. These are made-up squares; a published boundary file, simplified, may not share vertices where areas meet, and queen contiguity would then find islands that are not.",
+  "Islands joined by centroid on shapes other than squares: libpysal's centroid is the area-weighted one.",
+  "That queen contiguity, row standardisation or rate adjustment suit any particular layer, or that a labelled cluster means anything."
+ ],
+ "agrees": true
+}
