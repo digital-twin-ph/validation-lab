@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import pathlib
 import platform
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -100,6 +101,13 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     site_lon = numpy.array([s["position"][0] for s in fixture["input"]["sites"]])
     site_lat = numpy.array([s["position"][1] for s in fixture["input"]["sites"]])
 
+    # THE SHIFT from 1993-2012 to 1995-2014, as the fixture declares it: the constant in elevation_m's arithmetic.
+    # Read as written, sign and all: "above_1993_2012_m - 0.02935" takes 0.02935 m off; anything else is refused.
+    declared = fixture["declaredParameters"]["heights"]["elevation_m"]
+    found = re.fullmatch(r"\s*above_1993_2012_m\s*([+-])\s*([+-]?\d+(?:\.\d+)?)\s*", declared)
+    if not found:
+        raise ValueError(f"elevation_m is not declared as above_1993_2012_m plus or minus a number: {declared!r}")
+    shift = float(found.group(2)) * (1 if found.group(1) == "-" else -1)
     facilities, differs, close = [], [], []
     for f in fixture["output"]["facilities"]:
         lon, lat = f["position"]
@@ -108,7 +116,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         nearest = site_ids[int(numpy.argmin(haversine(lon, lat, site_lon, site_lat)))]
         site = by_site[nearest]
         sea = site["mssM"] - site["egm2008M"]
-        elevation = ground - sea - 0.037
+        elevation = ground - sea - shift
         margin = elevation * 1000 - f["valueMm"]
         level = "Reaches" if margin <= 0 else "StaysBelow"
         problems = []
@@ -116,13 +124,15 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         if f["nearestSite"] != nearest: problems.append(f"nearest {f['nearestSite']} != {nearest}")
         if abs(f["seaAboveGeoidM"] - sea) > 1e-9: problems.append(f"sea above geoid {f['seaAboveGeoidM']} != {sea}")
         if abs(f["elevationM"] - elevation) > 1e-9: problems.append(f"elevation {f['elevationM']} != {elevation}")
+        if abs(f["marginMm"] - margin) > 1e-6: problems.append(f"margin {f['marginMm']} != {margin}")
         if f["level"] != level: problems.append(f"level {f['level']} != {level}")
         if abs(margin) < 1: close.append({"id": f["id"], "marginMm": margin})
         if problems: differs.append({"id": f["id"], "problems": problems})
         facilities.append(level)
 
     reaches = facilities.count("Reaches")
-    agrees = all(s["agrees"] for s in sites) and not differs and reaches == fixture["output"]["reaches"]
+    agrees = (bool(facilities) and all(s["agrees"] for s in sites) and not differs
+              and reaches == fixture["output"]["reaches"])
     manila = next(s for s in sites if s["site_id"] == "145")
     return {
         "check": "42-sea-level-heights",
@@ -136,12 +146,15 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "sites": sites,
         "manila": {"egm2008M": manila["scipy"]["egm2008M"], "mssM": manila["scipy"]["mssM"],
                    "seaAboveGeoidM": manila["scipy"]["mssM"] - manila["scipy"]["egm2008M"]},
+        "shiftM": shift,
         "facilities": len(facilities), "reaches": reaches, "fieldworkReaches": fixture["output"]["reaches"],
         "differs": differs, "withinOneMillimetre": close,
         "notEstablished": [
             "That a facility below the projected level will flood: no tide, surge, defence or drainage, and DeltaDTM is least certain at the coast.",
             "That the EGM2008 cut is PROJ's whole grid; its value at the gauge is checked against pyproj in Fieldwork's tests.",
             "That OpenStreetMap's 194 facilities are all the facilities there are.",
+            "That the shift from 1993-2012 to 1995-2014 is right: it is taken from the fixture's declared arithmetic, "
+            "not worked out again here from the tide gauge's record.",
         ],
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()}",
                         "rasterio": rasterio.__version__, "gdal": rasterio.__gdal_version__,

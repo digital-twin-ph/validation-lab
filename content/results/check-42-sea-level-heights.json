@@ -1,16 +1,16 @@
 {
  "check": "42-sea-level-heights",
- "ranAt": "2026-11-26T13:42:18+00:00",
+ "ranAt": "2026-12-10T15:53:27+00:00",
  "fixture": {
   "id": "sea-level-heights-manila-001",
-  "sha256": "84947817b581c7c2874e6220fab1c57c85fd4bd6cb3aac29149b1742b8bdb7db",
+  "sha256": "9beebd8b4b5c0aa16a958581de68b391d569cf037a133d54a34da57cb32a6687",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.225.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:sample_raster",
-   "release": "0.10.1",
+   "release": "0.12.1",
    "label": "Sample raster, rules and the published comparison: Manila facilities against projected sea level",
    "implementation": "src/sample-raster.ts#sampleRaster; src/rule-evaluation.ts#evaluateAuthored"
   }
@@ -21,16 +21,16 @@
   {
    "site_id": "145",
    "position": [
-    120.97,
-    14.58
+    120.966667,
+    14.583333
    ],
    "scipy": {
-    "egm2008M": 43.04232122802736,
-    "mssM": 43.942645714102525
+    "egm2008M": 43.009215056150964,
+    "mssM": 43.93684127602252
    },
    "fieldwork": {
-    "egm2008M": 43.042321228027376,
-    "mssM": 43.942645714102525
+    "egm2008M": 43.00921505615097,
+    "mssM": 43.93684127602253
    },
    "agrees": true
   },
@@ -38,7 +38,7 @@
    "site_id": "260",
    "position": [
     121,
-    6.07
+    6.066667
    ],
    "scipy": {
     "egm2008M": null,
@@ -53,7 +53,7 @@
   {
    "site_id": "394",
    "position": [
-    123.92,
+    123.916667,
     10.3
    ],
    "scipy": {
@@ -85,8 +85,8 @@
   {
    "site_id": "537",
    "position": [
-    125.63,
-    7.08
+    125.633333,
+    7.083333
    ],
    "scipy": {
     "egm2008M": null,
@@ -118,7 +118,7 @@
    "site_id": "1708",
    "position": [
     125.5,
-    9.78
+    9.783333
    ],
    "scipy": {
     "egm2008M": null,
@@ -133,8 +133,8 @@
   {
    "site_id": "1711",
    "position": [
-    121.08,
-    12.33
+    121.083333,
+    12.333333
    ],
    "scipy": {
     "egm2008M": null,
@@ -148,10 +148,11 @@
   }
  ],
  "manila": {
-  "egm2008M": 43.04232122802736,
-  "mssM": 43.942645714102525,
-  "seaAboveGeoidM": 0.9003244860751636
+  "egm2008M": 43.009215056150964,
+  "mssM": 43.93684127602252,
+  "seaAboveGeoidM": 0.9276262198715557
  },
+ "shiftM": 0.02935,
  "facilities": 194,
  "reaches": 16,
  "fieldworkReaches": 16,
@@ -160,7 +161,8 @@
  "notEstablished": [
   "That a facility below the projected level will flood: no tide, surge, defence or drainage, and DeltaDTM is least certain at the coast.",
   "That the EGM2008 cut is PROJ's whole grid; its value at the gauge is checked against pyproj in Fieldwork's tests.",
-  "That OpenStreetMap's 194 facilities are all the facilities there are."
+  "That OpenStreetMap's 194 facilities are all the facilities there are.",
+  "That the shift from 1993-2012 to 1995-2014 is right: it is taken from the fixture's declared arithmetic, not worked out again here from the tide gauge's record."
  ],
  "environment": {
   "runtime": "CPython 3.13.3",
