@@ -100,6 +100,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     site_lon = numpy.array([s["position"][0] for s in fixture["input"]["sites"]])
     site_lat = numpy.array([s["position"][1] for s in fixture["input"]["sites"]])
 
+    # THE SHIFT from 1993-2012 to 1995-2014, as the fixture declares it: the constant in elevation_m's arithmetic.
+    shift = float(fixture["declaredParameters"]["heights"]["elevation_m"].rsplit("-", 1)[1])
     facilities, differs, close = [], [], []
     for f in fixture["output"]["facilities"]:
         lon, lat = f["position"]
@@ -108,7 +110,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         nearest = site_ids[int(numpy.argmin(haversine(lon, lat, site_lon, site_lat)))]
         site = by_site[nearest]
         sea = site["mssM"] - site["egm2008M"]
-        elevation = ground - sea - 0.037
+        elevation = ground - sea - shift
         margin = elevation * 1000 - f["valueMm"]
         level = "Reaches" if margin <= 0 else "StaysBelow"
         problems = []
@@ -136,6 +138,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "sites": sites,
         "manila": {"egm2008M": manila["scipy"]["egm2008M"], "mssM": manila["scipy"]["mssM"],
                    "seaAboveGeoidM": manila["scipy"]["mssM"] - manila["scipy"]["egm2008M"]},
+        "shiftM": shift,
         "facilities": len(facilities), "reaches": reaches, "fieldworkReaches": fixture["output"]["reaches"],
         "differs": differs, "withinOneMillimetre": close,
         "notEstablished": [
