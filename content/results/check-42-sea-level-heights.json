@@ -1,6 +1,6 @@
 {
  "check": "42-sea-level-heights",
- "ranAt": "2026-12-10T14:48:50+00:00",
+ "ranAt": "2026-12-10T15:53:27+00:00",
  "fixture": {
   "id": "sea-level-heights-manila-001",
   "sha256": "9beebd8b4b5c0aa16a958581de68b391d569cf037a133d54a34da57cb32a6687",
@@ -161,7 +161,8 @@
  "notEstablished": [
   "That a facility below the projected level will flood: no tide, surge, defence or drainage, and DeltaDTM is least certain at the coast.",
   "That the EGM2008 cut is PROJ's whole grid; its value at the gauge is checked against pyproj in Fieldwork's tests.",
-  "That OpenStreetMap's 194 facilities are all the facilities there are."
+  "That OpenStreetMap's 194 facilities are all the facilities there are.",
+  "That the shift from 1993-2012 to 1995-2014 is right: it is taken from the fixture's declared arithmetic, not worked out again here from the tide gauge's record."
  ],
  "environment": {
   "runtime": "CPython 3.13.3",
