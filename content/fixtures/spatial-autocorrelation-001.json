@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-001",
-  "exportedAt": "2026-12-09T12:41:21.850Z",
+  "exportedAt": "2026-12-11T18:31:10.037Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.222.0"
+    "version": "0.226.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:spatial_autocorrelation",
-    "release": "0.1.1",
+    "release": "0.4.0",
     "label": "Spatial autocorrelation: Moran's I and local Moran over areas",
     "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs"
   },
@@ -18,7 +18,7 @@
     "significance": 0.05,
     "neighbours": "queen",
     "weights": "row-standardised",
-    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands). Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). p-values: the smaller tail count plus 1 over shuffles plus 1, a shuffle tied with the observed value counted in either tail; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
+    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands). Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). The layer's z = (I - E[I]) / sqrt(V[I]) with V[I] under randomization (Cliff and Ord, esda VI_rand), and p two-tailed from the normal curve, as ArcGIS states them (global.variance, global.z, global.p; since Spatial autocorrelation 0.4.0). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). Shuffled p-values (global.pShuffled, each area's p): the smaller tail count plus 1 over shuffles plus 1, a shuffle tied with the observed value counted in either tail; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
   },
   "source": "Layers made up for this check, written in this builder.",
   "input": {
@@ -1441,10 +1441,13 @@
         "global": {
           "i": 0.5581250000000001,
           "expected": -0.0625,
-          "p": 0.001,
+          "variance": 0.019183932202842174,
+          "z": 4.480850459822754,
+          "p": 0.000007434619396181169,
+          "pShuffled": 0.001,
           "meanShuffled": -0.06326737773809843,
           "sdShuffled": 0.14865064203409162,
-          "z": 4.180219938744617
+          "zShuffled": 4.180219938744617
         },
         "local": [
           {
@@ -1684,10 +1687,13 @@
         "global": {
           "i": 0.5505514907564426,
           "expected": -0.0625,
-          "p": 0.001,
+          "variance": 0.019032121893578238,
+          "z": 4.443788160853827,
+          "p": 0.000008838864049566263,
+          "pShuffled": 0.001,
           "meanShuffled": -0.06426128751232507,
           "sdShuffled": 0.14720998892752624,
-          "z": 4.176433832703089
+          "zShuffled": 4.176433832703089
         },
         "local": [
           {
@@ -1895,10 +1901,13 @@
         "global": {
           "i": -0.0628220551378446,
           "expected": -0.08333333333333333,
-          "p": 0.454,
+          "variance": 0.030731752849961148,
+          "z": 0.11700355545025438,
+          "p": 0.9068571984678573,
+          "pShuffled": 0.454,
           "meanShuffled": -0.07678293958118527,
           "sdShuffled": 0.17803130633126166,
-          "z": 0.07841814302796696
+          "zShuffled": 0.07841814302796696
         },
         "local": [
           {
@@ -2284,10 +2293,13 @@
         "global": {
           "i": -0.26001394251394255,
           "expected": -0.02857142857142857,
-          "p": 0.002,
+          "variance": 0.008290401013258147,
+          "z": -2.541881901358525,
+          "p": 0.011025741543108843,
+          "pShuffled": 0.002,
           "meanShuffled": -0.02783330305852829,
           "sdShuffled": 0.09190960653973586,
-          "z": -2.526184674232439
+          "zShuffled": -2.526184674232439
         },
         "local": [
           {
@@ -2536,10 +2548,13 @@
         "global": {
           "i": -0.7266666666666667,
           "expected": -0.3333333333333333,
-          "p": 0.238,
+          "variance": 0.13871111111111115,
+          "z": -1.05610020593956,
+          "p": 0.29092245356038604,
+          "pShuffled": 0.238,
           "meanShuffled": -0.32437103770437137,
           "sdShuffled": 0.37634052368775245,
-          "z": -1.0689670754034388
+          "zShuffled": -1.0689670754034388
         },
         "local": [
           {
@@ -2574,6 +2589,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "046609953b88b5410d57b9406a4d94b65e6b88101cf949267d84807cda0bd5ae"
+    "value": "5cc31c5ea1e1814a0de34dcb2c4162b686d18b47bbdf2e28d3d126281ae1eebb"
   }
 }

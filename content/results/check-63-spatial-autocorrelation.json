@@ -1,6 +1,6 @@
 {
  "check": "63-spatial-autocorrelation",
- "ranAt": "2026-12-09T12:42:27.141228+00:00",
+ "ranAt": "2026-12-11T18:31:28.142312+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,21 +11,22 @@
  },
  "fixture": {
   "id": "spatial-autocorrelation-001",
-  "sha256": "046609953b88b5410d57b9406a4d94b65e6b88101cf949267d84807cda0bd5ae",
+  "sha256": "5cc31c5ea1e1814a0de34dcb2c4162b686d18b47bbdf2e28d3d126281ae1eebb",
   "application": {
    "name": "Fieldwork",
-   "version": "0.222.0"
+   "version": "0.226.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:spatial_autocorrelation",
-   "release": "0.1.1",
+   "release": "0.4.0",
    "label": "Spatial autocorrelation: Moran's I and local Moran over areas",
    "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs"
   }
  },
  "criterion": {
   "neighbours": "the same areas left out, islands and neighbour lists, exactly",
-  "statistics": "I, E[I] and each local I within 1e-12 relative (1e-12 absolute near 0); each quadrant exactly",
+  "statistics": "I, E[I], V[I] and each local I within 1e-12 relative (1e-12 absolute near 0); z by formula within 1e-11; each quadrant exactly",
+  "pByFormula": "two-tailed p within 2e-07 relative of esda's p_rand (Fieldwork's erfc fit)",
   "p": "|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / 999) + 0.002; p_ref exact, a tie counted in either tail, where at most 200000 draws or orderings, else esda with 99999 permutations"
  },
  "cases": [
@@ -417,7 +418,25 @@
      "agrees": true
     },
     {
-     "what": "global p (999 shuffles against esda's 99,999)",
+     "what": "V[I] under randomization",
+     "fieldwork": 0.019183932202842174,
+     "reference": 0.01918393220284218,
+     "agrees": true
+    },
+    {
+     "what": "z by formula",
+     "fieldwork": 4.480850459822754,
+     "reference": 4.480850459822753,
+     "agrees": true
+    },
+    {
+     "what": "p by formula, two-tailed",
+     "fieldwork": 7.434619396181169e-06,
+     "reference": 7.434619078828186e-06,
+     "agrees": true
+    },
+    {
+     "what": "global p from shuffles (999 against esda's 99,999)",
      "fieldwork": 0.001,
      "reference": 4e-05,
      "agrees": true
@@ -1178,7 +1197,25 @@
      "agrees": true
     },
     {
-     "what": "global p (999 shuffles against esda's 99,999)",
+     "what": "V[I] under randomization",
+     "fieldwork": 0.019032121893578238,
+     "reference": 0.019032121893578245,
+     "agrees": true
+    },
+    {
+     "what": "z by formula",
+     "fieldwork": 4.443788160853827,
+     "reference": 4.443788160853826,
+     "agrees": true
+    },
+    {
+     "what": "p by formula, two-tailed",
+     "fieldwork": 8.838864049566263e-06,
+     "reference": 8.838863640156596e-06,
+     "agrees": true
+    },
+    {
+     "what": "global p from shuffles (999 against esda's 99,999)",
      "fieldwork": 0.001,
      "reference": 6e-05,
      "agrees": true
@@ -1845,7 +1882,25 @@
      "agrees": true
     },
     {
-     "what": "global p (999 shuffles against esda's 99,999)",
+     "what": "V[I] under randomization",
+     "fieldwork": 0.030731752849961148,
+     "reference": 0.03073175284996117,
+     "agrees": true
+    },
+    {
+     "what": "z by formula",
+     "fieldwork": 0.11700355545025438,
+     "reference": 0.11700355545025434,
+     "agrees": true
+    },
+    {
+     "what": "p by formula, two-tailed",
+     "fieldwork": 0.9068571984678573,
+     "reference": 0.9068572359940472,
+     "agrees": true
+    },
+    {
+     "what": "global p from shuffles (999 against esda's 99,999)",
      "fieldwork": 0.454,
      "reference": 0.43824,
      "agrees": true
@@ -2976,7 +3031,25 @@
      "agrees": true
     },
     {
-     "what": "global p (999 shuffles against esda's 99,999)",
+     "what": "V[I] under randomization",
+     "fieldwork": 0.008290401013258147,
+     "reference": 0.008290401013258158,
+     "agrees": true
+    },
+    {
+     "what": "z by formula",
+     "fieldwork": -2.541881901358525,
+     "reference": -2.541881901358524,
+     "agrees": true
+    },
+    {
+     "what": "p by formula, two-tailed",
+     "fieldwork": 0.011025741543108843,
+     "reference": 0.011025742090973302,
+     "agrees": true
+    },
+    {
+     "what": "global p from shuffles (999 against esda's 99,999)",
      "fieldwork": 0.002,
      "reference": 0.00105,
      "agrees": true
@@ -3848,7 +3921,25 @@
      "agrees": true
     },
     {
-     "what": "global p (exact, every ordering)",
+     "what": "V[I] under randomization",
+     "fieldwork": 0.13871111111111115,
+     "reference": 0.13871111111111115,
+     "agrees": true
+    },
+    {
+     "what": "z by formula",
+     "fieldwork": -1.05610020593956,
+     "reference": -1.05610020593956,
+     "agrees": true
+    },
+    {
+     "what": "p by formula, two-tailed",
+     "fieldwork": 0.29092245356038604,
+     "reference": 0.29092243633269255,
+     "agrees": true
+    },
+    {
+     "what": "global p from shuffles (exact, every ordering)",
      "fieldwork": 0.238,
      "reference": 0.25,
      "esda": 0.16727,

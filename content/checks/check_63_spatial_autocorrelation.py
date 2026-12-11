@@ -80,6 +80,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "spatial-autocorrelation-001.json"
 RESULT = HERE.parent / "results" / "check-63-spatial-autocorrelation.json"
 REL, ABS = 1e-12, 1e-12
+# THE LAYER'S z AND p BY FORMULA (Fieldwork 0.226, Spatial autocorrelation 0.4.0: as ArcGIS states them). Fieldwork's
+# normal tail is Numerical Recipes' erfc fit, relative error below 1.2e-7, so p is held to that, not to REL.
+P_NORMAL_REL = 2e-7
 PERMUTATIONS = 99_999
 SEED = 63
 EXACT_LIMIT = 200_000
@@ -138,6 +141,13 @@ def exact_global_p(z, neighbours, ids):
 
 def close(a, b) -> bool:
     return abs(a - b) <= max(ABS, REL * abs(b))
+
+
+def close_or_both_nan(a, b, rel=REL) -> bool:
+    a = float("nan") if a is None else a
+    if math.isnan(a) or math.isnan(b):
+        return math.isnan(a) and math.isnan(b)
+    return abs(a - b) <= max(ABS, rel * abs(b))
 
 
 def p_close(p_fw: float, p_ref: float, shuffles: int) -> bool:
@@ -221,7 +231,8 @@ def reference_case(case):
     return {"ids": ids, "excluded": sorted(excluded), "islands": islands, "neighbours": neighbours, "exact": exact,
             "attachIslands": attach_finding,
             "links": int(sum(len(v) for v in neighbours.values())),
-            "global": {"i": float(g.I), "expected": float(g.EI), "p": float(g.p_sim), "exact": exact_global},
+            "global": {"i": float(g.I), "expected": float(g.EI), "p": float(g.p_sim), "exact": exact_global,
+                       "variance": float(g.VI_rand), "z": float(g.z_rand), "pNormal": float(g.p_rand)},
             "local": {i: {"localI": float(loc.Is[k]), "quadrant": int(loc.q[k]), "p": float(loc.p_sim[k])}
                       for k, i in enumerate(ids)}}
 
@@ -254,16 +265,24 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("global I", out["global"]["i"], ref["global"]["i"], close(out["global"]["i"], ref["global"]["i"]))
         add("E[I]", out["global"]["expected"], ref["global"]["expected"],
             close(out["global"]["expected"], ref["global"]["expected"]))
+        # The layer's z and two-tailed p by formula, V[I] under randomization: esda's VI_rand, z_rand, p_rand.
+        g_fw = out["global"]
+        add("V[I] under randomization", g_fw.get("variance"), ref["global"]["variance"],
+            close_or_both_nan(g_fw.get("variance"), ref["global"]["variance"]))
+        add("z by formula", g_fw.get("z"), ref["global"]["z"], close_or_both_nan(g_fw.get("z"), ref["global"]["z"], 1e-11))
+        add("p by formula, two-tailed", g_fw.get("p"), ref["global"]["pNormal"],
+            close_or_both_nan(g_fw.get("p"), ref["global"]["pNormal"], P_NORMAL_REL))
+        p_shuffled = g_fw["pShuffled"]
         q = ref["global"]["exact"]
         if q is None:
-            add("global p (999 shuffles against esda's 99,999)", out["global"]["p"], ref["global"]["p"],
-                p_close(out["global"]["p"], ref["global"]["p"], shuffles))
+            add("global p from shuffles (999 against esda's 99,999)", p_shuffled, ref["global"]["p"],
+                p_close(p_shuffled, ref["global"]["p"], shuffles))
         else:
-            figures.append({"what": "global p (exact, every ordering)", "fieldwork": out["global"]["p"], "reference": q,
-                            "esda": ref["global"]["p"], "agrees": bool(p_close(out["global"]["p"], q, shuffles))})
+            figures.append({"what": "global p from shuffles (exact, every ordering)", "fieldwork": p_shuffled, "reference": q,
+                            "esda": ref["global"]["p"], "agrees": bool(p_close(p_shuffled, q, shuffles))})
             if not p_close(ref["global"]["p"], q, PERMUTATIONS):
                 esda_findings.append({"case": case["name"], "area": "(global)", "exact": q, "esda": ref["global"]["p"],
-                                      "fieldwork": out["global"]["p"]})
+                                      "fieldwork": p_shuffled})
         local = {a["id"]: a for a in out["local"]}
         tested = sorted(a["id"] for a in out["local"])
         add("areas tested", tested, sorted(ref["ids"]), tested == sorted(ref["ids"]))
@@ -294,7 +313,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                     "operation": fixture["operation"]},
         "criterion": {"neighbours": "the same areas left out, islands and neighbour lists, exactly",
-                      "statistics": f"I, E[I] and each local I within {REL} relative ({ABS} absolute near 0); each quadrant exactly",
+                      "statistics": f"I, E[I], V[I] and each local I within {REL} relative ({ABS} absolute near 0); z by formula within "
+                                      f"1e-11; each quadrant exactly",
+                        "pByFormula": f"two-tailed p within {P_NORMAL_REL} relative of esda's p_rand (Fieldwork's erfc fit)",
                       "p": f"|p_fw - p_ref| <= 4 sqrt(p_ref (1 - p_ref) / {shuffles}) + 0.002; p_ref exact, a tie counted in either "
                              f"tail, where at most {EXACT_LIMIT} draws or orderings, else esda with {PERMUTATIONS} permutations"},
         "cases": cases,
