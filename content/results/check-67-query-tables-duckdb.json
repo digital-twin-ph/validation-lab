@@ -1,0 +1,650 @@
+{
+ "check": "67-query-tables-duckdb",
+ "ranAt": "2026-12-11T19:23:52.748511+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "duckdb": "2.0.1"
+ },
+ "fixture": {
+  "id": "query-tables-001",
+  "sha256": "381a46c9ff1e4961e02bd680a2c107ee5464868769750e7779d3c17824dca859",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.226.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:query_tables",
+   "release": "0.1.0",
+   "label": "Query tables with SQL: a SELECT over the tables connected",
+   "implementation": "src/query-tables.ts#queryTables; src/sql-equivalent.ts#sqlRowsOf"
+  },
+  "engine": "SQLite (sql.js 1.14.1, with its extension functions)"
+ },
+ "criterion": {
+  "portable": "the same columns and columns of numbers; the same rows in the same order; each key the same text; each number within 1e-12 relative (1e-12 absolute near 0); NULL for NULL",
+  "dialect": "recorded as findings about the engines, not counted"
+ },
+ "cases": [
+  {
+   "name": "A filter and an order",
+   "query": "SELECT district, week, cases FROM \"Visits\" WHERE cases >= 5 ORDER BY district, week",
+   "tables": [
+    "Visits"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "cases",
+      "district",
+      "week"
+     ],
+     "reference": [
+      "cases",
+      "district",
+      "week"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "cases"
+     ],
+     "reference": [
+      "cases"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 5,
+     "reference": 5,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Totals within groups, with HAVING",
+   "query": "SELECT district, SUM(cases) AS cases, SUM(deaths) AS deaths, COUNT(*) AS weeks FROM \"Visits\" GROUP BY district HAVING SUM(cases) > 10 ORDER BY district",
+   "tables": [
+    "Visits"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "cases",
+      "deaths",
+      "district",
+      "weeks"
+     ],
+     "reference": [
+      "cases",
+      "deaths",
+      "district",
+      "weeks"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "cases",
+      "deaths",
+      "weeks"
+     ],
+     "reference": [
+      "cases",
+      "deaths",
+      "weeks"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Two tables joined: a rate per 100,000",
+   "query": "SELECT v.district, SUM(v.cases) * 100000.0 / d.population AS per_100k FROM \"Visits\" v JOIN \"Districts\" d ON d.district = v.district GROUP BY v.district, d.population ORDER BY v.district",
+   "tables": [
+    "Visits",
+    "Districts"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "district",
+      "per_100k"
+     ],
+     "reference": [
+      "district",
+      "per_100k"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "per_100k"
+     ],
+     "reference": [
+      "per_100k"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A left join keeps a district with no visits",
+   "query": "SELECT d.district, d.region, COUNT(v.week) AS weeks FROM \"Districts\" d LEFT JOIN \"Visits\" v ON v.district = d.district GROUP BY d.district, d.region ORDER BY d.district",
+   "tables": [
+    "Districts",
+    "Visits"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "district",
+      "region",
+      "weeks"
+     ],
+     "reference": [
+      "district",
+      "region",
+      "weeks"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "weeks"
+     ],
+     "reference": [
+      "weeks"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 4,
+     "reference": 4,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A running total and each week against its district's mean",
+   "query": "WITH w AS (SELECT district, week, cases, SUM(cases) OVER (PARTITION BY district ORDER BY week) AS running, AVG(cases) OVER (PARTITION BY district) AS mean FROM \"Visits\") SELECT district, week, running, cases - mean AS above_mean FROM w ORDER BY district, week",
+   "tables": [
+    "Visits"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "above_mean",
+      "district",
+      "running",
+      "week"
+     ],
+     "reference": [
+      "above_mean",
+      "district",
+      "running",
+      "week"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "above_mean",
+      "running"
+     ],
+     "reference": [
+      "above_mean",
+      "running"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 8,
+     "reference": 8,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Missing values last, said so",
+   "query": "SELECT district, week, deaths FROM \"Visits\" ORDER BY deaths DESC NULLS LAST, district, week",
+   "tables": [
+    "Visits"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "deaths",
+      "district",
+      "week"
+     ],
+     "reference": [
+      "deaths",
+      "district",
+      "week"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "deaths"
+     ],
+     "reference": [
+      "deaths"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 8,
+     "reference": 8,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A table joined with itself on the years both stations have",
+   "query": "WITH shared AS (SELECT year FROM \"Gauge records\" GROUP BY year HAVING COUNT(DISTINCT station) = 2), anom AS (SELECT r.station, r.year, r.msl_mm - AVG(r.msl_mm) OVER (PARTITION BY r.station) AS anomaly FROM \"Gauge records\" r JOIN shared s ON s.year = r.year) SELECT h.year, h.anomaly AS harbour, b.anomaly AS bay, h.anomaly - b.anomaly AS difference FROM anom h JOIN anom b ON b.year = h.year AND b.station = 'Bay' WHERE h.station = 'Harbour' ORDER BY h.year",
+   "tables": [
+    "Gauge records"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "bay",
+      "difference",
+      "harbour",
+      "year"
+     ],
+     "reference": [
+      "bay",
+      "difference",
+      "harbour",
+      "year"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "bay",
+      "difference",
+      "harbour"
+     ],
+     "reference": [
+      "bay",
+      "difference",
+      "harbour"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 5,
+     "reference": 5,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "A least-squares slope beside a projection, from two tables",
+   "query": "WITH s AS (SELECT station, COUNT(*) AS n, AVG(CAST(year AS DOUBLE)) AS mx, AVG(msl_mm) AS my FROM \"Gauge records\" GROUP BY station), b AS (SELECT r.station, SUM((CAST(r.year AS DOUBLE) - s.mx) * (r.msl_mm - s.my)) / SUM((CAST(r.year AS DOUBLE) - s.mx) * (CAST(r.year AS DOUBLE) - s.mx)) AS slope FROM \"Gauge records\" r JOIN s ON s.station = r.station GROUP BY r.station) SELECT b.station, b.slope AS mm_per_year, (p.with_land - p.without_land) * 1000.0 / 95.0 AS land_mm_per_year FROM b JOIN \"Projections\" p ON p.station = b.station ORDER BY b.station",
+   "tables": [
+    "Gauge records",
+    "Projections"
+   ],
+   "figures": [
+    {
+     "what": "columns",
+     "fieldwork": [
+      "land_mm_per_year",
+      "mm_per_year",
+      "station"
+     ],
+     "reference": [
+      "land_mm_per_year",
+      "mm_per_year",
+      "station"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "columns of numbers",
+     "fieldwork": [
+      "land_mm_per_year",
+      "mm_per_year"
+     ],
+     "reference": [
+      "land_mm_per_year",
+      "mm_per_year"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "rows",
+     "fieldwork": 2,
+     "reference": 2,
+     "agrees": true
+    },
+    {
+     "what": "every value, row by row",
+     "fieldwork": "worst relative difference 0.0e+00",
+     "reference": "DuckDB's rows",
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "dialectFindings": {
+  "note": "Queries whose meaning differs between SQLite and DuckDB, as measured in Fieldwork's docs/audits/sqlite-and-duckdb-sql.md. 'differs' says whether the two engines gave different rows here. Not counted against Fieldwork.",
+  "queries": [
+   {
+    "name": "A count over a count divides as whole numbers in SQLite",
+    "query": "SELECT COUNT(deaths) / COUNT(*) AS share_recorded FROM \"Visits\" WHERE district = 'Alpha'",
+    "why": "SQLite divides whole numbers as whole numbers; DuckDB's / gives a fraction. A column of numbers is declared REAL by the step, so SUM(deaths) / COUNT(*) gives a fraction in both; COUNT is a whole number in both.",
+    "differs": true,
+    "sqlite": {
+     "columns": [
+      "share_recorded"
+     ],
+     "numbers": [
+      "share_recorded"
+     ],
+     "rows": [
+      [
+       0
+      ]
+     ],
+     "rowsOut": 1
+    },
+    "duckdb": {
+     "columns": [
+      "share_recorded"
+     ],
+     "numbers": [
+      "share_recorded"
+     ],
+     "rows": [
+      [
+       0.6666666666666666
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Missing values sorted first in SQLite, last in DuckDB",
+    "query": "SELECT district, week, deaths FROM \"Visits\" ORDER BY deaths, district, week",
+    "why": "With no NULLS FIRST or LAST, SQLite puts NULL first and DuckDB last.",
+    "differs": true,
+    "sqlite": {
+     "columns": [
+      "district",
+      "week",
+      "deaths"
+     ],
+     "numbers": [
+      "deaths"
+     ],
+     "rows": [
+      [
+       "Alpha",
+       "2026-03",
+       null
+      ],
+      [
+       "Alpha",
+       "2026-01",
+       0
+      ],
+      [
+       "Beta",
+       "2026-01",
+       0
+      ],
+      [
+       "Gamma",
+       "2026-02",
+       0
+      ],
+      [
+       "Alpha",
+       "2026-02",
+       1
+      ],
+      [
+       "Gamma",
+       "2026-01",
+       1
+      ],
+      [
+       "Beta",
+       "2026-02",
+       2
+      ],
+      [
+       "Gamma",
+       "2026-03",
+       3
+      ]
+     ],
+     "rowsOut": 8
+    },
+    "duckdb": {
+     "columns": [
+      "district",
+      "week",
+      "deaths"
+     ],
+     "numbers": [
+      "deaths"
+     ],
+     "rows": [
+      [
+       "Alpha",
+       "2026-01",
+       0.0
+      ],
+      [
+       "Beta",
+       "2026-01",
+       0.0
+      ],
+      [
+       "Gamma",
+       "2026-02",
+       0.0
+      ],
+      [
+       "Alpha",
+       "2026-02",
+       1.0
+      ],
+      [
+       "Gamma",
+       "2026-01",
+       1.0
+      ],
+      [
+       "Beta",
+       "2026-02",
+       2.0
+      ],
+      [
+       "Gamma",
+       "2026-03",
+       3.0
+      ],
+      [
+       "Alpha",
+       "2026-03",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "LIKE ignores case in SQLite",
+    "query": "SELECT district FROM \"Districts\" WHERE region LIKE 'north' ORDER BY district",
+    "why": "SQLite's LIKE ignores case for ASCII letters; DuckDB's keeps it (ILIKE ignores it).",
+    "differs": true,
+    "sqlite": {
+     "columns": [
+      "district"
+     ],
+     "numbers": [],
+     "rows": [
+      [
+       "Alpha"
+      ],
+      [
+       "Beta"
+      ]
+     ],
+     "rowsOut": 2
+    },
+    "duckdb": {
+     "columns": [
+      "district"
+     ],
+     "numbers": [],
+     "rows": [
+      [
+       "Alpha"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "REAL is double precision in SQLite, single in DuckDB",
+    "query": "SELECT station, CAST(year AS REAL) / 3 AS third FROM \"Gauge records\" WHERE year = '1991' ORDER BY station",
+    "why": "REAL is an 8-byte float in SQLite and a 4-byte FLOAT in DuckDB, so 1991 / 3 differs from the eighth digit; DOUBLE is 8 bytes in both.",
+    "differs": true,
+    "sqlite": {
+     "columns": [
+      "station",
+      "third"
+     ],
+     "numbers": [
+      "third"
+     ],
+     "rows": [
+      [
+       "Bay",
+       663.6666666666666
+      ],
+      [
+       "Harbour",
+       663.6666666666666
+      ]
+     ],
+     "rowsOut": 2
+    },
+    "duckdb": {
+     "columns": [
+      "station",
+      "third"
+     ],
+     "numbers": [
+      "third"
+     ],
+     "rows": [
+      [
+       "Bay",
+       663.6666870117188
+      ],
+      [
+       "Harbour",
+       663.6666870117188
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "notEstablished": [
+  "That a query is right for its question: a join on a key with stray spaces runs, and drops rows.",
+  "That the rows Fieldwork handed SQLite are the file's: that is the table steps' As SQL, checked in Fieldwork's own tests.",
+  "Any query beyond these, or a real table: these are made up.",
+  "A whole-number column's own division: Fieldwork declares every column of numbers REAL, so SQLite divides them as fractions; a count over a count still divides as whole numbers, as the dialect query shows."
+ ],
+ "agrees": true
+}
