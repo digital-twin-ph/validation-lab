@@ -58,7 +58,11 @@ def as_number(v):
 
 
 def is_number(v) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def ident(name: str) -> str:
+    return '"' + name.replace('"', '""') + '"'
 
 
 def close(a, b) -> bool:
@@ -66,8 +70,6 @@ def close(a, b) -> bool:
         return a is None and b is None
     if not (is_number(a) and is_number(b)):
         return False
-    if math.isnan(a) or math.isnan(b):
-        return math.isnan(a) and math.isnan(b)
     return abs(a - b) <= max(ABS, REL * abs(b))
 
 
@@ -75,15 +77,10 @@ def database(tables: dict) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
     for name, t in tables.items():
         numbers = set(t["numbers"])
-        types = []
-        for i, c in enumerate(t["columns"]):
-            if c not in numbers:
-                types.append("VARCHAR")
-                continue
-            types.append("DOUBLE")
-        con.execute(f'CREATE TABLE "{name}" (' + ", ".join(f'"{c}" {ty}' for c, ty in zip(t["columns"], types)) + ")")
+        types = ["DOUBLE" if c in numbers else "VARCHAR" for c in t["columns"]]
+        con.execute(f"CREATE TABLE {ident(name)} (" + ", ".join(f"{ident(c)} {ty}" for c, ty in zip(t["columns"], types)) + ")")
         if t["rows"]:
-            con.executemany(f'INSERT INTO "{name}" VALUES (' + ", ".join("?" for _ in t["columns"]) + ")", t["rows"])
+            con.executemany(f"INSERT INTO {ident(name)} VALUES (" + ", ".join("?" for _ in t["columns"]) + ")", t["rows"])
     return con
 
 
@@ -115,7 +112,7 @@ def compare(fw: dict, ref: dict) -> list:
     add("columns", sorted(fw["columns"]), sorted(ref["columns"]), sorted(fw["columns"]) == sorted(ref["columns"]))
     add("columns of numbers", sorted(fw["numbers"]), sorted(ref["numbers"]), sorted(fw["numbers"]) == sorted(ref["numbers"]))
     add("rows", len(fw["rows"]), len(ref["rows"]), len(fw["rows"]) == len(ref["rows"]))
-    if sorted(fw["columns"]) != sorted(ref["columns"]):
+    if sorted(fw["columns"]) != sorted(ref["columns"]) or len(fw["rows"]) != len(ref["rows"]):
         return figures
     at = [ref["columns"].index(c) for c in fw["columns"]]
     numbers = set(fw["numbers"])
@@ -123,7 +120,7 @@ def compare(fw: dict, ref: dict) -> list:
     for k, (a_row, b_row) in enumerate(zip(fw["rows"], ref["rows"])):
         for c, a, j in zip(fw["columns"], a_row, at):
             b = b_row[j]
-            same = close(a, b) if c in numbers else (str(a) == str(b))
+            same = close(a, b) if c in numbers else (isinstance(a, str) and isinstance(b, str) and a == b)
             if c in numbers and is_number(a) and is_number(b) and b != 0:
                 worst = max(worst, abs(a - b) / abs(b))
             if not same:
@@ -141,18 +138,23 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     outs = fixture["output"]["cases"]
     con = database(tables)
     cases, findings = [], []
-    if not [c for c in outs if c["kind"] == "portable"]:
-        cases.append({"name": "the cases", "figures": [{"what": "portable queries in the fixture", "fieldwork": 0,
-                      "reference": "at least 1", "agrees": False}], "agrees": False})
-    for c in outs:
-        ref = reference(con, c["query"])
-        figures = compare(c["result"], ref)
-        same = all(f["agrees"] for f in figures)
-        if c["kind"] == "portable":
-            cases.append({"name": c["name"], "query": c["query"], "tables": c["tables"], "figures": figures, "agrees": same})
-        else:
-            findings.append({"name": c["name"], "query": c["query"], "why": c.get("why"),
-                             "differs": not same, "sqlite": c["result"], "duckdb": ref})
+    try:
+        if not [c for c in outs if c["kind"] == "portable"]:
+            cases.append({"name": "the cases", "figures": [{"what": "portable queries in the fixture", "fieldwork": 0,
+                          "reference": "at least 1", "agrees": False}], "agrees": False})
+        for c in outs:
+            ref = reference(con, c["query"])
+            figures = compare(c["result"], ref)
+            same = all(f["agrees"] for f in figures)
+            if c["kind"] == "portable":
+                cases.append({"name": c["name"], "query": c["query"], "tables": c["tables"], "figures": figures, "agrees": same})
+            elif c["kind"] == "dialect":
+                findings.append({"name": c["name"], "query": c["query"], "why": c.get("why"),
+                                 "differs": not same, "sqlite": c["result"], "duckdb": ref})
+            else:
+                raise ValueError(f"a query kind this check does not know: {c['kind']!r}")
+    finally:
+        con.close()
     return {
         "check": "67-query-tables-duckdb",
         "ranAt": datetime.now(timezone.utc).isoformat(),

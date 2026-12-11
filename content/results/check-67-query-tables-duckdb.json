@@ -1,6 +1,6 @@
 {
  "check": "67-query-tables-duckdb",
- "ranAt": "2026-12-11T19:23:52.748511+00:00",
+ "ranAt": "2026-12-11T19:33:57.223751+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
