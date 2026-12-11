@@ -1,4 +1,4 @@
-"""Check 42: Fieldwork's sea-level heights at Manila's health facilities, against rasterio, SciPy and NumPy.
+"""Check 42: Fieldwork's sea-level heights at Manila's health facilities, against rasterio, SciPy, NumPy and pyproj.
 
 Fieldwork experiment 198 made the sea-level example's third workflow by hand: three published grids kept around Manila
 by Raster input, sampled by Sample raster, combined by the workflow's own rules, and compared with the AR6 rise at
@@ -7,8 +7,14 @@ level. The fixture is that chain run through Fieldwork's own functions, with the
 
 **Independent.** The windows are read here with rasterio. EGM2008 and DTU25MSS, published at grid nodes, are
 interpolated with SciPy's RegularGridInterpolator over those nodes; DeltaDTM is the value of the cell rasterio's
-index() gives. The nearest site is a haversine minimum in NumPy. The heights and the comparison are written out from
+index() gives. The nearest site is the least geodesic on the WGS84 ellipsoid, by pyproj's Geod (GeographicLib). The heights and the comparison are written out from
 the fixture's declared arithmetic. Nothing of Fieldwork's code is read.
+
+**The nearest site on the ellipsoid, 2026-12-11.** Fieldwork has found the nearest site along the WGS84 geodesic since
+2026-12-02 (Karney's method, in its kernel); this check still took a haversine minimum on a 6,371,008.8 m sphere, the
+follow-up gis-kernel-6 left open. The two agree on every facility in this fixture, but a facility nearly equidistant from
+two sites could be given different ones, so the reference now measures as Fieldwork does. A tie goes to the first site in
+the fixture's order, as numpy.argmin and Fieldwork both take it.
 
 Criteria, fixed before running:
 
@@ -24,7 +30,7 @@ either way.
 What this cannot establish: that a facility below the projected level will flood. There is no tide, surge, defence or
 drainage here, and DeltaDTM is least certain at the coast (its stated error there is about 0.45 m). Nor that EGM2008's
 cut is PROJ's whole grid: Fieldwork reads the same nodes from cdn.proj.org; its value at the gauge, 43.009 m, is
-checked against pyproj in Fieldwork's own tests, since pyproj cannot share this kernel with rasterio.
+checked against pyproj in Fieldwork's own tests, since pyproj cannot share the browser (Pyodide) kernel with rasterio.
 
 Design record: fieldwork/docs/experiments/198-a-published-grid-read-at-points.md
 """
@@ -38,6 +44,7 @@ import sys
 from datetime import datetime, timezone
 
 import numpy
+import pyproj
 import rasterio
 import scipy
 from scipy.interpolate import RegularGridInterpolator
@@ -47,7 +54,7 @@ from .fixtures import load_fixture, verified_asset
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "sea-level-heights-manila-001.json"
 RESULT = HERE.parent / "results" / "check-42-sea-level-heights.json"
-EARTH_RADIUS_M = 6371008.8
+WGS84 = pyproj.Geod(ellps="WGS84")
 
 
 def grid(path: pathlib.Path, fixture: dict):
@@ -74,10 +81,11 @@ def bilinear(source, values):
     return at
 
 
-def haversine(lon1, lat1, lon2, lat2):
-    p1, p2 = numpy.radians(lat1), numpy.radians(lat2)
-    a = numpy.sin((p2 - p1) / 2) ** 2 + numpy.cos(p1) * numpy.cos(p2) * numpy.sin(numpy.radians(lon2 - lon1) / 2) ** 2
-    return 2 * EARTH_RADIUS_M * numpy.arcsin(numpy.sqrt(a))
+def geodesic_m(lon1, lat1, lon2, lat2):
+    """The geodesic from one point to each of many on the WGS84 ellipsoid, in metres (GeographicLib through pyproj)."""
+    n = len(lon2)
+    _, _, metres = WGS84.inv(numpy.full(n, lon1), numpy.full(n, lat1), lon2, lat2)
+    return numpy.asarray(metres)
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
@@ -113,7 +121,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         lon, lat = f["position"]
         row, col = dtm_src.index(lon, lat)
         ground = float(dtm[row, col])
-        nearest = site_ids[int(numpy.argmin(haversine(lon, lat, site_lon, site_lat)))]
+        nearest = site_ids[int(numpy.argmin(geodesic_m(lon, lat, site_lon, site_lat)))]
         site = by_site[nearest]
         sea = site["mssM"] - site["egm2008M"]
         elevation = ground - sea - shift
@@ -141,7 +149,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                     "application": fixture["application"], "operation": fixture["operation"]},
         "agrees": agrees,
         "criteria": "EGM2008 and DTU25MSS at each AR6 site within 1e-9 m of SciPy's bilinear value over the nodes; each "
-                    "facility's ground exactly rasterio's cell, its nearest site the haversine minimum; every height within "
+                    "facility's ground exactly rasterio's cell, its nearest site the least geodesic; every height within "
                     "1e-9 m of the declared arithmetic; every level equal, and the count of Reaches",
         "sites": sites,
         "manila": {"egm2008M": manila["scipy"]["egm2008M"], "mssM": manila["scipy"]["mssM"],
@@ -159,6 +167,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()}",
                         "rasterio": rasterio.__version__, "gdal": rasterio.__gdal_version__,
                         "scipy": scipy.__version__, "numpy": numpy.__version__,
+                        "pyproj": pyproj.__version__, "proj": pyproj.proj_version_str,
                         "pyodide": "pyodide" in sys.modules},
     }
 
