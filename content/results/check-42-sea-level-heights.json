@@ -1,6 +1,6 @@
 {
  "check": "42-sea-level-heights",
- "ranAt": "2026-12-10T15:53:27+00:00",
+ "ranAt": "2026-12-11T22:04:01+00:00",
  "fixture": {
   "id": "sea-level-heights-manila-001",
   "sha256": "9beebd8b4b5c0aa16a958581de68b391d569cf037a133d54a34da57cb32a6687",
@@ -16,7 +16,7 @@
   }
  },
  "agrees": true,
- "criteria": "EGM2008 and DTU25MSS at each AR6 site within 1e-9 m of SciPy's bilinear value over the nodes; each facility's ground exactly rasterio's cell, its nearest site the haversine minimum; every height within 1e-9 m of the declared arithmetic; every level equal, and the count of Reaches",
+ "criteria": "EGM2008 and DTU25MSS at each AR6 site within 1e-9 m of SciPy's bilinear value over the nodes; each facility's ground exactly rasterio's cell, its nearest site the least geodesic; every height within 1e-9 m of the declared arithmetic; every level equal, and the count of Reaches",
  "sites": [
   {
    "site_id": "145",
