@@ -11,7 +11,9 @@ The rules Fieldwork states, read here as the specification:
 - Global I = n/S0 * sum(z * Wz) / sum(z^2), with E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum(z^2), z standardised
   by the population standard deviation; quadrant 1 HH, 2 LH, 3 LL, 4 HL.
 - By rate, each area's rate standardised first as Assuncao and Reis (1999).
-- p-values from 999 shuffles: the smaller tail count plus 1, over the shuffles plus 1, a shuffle tied with the observed
+- The layer's z and p by formula, as ArcGIS states them (since release 0.4.0): z = (I - E[I]) / sqrt(V[I]), V[I] under
+  randomization (Cliff and Ord), and p from both tails of the standard normal.
+- p-values from 999 shuffles (the layer's as pShuffled since 0.4.0): the smaller tail count plus 1, over the shuffles plus 1, a shuffle tied with the observed
   value counted in either tail. Global by permuting all values, local by conditional randomisation.
 
 How each figure is recomputed, by other authors:
@@ -21,7 +23,9 @@ How each figure is recomputed, by other authors:
   an island one way only, that is listed as a finding about libpysal.
 - **I, E[I], each local I and quadrant**: esda `Moran`, `Moran_Local`, `Moran_Rate` and `Moran_Local_Rate`
   (`adjusted=True`, esda's `assuncao_rate`).
-- **Global p**: exact where every ordering of the values can be listed (n! up to 200,000), a tie counted in either
+- **V[I], z and p by formula**: esda's `VI_rand`, `z_rand` and `p_rand` (two-tailed, esda's default), on the same
+  weights and the same values, rates standardised where by rate.
+- **Global p from the shuffles**: exact where every ordering of the values can be listed (n! up to 200,000), a tie counted in either
   tail; otherwise esda's own, from 99,999 permutations. Fieldwork's shuffles are a different random stream (mulberry32
   with the declared seed), so its p is a 999-draw estimate of the same quantity.
 - **Local p**: exact, wherever the draws can be listed (C(n-1, k) up to 200,000): every set of k values from the other
@@ -43,12 +47,20 @@ libpysal's `attach_islands` joining the second island one way only: it sets an i
 losing the first island's link. The reference now joins islands both ways from libpysal's KNN, and the global p is
 exact where the orderings can be listed.
 
+**Amended 2026-12-11, for release 0.4.0** (Fieldwork 0.226): the layer's z and p by formula are compared with esda's,
+and the shuffles' p is read from `pShuffled`. Criteria 4 to 6 added before the run.
+
 Criteria, fixed before running:
 
 1. The same areas left out, the same islands, and the same neighbours area by area, exactly.
 2. I, E[I], each local I: within 1e-12 relative (1e-12 absolute near 0). Each quadrant exactly.
 3. Each p within 4 standard errors of a 999-draw estimate of the reference p, plus 2/1000 for the discreteness of p:
    |p_fw - p_ref| <= 4 * sqrt(p_ref (1 - p_ref) / 999) + 0.002.
+4. V[I] under randomization within 1e-12 relative of esda's VI_rand; not a number in both where there are fewer than
+   four areas.
+5. z by formula within 1e-11 relative of esda's z_rand.
+6. p by formula within 2e-7 relative of esda's p_rand: Fieldwork's normal tail is Numerical Recipes' erfc fit, relative
+   error below 1.2e-7.
 
 What this cannot establish: that queen contiguity is the right notion of neighbour for a layer, that rate adjustment
 suits its populations, or that a labelled cluster means anything. Agreement means two implementations give the same
@@ -267,15 +279,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             close(out["global"]["expected"], ref["global"]["expected"]))
         # The layer's z and two-tailed p by formula, V[I] under randomization: esda's VI_rand, z_rand, p_rand.
         g_fw = out["global"]
-        add("V[I] under randomization", g_fw.get("variance"), ref["global"]["variance"],
-            close_or_both_nan(g_fw.get("variance"), ref["global"]["variance"]))
-        add("z by formula", g_fw.get("z"), ref["global"]["z"], close_or_both_nan(g_fw.get("z"), ref["global"]["z"], 1e-11))
-        add("p by formula, two-tailed", g_fw.get("p"), ref["global"]["pNormal"],
-            close_or_both_nan(g_fw.get("p"), ref["global"]["pNormal"], P_NORMAL_REL))
+        # Indexed, not .get: a missing figure fails loudly. JSON null is how NaN arrives, and is read as NaN.
+        add("V[I] under randomization", g_fw["variance"], ref["global"]["variance"],
+            close_or_both_nan(g_fw["variance"], ref["global"]["variance"]))
+        add("z by formula", g_fw["z"], ref["global"]["z"], close_or_both_nan(g_fw["z"], ref["global"]["z"], 1e-11))
+        add("p by formula, two-tailed", g_fw["p"], ref["global"]["pNormal"],
+            close_or_both_nan(g_fw["p"], ref["global"]["pNormal"], P_NORMAL_REL))
         p_shuffled = g_fw["pShuffled"]
         q = ref["global"]["exact"]
         if q is None:
-            add("global p from shuffles (999 against esda's 99,999)", p_shuffled, ref["global"]["p"],
+            add(f"global p from shuffles ({shuffles} against esda's {PERMUTATIONS:,})", p_shuffled, ref["global"]["p"],
                 p_close(p_shuffled, ref["global"]["p"], shuffles))
         else:
             figures.append({"what": "global p from shuffles (exact, every ordering)", "fieldwork": p_shuffled, "reference": q,
@@ -336,8 +349,10 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "Islands joined by centroid on shapes other than squares: libpysal's centroid is the area-weighted one.",
             "That queen contiguity, row standardisation or rate adjustment suit any particular layer, or that a "
             "labelled cluster means anything.",
+            "That the normal curve suits a small layer: the z and p by formula agree with esda's, but ArcGIS asks for "
+            "30 or more features, and four of these five layers have fewer (17, 17, 13 and 4 areas).",
         ],
-        "agrees": all(c["agrees"] for c in cases),
+        "agrees": bool(cases) and all(c["agrees"] for c in cases),
     }
 
 

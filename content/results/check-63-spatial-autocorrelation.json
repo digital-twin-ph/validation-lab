@@ -1,6 +1,6 @@
 {
  "check": "63-spatial-autocorrelation",
- "ranAt": "2026-12-11T18:31:28.142312+00:00",
+ "ranAt": "2026-12-11T18:59:45.960747+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -4238,7 +4238,8 @@
   "Each p-value exactly: the two use different random streams, so agreement is within what the shuffles allow, and with this many comparisons one may fall outside by chance alone.",
   "A real layer. These are made-up squares; a published boundary file, simplified, may not share vertices where areas meet, and queen contiguity would then find islands that are not.",
   "Islands joined by centroid on shapes other than squares: libpysal's centroid is the area-weighted one.",
-  "That queen contiguity, row standardisation or rate adjustment suit any particular layer, or that a labelled cluster means anything."
+  "That queen contiguity, row standardisation or rate adjustment suit any particular layer, or that a labelled cluster means anything.",
+  "That the normal curve suits a small layer: the z and p by formula agree with esda's, but ArcGIS asks for 30 or more features, and four of these five layers have fewer (17, 17, 13 and 4 areas)."
  ],
  "agrees": true
 }
