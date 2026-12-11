@@ -1,0 +1,742 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "query-tables-001",
+  "exportedAt": "2026-12-11T19:23:46.569Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.226.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:query_tables",
+    "release": "0.1.0",
+    "label": "Query tables with SQL: a SELECT over the tables connected",
+    "implementation": "src/query-tables.ts#queryTables; src/sql-equivalent.ts#sqlRowsOf"
+  },
+  "declaredParameters": {
+    "engine": "SQLite (sql.js 1.14.1, with its extension functions)",
+    "semantics": "Each table is handed to SQLite as As SQL shows it: one row per record, key columns as text (an empty key ''), columns of numbers as numbers (an empty cell NULL), under its step's label; a key column is declared TEXT and a column of numbers REAL. One SELECT or WITH ... SELECT is run on a database holding copies of the inputs only. The result's columns: a column whose every value is a number or empty, at least one a number, is a column of numbers; any other is a key, its NULL written ''. Rows in the order the query returns them."
+  },
+  "source": "Tables made up for this check, written in this builder. The gauge records and projections are made up, not PSMSL's or AR6's.",
+  "input": {
+    "tables": {
+      "Visits": {
+        "columns": [
+          "district",
+          "week",
+          "cases",
+          "deaths"
+        ],
+        "numbers": [
+          "cases",
+          "deaths"
+        ],
+        "rows": [
+          [
+            "Alpha",
+            "2026-01",
+            4,
+            0
+          ],
+          [
+            "Alpha",
+            "2026-02",
+            9,
+            1
+          ],
+          [
+            "Alpha",
+            "2026-03",
+            12,
+            null
+          ],
+          [
+            "Beta",
+            "2026-01",
+            2,
+            0
+          ],
+          [
+            "Beta",
+            "2026-02",
+            5.5,
+            2
+          ],
+          [
+            "Gamma",
+            "2026-01",
+            7,
+            1
+          ],
+          [
+            "Gamma",
+            "2026-02",
+            null,
+            0
+          ],
+          [
+            "Gamma",
+            "2026-03",
+            15,
+            3
+          ]
+        ]
+      },
+      "Districts": {
+        "columns": [
+          "district",
+          "region",
+          "population"
+        ],
+        "numbers": [
+          "population"
+        ],
+        "rows": [
+          [
+            "Alpha",
+            "north",
+            120000
+          ],
+          [
+            "Beta",
+            "North",
+            45500
+          ],
+          [
+            "Gamma",
+            "south",
+            80250
+          ],
+          [
+            "Delta",
+            "south",
+            30000
+          ]
+        ]
+      },
+      "Gauge records": {
+        "columns": [
+          "station",
+          "year",
+          "msl_mm"
+        ],
+        "numbers": [
+          "msl_mm"
+        ],
+        "rows": [
+          [
+            "Harbour",
+            "1990",
+            7010
+          ],
+          [
+            "Harbour",
+            "1991",
+            7016
+          ],
+          [
+            "Harbour",
+            "1992",
+            7031
+          ],
+          [
+            "Harbour",
+            "1993",
+            7029
+          ],
+          [
+            "Harbour",
+            "1994",
+            7047
+          ],
+          [
+            "Harbour",
+            "1995",
+            7052
+          ],
+          [
+            "Harbour",
+            "1996",
+            7068
+          ],
+          [
+            "Bay",
+            "1991",
+            6990
+          ],
+          [
+            "Bay",
+            "1992",
+            6993
+          ],
+          [
+            "Bay",
+            "1993",
+            6999
+          ],
+          [
+            "Bay",
+            "1994",
+            6996
+          ],
+          [
+            "Bay",
+            "1995",
+            7004
+          ],
+          [
+            "Bay",
+            "1997",
+            7009
+          ]
+        ]
+      },
+      "Projections": {
+        "columns": [
+          "station",
+          "with_land",
+          "without_land"
+        ],
+        "numbers": [
+          "with_land",
+          "without_land"
+        ],
+        "rows": [
+          [
+            "Harbour",
+            1.21,
+            0.62
+          ],
+          [
+            "Bay",
+            0.71,
+            0.64
+          ]
+        ]
+      }
+    }
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "A filter and an order",
+        "kind": "portable",
+        "query": "SELECT district, week, cases FROM \"Visits\" WHERE cases >= 5 ORDER BY district, week",
+        "tables": [
+          "Visits"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "week",
+            "cases"
+          ],
+          "numbers": [
+            "cases"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              "2026-02",
+              9
+            ],
+            [
+              "Alpha",
+              "2026-03",
+              12
+            ],
+            [
+              "Beta",
+              "2026-02",
+              5.5
+            ],
+            [
+              "Gamma",
+              "2026-01",
+              7
+            ],
+            [
+              "Gamma",
+              "2026-03",
+              15
+            ]
+          ],
+          "rowsOut": 5
+        }
+      },
+      {
+        "name": "Totals within groups, with HAVING",
+        "kind": "portable",
+        "query": "SELECT district, SUM(cases) AS cases, SUM(deaths) AS deaths, COUNT(*) AS weeks FROM \"Visits\" GROUP BY district HAVING SUM(cases) > 10 ORDER BY district",
+        "tables": [
+          "Visits"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "cases",
+            "deaths",
+            "weeks"
+          ],
+          "numbers": [
+            "cases",
+            "deaths",
+            "weeks"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              25,
+              1,
+              3
+            ],
+            [
+              "Gamma",
+              22,
+              4,
+              3
+            ]
+          ],
+          "rowsOut": 2
+        }
+      },
+      {
+        "name": "Two tables joined: a rate per 100,000",
+        "kind": "portable",
+        "query": "SELECT v.district, SUM(v.cases) * 100000.0 / d.population AS per_100k FROM \"Visits\" v JOIN \"Districts\" d ON d.district = v.district GROUP BY v.district, d.population ORDER BY v.district",
+        "tables": [
+          "Visits",
+          "Districts"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "per_100k"
+          ],
+          "numbers": [
+            "per_100k"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              20.833333333333332
+            ],
+            [
+              "Beta",
+              16.483516483516482
+            ],
+            [
+              "Gamma",
+              27.414330218068535
+            ]
+          ],
+          "rowsOut": 3
+        }
+      },
+      {
+        "name": "A left join keeps a district with no visits",
+        "kind": "portable",
+        "query": "SELECT d.district, d.region, COUNT(v.week) AS weeks FROM \"Districts\" d LEFT JOIN \"Visits\" v ON v.district = d.district GROUP BY d.district, d.region ORDER BY d.district",
+        "tables": [
+          "Districts",
+          "Visits"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "region",
+            "weeks"
+          ],
+          "numbers": [
+            "weeks"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              "north",
+              3
+            ],
+            [
+              "Beta",
+              "North",
+              2
+            ],
+            [
+              "Delta",
+              "south",
+              0
+            ],
+            [
+              "Gamma",
+              "south",
+              3
+            ]
+          ],
+          "rowsOut": 4
+        }
+      },
+      {
+        "name": "A running total and each week against its district's mean",
+        "kind": "portable",
+        "query": "WITH w AS (SELECT district, week, cases, SUM(cases) OVER (PARTITION BY district ORDER BY week) AS running, AVG(cases) OVER (PARTITION BY district) AS mean FROM \"Visits\") SELECT district, week, running, cases - mean AS above_mean FROM w ORDER BY district, week",
+        "tables": [
+          "Visits"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "week",
+            "running",
+            "above_mean"
+          ],
+          "numbers": [
+            "running",
+            "above_mean"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              "2026-01",
+              4,
+              -4.333333333333334
+            ],
+            [
+              "Alpha",
+              "2026-02",
+              13,
+              0.6666666666666661
+            ],
+            [
+              "Alpha",
+              "2026-03",
+              25,
+              3.666666666666666
+            ],
+            [
+              "Beta",
+              "2026-01",
+              2,
+              -1.75
+            ],
+            [
+              "Beta",
+              "2026-02",
+              7.5,
+              1.75
+            ],
+            [
+              "Gamma",
+              "2026-01",
+              7,
+              -4
+            ],
+            [
+              "Gamma",
+              "2026-02",
+              7,
+              null
+            ],
+            [
+              "Gamma",
+              "2026-03",
+              22,
+              4
+            ]
+          ],
+          "rowsOut": 8
+        }
+      },
+      {
+        "name": "Missing values last, said so",
+        "kind": "portable",
+        "query": "SELECT district, week, deaths FROM \"Visits\" ORDER BY deaths DESC NULLS LAST, district, week",
+        "tables": [
+          "Visits"
+        ],
+        "result": {
+          "columns": [
+            "district",
+            "week",
+            "deaths"
+          ],
+          "numbers": [
+            "deaths"
+          ],
+          "rows": [
+            [
+              "Gamma",
+              "2026-03",
+              3
+            ],
+            [
+              "Beta",
+              "2026-02",
+              2
+            ],
+            [
+              "Alpha",
+              "2026-02",
+              1
+            ],
+            [
+              "Gamma",
+              "2026-01",
+              1
+            ],
+            [
+              "Alpha",
+              "2026-01",
+              0
+            ],
+            [
+              "Beta",
+              "2026-01",
+              0
+            ],
+            [
+              "Gamma",
+              "2026-02",
+              0
+            ],
+            [
+              "Alpha",
+              "2026-03",
+              null
+            ]
+          ],
+          "rowsOut": 8
+        }
+      },
+      {
+        "name": "A table joined with itself on the years both stations have",
+        "kind": "portable",
+        "query": "WITH shared AS (SELECT year FROM \"Gauge records\" GROUP BY year HAVING COUNT(DISTINCT station) = 2), anom AS (SELECT r.station, r.year, r.msl_mm - AVG(r.msl_mm) OVER (PARTITION BY r.station) AS anomaly FROM \"Gauge records\" r JOIN shared s ON s.year = r.year) SELECT h.year, h.anomaly AS harbour, b.anomaly AS bay, h.anomaly - b.anomaly AS difference FROM anom h JOIN anom b ON b.year = h.year AND b.station = 'Bay' WHERE h.station = 'Harbour' ORDER BY h.year",
+        "tables": [
+          "Gauge records"
+        ],
+        "result": {
+          "columns": [
+            "year",
+            "harbour",
+            "bay",
+            "difference"
+          ],
+          "numbers": [
+            "harbour",
+            "bay",
+            "difference"
+          ],
+          "rows": [
+            [
+              "1991",
+              -19,
+              -6.399999999999636,
+              -12.600000000000364
+            ],
+            [
+              "1992",
+              -4,
+              -3.399999999999636,
+              -0.6000000000003638
+            ],
+            [
+              "1993",
+              -6,
+              2.600000000000364,
+              -8.600000000000364
+            ],
+            [
+              "1994",
+              12,
+              -0.3999999999996362,
+              12.399999999999636
+            ],
+            [
+              "1995",
+              17,
+              7.600000000000364,
+              9.399999999999636
+            ]
+          ],
+          "rowsOut": 5
+        }
+      },
+      {
+        "name": "A least-squares slope beside a projection, from two tables",
+        "kind": "portable",
+        "query": "WITH s AS (SELECT station, COUNT(*) AS n, AVG(CAST(year AS DOUBLE)) AS mx, AVG(msl_mm) AS my FROM \"Gauge records\" GROUP BY station), b AS (SELECT r.station, SUM((CAST(r.year AS DOUBLE) - s.mx) * (r.msl_mm - s.my)) / SUM((CAST(r.year AS DOUBLE) - s.mx) * (CAST(r.year AS DOUBLE) - s.mx)) AS slope FROM \"Gauge records\" r JOIN s ON s.station = r.station GROUP BY r.station) SELECT b.station, b.slope AS mm_per_year, (p.with_land - p.without_land) * 1000.0 / 95.0 AS land_mm_per_year FROM b JOIN \"Projections\" p ON p.station = b.station ORDER BY b.station",
+        "tables": [
+          "Gauge records",
+          "Projections"
+        ],
+        "result": {
+          "columns": [
+            "station",
+            "mm_per_year",
+            "land_mm_per_year"
+          ],
+          "numbers": [
+            "mm_per_year",
+            "land_mm_per_year"
+          ],
+          "rows": [
+            [
+              "Bay",
+              3.128571428571428,
+              0.7368421052631574
+            ],
+            [
+              "Harbour",
+              9.357142857142858,
+              6.2105263157894735
+            ]
+          ],
+          "rowsOut": 2
+        }
+      },
+      {
+        "name": "A count over a count divides as whole numbers in SQLite",
+        "kind": "dialect",
+        "query": "SELECT COUNT(deaths) / COUNT(*) AS share_recorded FROM \"Visits\" WHERE district = 'Alpha'",
+        "tables": [
+          "Visits"
+        ],
+        "why": "SQLite divides whole numbers as whole numbers; DuckDB's / gives a fraction. A column of numbers is declared REAL by the step, so SUM(deaths) / COUNT(*) gives a fraction in both; COUNT is a whole number in both.",
+        "result": {
+          "columns": [
+            "share_recorded"
+          ],
+          "numbers": [
+            "share_recorded"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ],
+          "rowsOut": 1
+        }
+      },
+      {
+        "name": "Missing values sorted first in SQLite, last in DuckDB",
+        "kind": "dialect",
+        "query": "SELECT district, week, deaths FROM \"Visits\" ORDER BY deaths, district, week",
+        "tables": [
+          "Visits"
+        ],
+        "why": "With no NULLS FIRST or LAST, SQLite puts NULL first and DuckDB last.",
+        "result": {
+          "columns": [
+            "district",
+            "week",
+            "deaths"
+          ],
+          "numbers": [
+            "deaths"
+          ],
+          "rows": [
+            [
+              "Alpha",
+              "2026-03",
+              null
+            ],
+            [
+              "Alpha",
+              "2026-01",
+              0
+            ],
+            [
+              "Beta",
+              "2026-01",
+              0
+            ],
+            [
+              "Gamma",
+              "2026-02",
+              0
+            ],
+            [
+              "Alpha",
+              "2026-02",
+              1
+            ],
+            [
+              "Gamma",
+              "2026-01",
+              1
+            ],
+            [
+              "Beta",
+              "2026-02",
+              2
+            ],
+            [
+              "Gamma",
+              "2026-03",
+              3
+            ]
+          ],
+          "rowsOut": 8
+        }
+      },
+      {
+        "name": "LIKE ignores case in SQLite",
+        "kind": "dialect",
+        "query": "SELECT district FROM \"Districts\" WHERE region LIKE 'north' ORDER BY district",
+        "tables": [
+          "Districts"
+        ],
+        "why": "SQLite's LIKE ignores case for ASCII letters; DuckDB's keeps it (ILIKE ignores it).",
+        "result": {
+          "columns": [
+            "district"
+          ],
+          "numbers": [],
+          "rows": [
+            [
+              "Alpha"
+            ],
+            [
+              "Beta"
+            ]
+          ],
+          "rowsOut": 2
+        }
+      },
+      {
+        "name": "REAL is double precision in SQLite, single in DuckDB",
+        "kind": "dialect",
+        "query": "SELECT station, CAST(year AS REAL) / 3 AS third FROM \"Gauge records\" WHERE year = '1991' ORDER BY station",
+        "tables": [
+          "Gauge records"
+        ],
+        "why": "REAL is an 8-byte float in SQLite and a 4-byte FLOAT in DuckDB, so 1991 / 3 differs from the eighth digit; DOUBLE is 8 bytes in both.",
+        "result": {
+          "columns": [
+            "station",
+            "third"
+          ],
+          "numbers": [
+            "third"
+          ],
+          "rows": [
+            [
+              "Bay",
+              663.6666666666666
+            ],
+            [
+              "Harbour",
+              663.6666666666666
+            ]
+          ],
+          "rowsOut": 2
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "381a46c9ff1e4961e02bd680a2c107ee5464868769750e7779d3c17824dca859"
+  }
+}

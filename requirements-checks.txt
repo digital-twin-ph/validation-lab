@@ -37,3 +37,6 @@ esda==2.10.0
 patsy==1.0.3
 # Check 66: scikit-image's marching squares (measure.find_contours), by other authors than Fieldwork's contour tracer.
 scikit-image==0.26.0
+
+# Check 67: DuckDB runs each query Query tables with SQL ran in SQLite, on the same rows, as an engine by other authors.
+duckdb==2.0.1
