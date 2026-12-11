@@ -1,4 +1,4 @@
-"""Check 42: Fieldwork's sea-level heights at Manila's health facilities, against rasterio, SciPy and NumPy.
+"""Check 42: Fieldwork's sea-level heights at Manila's health facilities, against rasterio, SciPy, NumPy and pyproj.
 
 Fieldwork experiment 198 made the sea-level example's third workflow by hand: three published grids kept around Manila
 by Raster input, sampled by Sample raster, combined by the workflow's own rules, and compared with the AR6 rise at
@@ -30,7 +30,7 @@ either way.
 What this cannot establish: that a facility below the projected level will flood. There is no tide, surge, defence or
 drainage here, and DeltaDTM is least certain at the coast (its stated error there is about 0.45 m). Nor that EGM2008's
 cut is PROJ's whole grid: Fieldwork reads the same nodes from cdn.proj.org; its value at the gauge, 43.009 m, is
-checked against pyproj in Fieldwork's own tests, since pyproj cannot share this kernel with rasterio.
+checked against pyproj in Fieldwork's own tests, since pyproj cannot share the browser (Pyodide) kernel with rasterio.
 
 Design record: fieldwork/docs/experiments/198-a-published-grid-read-at-points.md
 """
@@ -167,6 +167,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()}",
                         "rasterio": rasterio.__version__, "gdal": rasterio.__gdal_version__,
                         "scipy": scipy.__version__, "numpy": numpy.__version__,
+                        "pyproj": pyproj.__version__, "proj": pyproj.proj_version_str,
                         "pyodide": "pyodide" in sys.modules},
     }
 
