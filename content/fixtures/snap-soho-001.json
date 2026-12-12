@@ -1,24 +1,30 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "snap-soho-001",
-  "exportedAt": "2026-11-26T13:41:32.726Z",
+  "exportedAt": "2026-12-12T18:03:34.491Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.227.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:snap_to_network",
-    "release": "0.2.0",
+    "release": "0.4.0",
     "label": "Snap sites to the network",
-    "implementation": "src/network-snap.ts#snapToNetwork"
+    "implementation": "src/network-snap.ts#snapToNetwork",
+    "computation": {
+      "files": [
+        "src/network-snap.ts"
+      ],
+      "sha256": "0d6636d22bbe334ab37472dae07bb921634249f5c27fb4dbb4624ead212398e6"
+    }
   },
   "declaredParameters": {
     "zone": 30,
     "hemisphere": "north",
     "metricCRS": "EPSG:32630",
     "maxSnapM": 150,
-    "rule": "For each site, the network node at the smallest Euclidean distance in the metric CRS. A site further than maxSnapM from every node is refused rather than snapped.",
-    "semantics": "Snapping moves the site. Everything downstream starts from the junction, not from where the site actually is, and the distance moved is reported for that reason: a pump 40 m from the nearest junction is being modelled as if it stood at the junction.",
+    "rule": "For each site, the network node at the smallest Euclidean distance in the metric CRS, on the largest connected part. A site further than maxSnapM from every node is joined anyway and marked with offNetworkMetres.",
+    "semantics": "Since 0.4.0 (2026-12-12) the site stays where it is and carries the junction it joins and the distance to it. Routing starts from the junction, and the distance is reported because a pump 40 m from its junction starts every route 40 m from the street.",
     "tieNote": "Two nodes exactly equidistant would make the choice arbitrary. Whether that occurs in this fixture is part of the check."
   },
   "input": {
@@ -11125,60 +11131,60 @@
         "id": "pump-250",
         "networkNodeId": "25473293",
         "snapDistanceM": 10.91,
-        "coordinates": [-0.1365329,51.5133911]
+        "coordinates": [-0.136668,51.513341]
       },
       {
         "id": "pump-251",
         "networkNodeId": "21665926",
         "snapDistanceM": 8.77,
-        "coordinates": [-0.1394619,51.5138611]
+        "coordinates": [-0.139586,51.513876]
       },
       {
         "id": "pump-252",
         "networkNodeId": "4684520654",
         "snapDistanceM": 17.13,
-        "coordinates": [-0.139904,51.5148554]
+        "coordinates": [-0.139671,51.514906]
       },
       {
         "id": "pump-253",
         "networkNodeId": "107807",
         "snapDistanceM": 20.9,
-        "coordinates": [-0.1314662,51.5121964]
+        "coordinates": [-0.13163,51.512354]
       },
       {
         "id": "pump-254",
         "networkNodeId": "348875443",
         "snapDistanceM": 5.6,
-        "coordinates": [-0.1336065,51.5121887]
+        "coordinates": [-0.133594,51.512139]
       },
       {
         "id": "pump-255",
         "networkNodeId": "25473300",
         "snapDistanceM": 18.82,
-        "coordinates": [-0.1357615,51.5114043]
+        "coordinates": [-0.135919,51.511542]
       },
       {
         "id": "pump-256",
         "networkNodeId": "1663004187",
         "snapDistanceM": 11.96,
-        "coordinates": [-0.1339942,51.5101246]
+        "coordinates": [-0.133962,51.510019]
       },
       {
         "id": "pump-257",
         "networkNodeId": "25257692",
         "snapDistanceM": 2.17,
-        "coordinates": [-0.1381779,51.5112806]
+        "coordinates": [-0.138199,51.511295]
       }
     ],
     "siteCount": 8,
     "snappedNodeCount": 8,
     "greatestSnapDistanceMetres": 20.9
   },
-  "note": "Project the sites and the network nodes, find each site’s nearest node, and compare the node chosen, the distance moved, and the returned position.",
+  "note": "Project the sites and the network nodes, find each site’s nearest node, and compare the node chosen, the distance to it, and the returned position, which is the site’s own.",
   "assets": {},
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "558dd2718aaa80d1d800ef5ebf742104ed9952c64bb47b3598555f268e7b7a6e"
+    "value": "5431c618ca2bff9dfedb9a966c180cf3048921bba375b788ffb993b8aa0a2197"
   }
 }
