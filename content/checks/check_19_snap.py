@@ -8,14 +8,15 @@ Four comparisons, criteria fixed before running:
 
 1. **The node chosen** for each site, exactly. The reference projects the sites and the 738
    network nodes with pyproj and takes the smallest Euclidean distance.
-2. **The distance moved**, to half a centimetre -- which is the finest a comparison can be,
+2. **The distance to the node**, to half a centimetre -- which is the finest a comparison can be,
    because the widget reports `snapDistanceM` as `Number(d.toFixed(2))`. It computes in full
    precision and *publishes* centimetres, so 5 mm is half of its last reported digit and not a
    statement about its accuracy. The first version of this check asked for 1 mm and failed at
    3.7 mm, which was rounding and nothing else: the criterion had not read what the widget
    says it reports.
-3. **The returned position**, which must be the chosen node's position and not the site's --
-   that is what snapping means.
+3. **The returned position**, which must be the site's own. Until Fieldwork 0.228 (Snap to network
+   0.4.0, 2026-12-12) it was the chosen node's, and this check asserted that; the widget no longer moves
+   the site, and carries the node as `networkNodeId`.
 4. **That no site exceeded the snap limit.** A site beyond it is still snapped, and Fieldwork marks its first leg as
    crossing no street (`offNetworkMetres`); it refused such a site until 2026-10-14. None of these sites is beyond
    the limit, so that mark is not exercised here (corrected 2026-11-26, review of validation-lab PR 1).
@@ -25,10 +26,9 @@ make the choice arbitrary, and a check that passed without saying so would be hi
 case where the two implementations could legitimately differ. The margin between the nearest
 and second-nearest node is reported per site for the same reason.
 
-What this cannot establish: that snapping is harmless. It moves the site. Everything downstream
-starts from the junction rather than from where the pump actually stood, and the distances here
-are 2.2 to 20.9 m -- small against a 375 m five-minute budget, and not nothing. Both
-implementations move it identically.
+What this cannot establish: that the nearest node is the right one to start from. Routing starts
+from the junction, 2.2 to 20.9 m from where each pump stood here -- small against a 375 m
+five-minute budget, and not nothing. Both implementations choose the same junction.
 
 Independent by construction: nothing here imports Fieldwork code.
 Design record: fieldwork/docs/experiments/98-the-coverage-ratchet.md
@@ -56,7 +56,6 @@ def run(fixture_path: Path) -> dict:
     limit = declared["maxSnapM"]
 
     nodes = {n["id"]: forward.transform(*n["coordinates"]) for n in fixture["input"]["network"]["nodes"]}
-    node_positions = {n["id"]: n["coordinates"] for n in fixture["input"]["network"]["nodes"]}
     reported = {s["id"]: s for s in fixture["output"]["snapped"]}
 
     per_site, ties, worst_distance_error, worst_position_error = [], 0, 0.0, 0.0
@@ -76,7 +75,7 @@ def run(fixture_path: Path) -> dict:
         row = reported.get(site["id"], {})
         node_agrees = row.get("networkNodeId") == nearest
         distance_error = abs((row.get("snapDistanceM") or 0) - nearest_distance)
-        expected_position = node_positions[nearest]
+        expected_position = site["coordinates"]
         reported_position = row.get("coordinates") or [None, None]
         position_error = (max(abs(reported_position[0] - expected_position[0]),
                               abs(reported_position[1] - expected_position[1]))
@@ -90,11 +89,11 @@ def run(fixture_path: Path) -> dict:
             "referenceDistanceM": nearest_distance, "fieldworkDistanceM": row.get("snapDistanceM"),
             "distanceErrorM": distance_error,
             "marginToSecondNearestM": margin,
-            "positionIsTheNodeNotTheSite": position_error <= POSITION_TOLERANCE_DEG,
+            "positionIsTheSite": position_error <= POSITION_TOLERANCE_DEG,
         })
 
     nodes_agree = all(row["nodeAgrees"] for row in per_site)
-    positions_agree = all(row["positionIsTheNodeNotTheSite"] for row in per_site)
+    positions_agree = all(row["positionIsTheSite"] for row in per_site)
     counts_agree = (fixture["output"]["siteCount"] == len(fixture["input"]["sites"])
                     and fixture["output"]["snappedNodeCount"] == len({row["referenceNode"] for row in per_site}))
     greatest = max(row["referenceDistanceM"] for row in per_site)
@@ -120,16 +119,16 @@ def run(fixture_path: Path) -> dict:
             "declaredRule": declared["rule"],
         },
         "criterion": (
-            f"the same node chosen for every site, the distance moved within {DISTANCE_TOLERANCE_M:g} m -- half "
+            f"the same node chosen for every site, the distance to it within {DISTANCE_TOLERANCE_M:g} m -- half "
             f"of the centimetre the widget reports it to -- the "
-            f"returned position being the node's and not the site's, the site and distinct-node counts exact, "
+            f"returned position being the site's own, the site and distinct-node counts exact, "
             f"and no site beyond the {limit} m limit"
         ),
         "sites": len(fixture["input"]["sites"]),
         "networkNodes": len(nodes),
         "perSite": per_site,
         "nodesAgree": nodes_agree,
-        "positionsAreTheNodes": positions_agree,
+        "positionsAreTheSites": positions_agree,
         "countsAgree": counts_agree,
         "greatestDistanceAgrees": greatest_agrees,
         "worstDistanceErrorMetres": worst_distance_error,
@@ -139,9 +138,9 @@ def run(fixture_path: Path) -> dict:
         "smallestMarginToSecondNearestM": min(row["marginToSecondNearestM"] for row in per_site),
         "sitesBeyondTheLimit": beyond_limit,
         "notEstablished": (
-            "That snapping is harmless. It moves the site: everything downstream starts from the junction "
-            "rather than from where the pump stood, by 2.2 to 20.9 m here against a 375 m five-minute budget. "
-            "Both implementations move it identically."
+            "That the nearest node is the right one to start from. Routing starts from the junction, "
+            "2.2 to 20.9 m from where each pump stood here, against a 375 m five-minute budget. "
+            "Both implementations choose the same junction."
         ),
         "agrees": agrees,
     }
