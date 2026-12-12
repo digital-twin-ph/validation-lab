@@ -1,6 +1,6 @@
 {
  "check": "19-snap",
- "ranAt": "2026-11-26T13:41:47.914049+00:00",
+ "ranAt": "2026-12-12T18:03:34.592648+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,20 +9,26 @@
  },
  "fixture": {
   "id": "snap-soho-001",
-  "sha256": "558dd2718aaa80d1d800ef5ebf742104ed9952c64bb47b3598555f268e7b7a6e",
+  "sha256": "5431c618ca2bff9dfedb9a966c180cf3048921bba375b788ffb993b8aa0a2197",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.227.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:snap_to_network",
-   "release": "0.2.0",
+   "release": "0.4.0",
    "label": "Snap sites to the network",
-   "implementation": "src/network-snap.ts#snapToNetwork"
+   "implementation": "src/network-snap.ts#snapToNetwork",
+   "computation": {
+    "files": [
+     "src/network-snap.ts"
+    ],
+    "sha256": "0d6636d22bbe334ab37472dae07bb921634249f5c27fb4dbb4624ead212398e6"
+   }
   },
-  "declaredRule": "For each site, the network node at the smallest Euclidean distance in the metric CRS. A site further than maxSnapM from every node is refused rather than snapped."
+  "declaredRule": "For each site, the network node at the smallest Euclidean distance in the metric CRS, on the largest connected part. A site further than maxSnapM from every node is joined anyway and marked with offNetworkMetres."
  },
- "criterion": "the same node chosen for every site, the distance moved within 0.005 m -- half of the centimetre the widget reports it to -- the returned position being the node's and not the site's, the site and distinct-node counts exact, and no site beyond the 150 m limit",
+ "criterion": "the same node chosen for every site, the distance to it within 0.005 m -- half of the centimetre the widget reports it to -- the returned position being the site's own, the site and distinct-node counts exact, and no site beyond the 150 m limit",
  "sites": 8,
  "networkNodes": 738,
  "perSite": [
@@ -36,7 +42,7 @@
    "fieldworkDistanceM": 10.91,
    "distanceErrorM": 0.0009765135311514683,
    "marginToSecondNearestM": 17.694765429349083,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-251",
@@ -48,7 +54,7 @@
    "fieldworkDistanceM": 8.77,
    "distanceErrorM": 0.003733759795794711,
    "marginToSecondNearestM": 17.581737368377738,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-252",
@@ -60,7 +66,7 @@
    "fieldworkDistanceM": 17.13,
    "distanceErrorM": 0.0024675926358028732,
    "marginToSecondNearestM": 0.4261604781169126,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-253",
@@ -72,7 +78,7 @@
    "fieldworkDistanceM": 20.9,
    "distanceErrorM": 0.0005414556565455086,
    "marginToSecondNearestM": 0.6872553038422637,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-254",
@@ -84,7 +90,7 @@
    "fieldworkDistanceM": 5.6,
    "distanceErrorM": 0.0023164770868850937,
    "marginToSecondNearestM": 5.328649448816688,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-255",
@@ -96,7 +102,7 @@
    "fieldworkDistanceM": 18.82,
    "distanceErrorM": 0.0035245250677853335,
    "marginToSecondNearestM": 12.6043112603817,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-256",
@@ -108,7 +114,7 @@
    "fieldworkDistanceM": 11.96,
    "distanceErrorM": 0.0006578652170876609,
    "marginToSecondNearestM": 1.0765865742748453,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   },
   {
    "id": "pump-257",
@@ -120,11 +126,11 @@
    "fieldworkDistanceM": 2.17,
    "distanceErrorM": 0.0010145629070121842,
    "marginToSecondNearestM": 45.384808109479,
-   "positionIsTheNodeNotTheSite": true
+   "positionIsTheSite": true
   }
  ],
  "nodesAgree": true,
- "positionsAreTheNodes": true,
+ "positionsAreTheSites": true,
  "countsAgree": true,
  "greatestDistanceAgrees": true,
  "worstDistanceErrorMetres": 0.003733759795794711,
@@ -133,6 +139,6 @@
  "equidistantTies": 0,
  "smallestMarginToSecondNearestM": 0.4261604781169126,
  "sitesBeyondTheLimit": [],
- "notEstablished": "That snapping is harmless. It moves the site: everything downstream starts from the junction rather than from where the pump stood, by 2.2 to 20.9 m here against a 375 m five-minute budget. Both implementations move it identically.",
+ "notEstablished": "That the nearest node is the right one to start from. Routing starts from the junction, 2.2 to 20.9 m from where each pump stood here, against a 375 m five-minute budget. Both implementations choose the same junction.",
  "agrees": true
 }
