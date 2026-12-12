@@ -1,6 +1,6 @@
 {
  "check": "68-raster-tiles",
- "ranAt": "2026-12-12T21:30:36.381176+00:00",
+ "ranAt": "2026-12-12T22:38:38.486603+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "raster-tiles-001",
-  "sha256": "92c1d42fc71588f78594671d38a47e5285b9ad3781a00b013ebdd2f645653f60",
+  "sha256": "fe5244504a807d40e10e875c8a8c62dbbb99ad4b0f656b9978c3b91eb38eb1e6",
   "application": {
    "name": "Fieldwork",
    "version": "0.228.0"
@@ -25,14 +25,14 @@
     "files": [
      "src/raster-tiles.ts"
     ],
-    "sha256": "ed0b50a63a59104d57d626d701538251344b087a82d84c9b79482fa59e940944"
+    "sha256": "c5ed70447278427e222f390eccb929d194584da7e9a7672ef92fa9d0b6da52c5"
    }
   }
  },
- "criterion": "the same files chosen, in order; the same window, origin within 1e-9 degrees, width and height; every cell the same value exactly, no value where the other has none",
+ "criterion": "the same files chosen, in order; the same window, origin and bounds within 1e-9 degrees, width and height; every cell the same value exactly, no value where the other has none",
  "cases": [
   {
-   "name": "Two tiles across an edge, one cell of no data in the window",
+   "name": "Two tiles across an edge, two cells of no data in the window",
    "chosen": [
     "N14E120",
     "N14E121"
@@ -46,6 +46,12 @@
     "rasterio": {
      "origin": [
       120.5,
+      15.0
+     ],
+     "bounds": [
+      120.5,
+      14.25,
+      121.5,
       15.0
      ],
      "width": 8,
@@ -94,6 +100,12 @@
       120.625,
       14.375
      ],
+     "bounds": [
+      120.625,
+      13.625,
+      121.5,
+      14.375
+     ],
      "width": 7,
      "height": 6
     },
@@ -134,6 +146,12 @@
     "rasterio": {
      "origin": [
       120.0,
+      15.0
+     ],
+     "bounds": [
+      120.0,
+      14.0,
+      121.0,
       15.0
      ],
      "width": 8,
@@ -178,6 +196,12 @@
       120.5,
       14.75
      ],
+     "bounds": [
+      120.5,
+      14.0,
+      122.0,
+      14.75
+     ],
      "width": 12,
      "height": 6
     },
@@ -198,6 +222,52 @@
    },
    "windowAgrees": true,
    "cells": 72,
+   "noValue": 0,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  },
+  {
+   "name": "Files sharing only an edge with the area are not chosen",
+   "chosen": [
+    "N14E120"
+   ],
+   "fieldworkChosen": [
+    "N14E120"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.5,
+      14.875
+     ],
+     "bounds": [
+      120.5,
+      14.0,
+      121.0,
+      14.875
+     ],
+     "width": 4,
+     "height": 7
+    },
+    "fieldwork": {
+     "origin": [
+      120.5,
+      14.875
+     ],
+     "width": 4,
+     "height": 7,
+     "bounds": [
+      120.5,
+      14,
+      121,
+      14.875
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 28,
    "noValue": 0,
    "differingCells": 0,
    "firstDiffering": null,

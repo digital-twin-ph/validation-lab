@@ -20,8 +20,8 @@ How each part is recomputed:
 - **The cells**: rasterio's `merge.merge`, over the window's bounds, `method="last"`, which copies a file's cell where
   that file has a value and leaves the cell as it was where it has none.
 
-Criteria, fixed before running: the same files chosen, in order; the same window, origin within 1e-9 degrees, the same
-width and height; every cell the same value exactly (float32 both sides), no value where the other has none.
+Criteria, fixed before running: the same files chosen, in order; the same window, origin and bounds within 1e-9
+degrees, the same width and height; every cell the same value exactly (float32 both sides), no value where the other has none.
 
 What this cannot establish: that a real file's header is read as rasterio reads it beyond these made-up GeoTIFFs; that
 tiles on grids offset by part of a cell, or of different cell sizes, are handled (Fieldwork refuses them, and that is
@@ -75,7 +75,9 @@ def check_case(case: dict, fw: dict) -> dict:
         chosen = [(f, d) for f, d in opened if widened.intersection(shapely.geometry.box(*d.bounds)).area > 0]
         names = [f["name"] for f, _ in chosen]
         if not chosen:
-            return {"name": case["name"], "chosen": names, "agrees": False, "why": "no file reaches the area here"}
+            return {"name": case["name"], "chosen": names, "fieldworkChosen": fw["chosen"], "chosenAgree": False,
+                    "windowAgrees": False, "cells": 0, "noValue": 0, "differingCells": None, "firstDiffering": None,
+                    "agrees": False, "why": "no file reaches the area here"}
         west = min(d.bounds.left for _, d in chosen)
         north = max(d.bounds.top for _, d in chosen)
         east = max(d.bounds.right for _, d in chosen)
@@ -93,13 +95,24 @@ def check_case(case: dict, fw: dict) -> dict:
         band = merged[0]
         ref = [None if math.isnan(v) else float(v) for v in band.ravel()]
         got = fw["values"]
+        # THE FAR EDGES TOO (review of PR #19): origin, width and height alone do not hold the cell size.
+        bounds = [transform.c, transform.f + band.shape[0] * transform.e, transform.c + band.shape[1] * transform.a, transform.f]
         window_agrees = (abs(transform.c - fw["window"]["origin"][0]) <= 1e-9
                          and abs(transform.f - fw["window"]["origin"][1]) <= 1e-9
+                         and len(fw["window"].get("bounds", [])) == 4
+                         and all(abs(a - b) <= 1e-9 for a, b in zip(bounds, fw["window"]["bounds"]))
                          and band.shape == (fw["window"]["height"], fw["window"]["width"]))
-        differing = [i for i, (a, b) in enumerate(zip(ref, got)) if a != b] if len(ref) == len(got) else None
+
+        def same(a, b):
+            # STRICTLY NUMERIC (review of PR #19): Python takes 1.0 == True; a boolean is not a cell value.
+            if a is None or b is None:
+                return a is None and b is None
+            return not isinstance(b, bool) and isinstance(b, (int, float)) and a == b
+
+        differing = [i for i, (a, b) in enumerate(zip(ref, got)) if not same(a, b)] if len(ref) == len(got) else None
         return {"name": case["name"], "chosen": names, "fieldworkChosen": fw["chosen"],
                 "chosenAgree": names == fw["chosen"],
-                "window": {"rasterio": {"origin": [transform.c, transform.f], "width": int(band.shape[1]),
+                "window": {"rasterio": {"origin": [transform.c, transform.f], "bounds": bounds, "width": int(band.shape[1]),
                                         "height": int(band.shape[0])},
                            "fieldwork": fw["window"]},
                 "windowAgrees": bool(window_agrees),
@@ -129,7 +142,7 @@ def run(path: Path = FIXTURE) -> dict:
                         "gdal": rasterio.__gdal_version__, "shapely": shapely.__version__, "numpy": np.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                     "operation": fixture["operation"]},
-        "criterion": "the same files chosen, in order; the same window, origin within 1e-9 degrees, width and height; "
+        "criterion": "the same files chosen, in order; the same window, origin and bounds within 1e-9 degrees, width and height; "
                      "every cell the same value exactly, no value where the other has none",
         "cases": cases,
         "notEstablished": [
