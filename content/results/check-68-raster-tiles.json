@@ -1,0 +1,283 @@
+{
+ "check": "68-raster-tiles",
+ "ranAt": "2026-12-12T22:38:38.486603+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "rasterio": "1.5.2",
+  "gdal": "3.12.2",
+  "shapely": "2.2.0",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "raster-tiles-001",
+  "sha256": "fe5244504a807d40e10e875c8a8c62dbbb99ad4b0f656b9978c3b91eb38eb1e6",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.228.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:raster_input",
+   "release": "0.19.0",
+   "label": "Raster input: tiles laid side by side",
+   "implementation": "src/raster-tiles.ts#planTiles; src/raster-tiles.ts#readTiles",
+   "computation": {
+    "files": [
+     "src/raster-tiles.ts"
+    ],
+    "sha256": "c5ed70447278427e222f390eccb929d194584da7e9a7672ef92fa9d0b6da52c5"
+   }
+  }
+ },
+ "criterion": "the same files chosen, in order; the same window, origin and bounds within 1e-9 degrees, width and height; every cell the same value exactly, no value where the other has none",
+ "cases": [
+  {
+   "name": "Two tiles across an edge, two cells of no data in the window",
+   "chosen": [
+    "N14E120",
+    "N14E121"
+   ],
+   "fieldworkChosen": [
+    "N14E120",
+    "N14E121"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.5,
+      15.0
+     ],
+     "bounds": [
+      120.5,
+      14.25,
+      121.5,
+      15.0
+     ],
+     "width": 8,
+     "height": 6
+    },
+    "fieldwork": {
+     "origin": [
+      120.5,
+      15
+     ],
+     "width": 8,
+     "height": 6,
+     "bounds": [
+      120.5,
+      14.25,
+      121.5,
+      15
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 48,
+   "noValue": 2,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  },
+  {
+   "name": "Four tiles at a corner, with one cell of padding",
+   "chosen": [
+    "N14E120",
+    "N14E121",
+    "N13E120",
+    "N13E121"
+   ],
+   "fieldworkChosen": [
+    "N14E120",
+    "N14E121",
+    "N13E120",
+    "N13E121"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.625,
+      14.375
+     ],
+     "bounds": [
+      120.625,
+      13.625,
+      121.5,
+      14.375
+     ],
+     "width": 7,
+     "height": 6
+    },
+    "fieldwork": {
+     "origin": [
+      120.625,
+      14.375
+     ],
+     "width": 7,
+     "height": 6,
+     "bounds": [
+      120.625,
+      13.625,
+      121.5,
+      14.375
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 42,
+   "noValue": 1,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  },
+  {
+   "name": "Two files over the same ground: the later gives a cell where it has a value",
+   "chosen": [
+    "first",
+    "second"
+   ],
+   "fieldworkChosen": [
+    "first",
+    "second"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.0,
+      15.0
+     ],
+     "bounds": [
+      120.0,
+      14.0,
+      121.0,
+      15.0
+     ],
+     "width": 8,
+     "height": 8
+    },
+    "fieldwork": {
+     "origin": [
+      120,
+      15
+     ],
+     "width": 8,
+     "height": 8,
+     "bounds": [
+      120,
+      14,
+      121,
+      15
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 64,
+   "noValue": 0,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  },
+  {
+   "name": "An area reaching past the files is read where they reach",
+   "chosen": [
+    "N14E120",
+    "N14E121"
+   ],
+   "fieldworkChosen": [
+    "N14E120",
+    "N14E121"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.5,
+      14.75
+     ],
+     "bounds": [
+      120.5,
+      14.0,
+      122.0,
+      14.75
+     ],
+     "width": 12,
+     "height": 6
+    },
+    "fieldwork": {
+     "origin": [
+      120.5,
+      14.75
+     ],
+     "width": 12,
+     "height": 6,
+     "bounds": [
+      120.5,
+      14,
+      122,
+      14.75
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 72,
+   "noValue": 0,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  },
+  {
+   "name": "Files sharing only an edge with the area are not chosen",
+   "chosen": [
+    "N14E120"
+   ],
+   "fieldworkChosen": [
+    "N14E120"
+   ],
+   "chosenAgree": true,
+   "window": {
+    "rasterio": {
+     "origin": [
+      120.5,
+      14.875
+     ],
+     "bounds": [
+      120.5,
+      14.0,
+      121.0,
+      14.875
+     ],
+     "width": 4,
+     "height": 7
+    },
+    "fieldwork": {
+     "origin": [
+      120.5,
+      14.875
+     ],
+     "width": 4,
+     "height": 7,
+     "bounds": [
+      120.5,
+      14,
+      121,
+      14.875
+     ]
+    }
+   },
+   "windowAgrees": true,
+   "cells": 28,
+   "noValue": 0,
+   "differingCells": 0,
+   "firstDiffering": null,
+   "agrees": true
+  }
+ ],
+ "notEstablished": [
+  "That a real file's header is read as rasterio reads it, beyond these made-up GeoTIFFs.",
+  "Tiles on grids offset by part of a cell, or of different cell sizes: Fieldwork refuses them, held by its own tests.",
+  "Anything about a study area that is not a rectangle beyond its bounding box: the window is the box's."
+ ],
+ "agrees": true
+}
