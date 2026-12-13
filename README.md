@@ -1,5 +1,10 @@
 # Fieldwork Validation Lab
 
+> **Moved, 2026-12-13.** The Validation Lab is now at
+> [fieldwork-app/validation-lab](https://github.com/fieldwork-app/validation-lab), and its notebooks at
+> [fieldwork-app.github.io/validation-lab](https://fieldwork-app.github.io/validation-lab/). This repository is
+> archived and is not updated. Its pull requests stay here, read-only.
+
 Notebooks that **independently recompute** Fieldwork's results in Python
 and report agreement or disagreement with a stated tolerance.
 
