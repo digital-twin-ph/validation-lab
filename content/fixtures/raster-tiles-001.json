@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "raster-tiles-001",
-  "exportedAt": "2026-12-12T22:38:18.210Z",
+  "exportedAt": "2026-12-13T11:55:50.139Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.228.0"
@@ -15,7 +15,7 @@
       "files": [
         "src/raster-tiles.ts"
       ],
-      "sha256": "c5ed70447278427e222f390eccb929d194584da7e9a7672ef92fa9d0b6da52c5"
+      "sha256": "ca3adfb59edbace30810fa86cf2cc6cedf50c014b03e93bb2e5bfc34e31af103"
     }
   },
   "declaredParameters": {
@@ -1528,6 +1528,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "fe5244504a807d40e10e875c8a8c62dbbb99ad4b0f656b9978c3b91eb38eb1e6"
+    "value": "c7f7117a680172ad33c162328b43d4617d4dbf8a37abfbcc49b6e29bb224dab7"
   }
 }

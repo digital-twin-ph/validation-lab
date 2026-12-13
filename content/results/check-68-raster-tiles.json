@@ -1,6 +1,6 @@
 {
  "check": "68-raster-tiles",
- "ranAt": "2026-12-12T22:38:38.486603+00:00",
+ "ranAt": "2026-12-13T11:55:54.115571+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "raster-tiles-001",
-  "sha256": "fe5244504a807d40e10e875c8a8c62dbbb99ad4b0f656b9978c3b91eb38eb1e6",
+  "sha256": "c7f7117a680172ad33c162328b43d4617d4dbf8a37abfbcc49b6e29bb224dab7",
   "application": {
    "name": "Fieldwork",
    "version": "0.228.0"
@@ -25,7 +25,7 @@
     "files": [
      "src/raster-tiles.ts"
     ],
-    "sha256": "c5ed70447278427e222f390eccb929d194584da7e9a7672ef92fa9d0b6da52c5"
+    "sha256": "ca3adfb59edbace30810fa86cf2cc6cedf50c014b03e93bb2e5bfc34e31af103"
    }
   }
  },
