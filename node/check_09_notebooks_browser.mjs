@@ -58,7 +58,7 @@ async function serve(root) {
  *  five-cell notebook as having one cell. */
 const openNotebook = (page, name) => page.waitForFunction(
   expected => {
-    const widget = window.jupyterapp?.shell?.currentWidget;
+    const widget = window.checkedNotebook;
     return widget?.context?.path === expected && (widget.content?.model?.cells?.length ?? 0) > 0;
   }, name, {timeout: 120000});
 
@@ -70,19 +70,55 @@ const openNotebook = (page, name) => page.waitForFunction(
  *  ship it. A check whose only failure mode is a timeout cannot tell a crash from slow work. */
 const FATAL = /fatal error|null function|RuntimeError:|Aborted\(|unreachable executed/i;
 
+/** Every kernel the page holds, shut down within 10 s; a wedged or closed page cannot stall teardown. */
+async function shutdownKernels(page) {
+  let timer;
+  const done = page.evaluate(async () => {
+    const services = window.jupyterapp?.serviceManager;
+    if (!services) return;
+    await services.sessions.shutdownAll();
+    await services.kernels.shutdownAll();
+  }).catch(() => {});
+  try {
+    await Promise.race([done, new Promise(resolve => { timer = setTimeout(resolve, 10000); })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function runNotebook(page, origin, name, fatal) {
   const started = Date.now();
   const fatalFrom = fatal.length;
-  await page.goto(`${origin}/lab/index.html?path=${encodeURIComponent(name)}`, {timeout: 120000});
+  // A FRESH WORKSPACE AND NO KERNEL LEFT FROM THE NOTEBOOK BEFORE (2026-12-13). The page was loaded once per notebook
+  // with JupyterLite's saved workspace, which reopened every notebook already run, and each kept its kernel: a notebook
+  // took 6.6 s at the start and 150 s by the sixty-fifth, and the run then waited at 67-query-tables until the 6-hour
+  // limit, every night since 2026-12-10. 67 alone passes in 8 s. `reset` opens the workspace empty, and the kernels are
+  // shut down when each notebook is done (`shutdownKernels`). `reset` also drops `path`, so the notebook is opened by
+  // command once the app has restored: with `?reset&path=` no notebook opened and every one timed out.
+  await page.goto(`${origin}/lab/index.html?reset`, {timeout: 120000});
   await page.waitForFunction(() => !!window.jupyterapp, null, {timeout: 120000});
+  // THE NOTEBOOK OPENED, NOT THE ACTIVE TAB (2026-12-13). An empty workspace opens the Launcher just after the app
+  // restores; landing after the notebook it became the active tab, and a run reading the active tab waited its two
+  // minutes on one notebook in sixty-six (50 in one run, 28 in the next). The widget the command returns is kept and
+  // activated, and every read below is of it.
+  await page.evaluate(async path => {
+    await window.jupyterapp.restored;
+    const widget = await window.jupyterapp.commands.execute('docmanager:open', {path});
+    if (!widget) throw new Error(`JupyterLite could not open ${path}`);
+    window.checkedNotebook = widget;
+    window.jupyterapp.shell.activateById(widget.id);
+  }, name);
   await openNotebook(page, name);
   // The kernel starts after the notebook opens, and Pyodide downloads on the first one.
   await page.waitForFunction(() => {
-    const widget = window.jupyterapp.shell.currentWidget;
+    const widget = window.checkedNotebook;
     return !!widget?.context?.sessionContext?.session?.kernel;
   }, null, {timeout: perNotebook});
 
-  await page.evaluate(() => window.jupyterapp.commands.execute('notebook:run-all-cells'));
+  await page.evaluate(() => {
+    window.jupyterapp.shell.activateById(window.checkedNotebook.id);
+    return window.jupyterapp.commands.execute('notebook:run-all-cells');
+  });
 
   // Done when every code cell has run **or** one has failed. The second half matters: a
   // raising cell stops the run, so the cells after it never get an execution count, and a
@@ -99,7 +135,7 @@ async function runNotebook(page, origin, name, fatal) {
     }, 500);
   });
   const executed = page.waitForFunction(() => {
-    const cells = window.jupyterapp.shell.currentWidget.content.model.cells;
+    const cells = window.checkedNotebook.content.model.cells;
     let pending = false;
     for (let index = 0; index < cells.length; index++) {
       const cell = cells.get(index);
@@ -112,6 +148,7 @@ async function runNotebook(page, origin, name, fatal) {
     }
     return !pending;
   }, null, {timeout: perNotebook, polling: 1000});
+  executed.catch(() => {});
   try {
     await Promise.race([executed, died]);
   } finally {
@@ -124,7 +161,7 @@ async function runNotebook(page, origin, name, fatal) {
   // check concluded. --show also echoes it.
   const printed = await page.evaluate(() => {
     const text = [];
-    const cells = window.jupyterapp.shell.currentWidget.content.model.cells;
+    const cells = window.checkedNotebook.content.model.cells;
     for (let index = 0; index < cells.length; index++) {
       const outputs = cells.get(index).outputs;
       for (let position = 0; position < (outputs?.length ?? 0); position++) {
@@ -137,7 +174,7 @@ async function runNotebook(page, origin, name, fatal) {
   if (printed && process.argv.includes('--show')) console.log(printed.replace(/^/gm, '      '));
   const errors = await page.evaluate(() => {
     const found = [];
-    const cells = window.jupyterapp.shell.currentWidget.content.model.cells;
+    const cells = window.checkedNotebook.content.model.cells;
     for (let index = 0; index < cells.length; index++) {
       const cell = cells.get(index);
       if (cell.type !== 'code') continue;
@@ -192,7 +229,7 @@ console.log(`Running ${notebooks.length} notebooks in the browser kernel`);
 const failed = [], cpythonOnly = [];
 for (const name of notebooks) {
   try {
-    const {errors, printed, seconds} = await runNotebook(page, origin, name, crashes);
+    const {errors, printed, seconds} = await runNotebook(page, origin, name, crashes).finally(() => shutdownKernels(page));
     const why = notHere(printed);
     const regressed = !errors.length && !why && /agrees:\s*False/.test(printed) && recordedAgrees(name);
     const detail = errors.length
