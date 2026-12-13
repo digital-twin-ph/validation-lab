@@ -70,14 +70,20 @@ const openNotebook = (page, name) => page.waitForFunction(
  *  ship it. A check whose only failure mode is a timeout cannot tell a crash from slow work. */
 const FATAL = /fatal error|null function|RuntimeError:|Aborted\(|unreachable executed/i;
 
-/** Every kernel the page holds, shut down; a page already gone has none to shut. */
+/** Every kernel the page holds, shut down within 10 s; a wedged or closed page cannot stall teardown. */
 async function shutdownKernels(page) {
-  await page.evaluate(async () => {
+  let timer;
+  const done = page.evaluate(async () => {
     const services = window.jupyterapp?.serviceManager;
     if (!services) return;
     await services.sessions.shutdownAll();
     await services.kernels.shutdownAll();
   }).catch(() => {});
+  try {
+    await Promise.race([done, new Promise(resolve => { timer = setTimeout(resolve, 10000); })]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function runNotebook(page, origin, name, fatal) {
@@ -98,6 +104,7 @@ async function runNotebook(page, origin, name, fatal) {
   await page.evaluate(async path => {
     await window.jupyterapp.restored;
     const widget = await window.jupyterapp.commands.execute('docmanager:open', {path});
+    if (!widget) throw new Error(`JupyterLite could not open ${path}`);
     window.checkedNotebook = widget;
     window.jupyterapp.shell.activateById(widget.id);
   }, name);
@@ -141,6 +148,7 @@ async function runNotebook(page, origin, name, fatal) {
     }
     return !pending;
   }, null, {timeout: perNotebook, polling: 1000});
+  executed.catch(() => {});
   try {
     await Promise.race([executed, died]);
   } finally {
