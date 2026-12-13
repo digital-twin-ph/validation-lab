@@ -2,8 +2,9 @@
 
 Fieldwork experiment 198 made the sea-level example's third workflow by hand: three published grids kept around Manila
 by Raster input, sampled by Sample raster, combined by the workflow's own rules, and compared with the AR6 rise at
-2100 by the published ruleset compare-level-to-elevation 1.0.0. It found 16 of 194 facilities on ground below that
-level. The fixture is that chain run through Fieldwork's own functions, with the three windows the canvas sampled.
+2100 by the published ruleset compare-level-to-elevation 1.0.0. Since Fieldwork 0.228 its facilities are the 75
+hospitals the DOH National Health Facility Registry places in Manila's study area (OpenStreetMap's 194 facilities
+before), and it finds 6 of them on ground below that level. The fixture is that chain run through Fieldwork's own functions, with the three windows the canvas sampled.
 
 **Independent.** The windows are read here with rasterio. EGM2008 and DTU25MSS, published at grid nodes, are
 interpolated with SciPy's RegularGridInterpolator over those nodes; DeltaDTM is the value of the cell rasterio's
@@ -160,7 +161,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "notEstablished": [
             "That a facility below the projected level will flood: no tide, surge, defence or drainage, and DeltaDTM is least certain at the coast.",
             "That the EGM2008 cut is PROJ's whole grid; its value at the gauge is checked against pyproj in Fieldwork's tests.",
-            "That OpenStreetMap's 194 facilities are all the facilities there are.",
+            "That the registry's 75 hospitals are every facility there: clinics and health centres are not in it.",
             "That the shift from 1993-2012 to 1995-2014 is right: it is taken from the fixture's declared arithmetic, "
             "not worked out again here from the tide gauge's record.",
         ],

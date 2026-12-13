@@ -1,18 +1,25 @@
 {
  "check": "42-sea-level-heights",
- "ranAt": "2026-12-11T22:13:47+00:00",
+ "ranAt": "2026-12-13T04:45:38+00:00",
  "fixture": {
   "id": "sea-level-heights-manila-001",
-  "sha256": "9beebd8b4b5c0aa16a958581de68b391d569cf037a133d54a34da57cb32a6687",
+  "sha256": "6e3a57a33338b964051c0f1f1952225fdc12803ff80fef3c026ce76e445fb719",
   "application": {
    "name": "Fieldwork",
-   "version": "0.225.0"
+   "version": "0.228.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:sample_raster",
    "release": "0.12.1",
    "label": "Sample raster, rules and the published comparison: Manila facilities against projected sea level",
-   "implementation": "src/sample-raster.ts#sampleRaster; src/rule-evaluation.ts#evaluateAuthored"
+   "implementation": "src/sample-raster.ts#sampleRaster; src/rule-evaluation.ts#evaluateAuthored",
+   "computation": {
+    "files": [
+     "src/rule-evaluation.ts",
+     "src/sample-raster.ts"
+    ],
+    "sha256": "3fd3d17d4e06bc2d242c0aa02836a54a139fb1dec5452b867a03dfa38dbd52e1"
+   }
   }
  },
  "agrees": true,
@@ -153,15 +160,15 @@
   "seaAboveGeoidM": 0.9276262198715557
  },
  "shiftM": 0.02935,
- "facilities": 194,
- "reaches": 16,
- "fieldworkReaches": 16,
+ "facilities": 75,
+ "reaches": 6,
+ "fieldworkReaches": 6,
  "differs": [],
  "withinOneMillimetre": [],
  "notEstablished": [
   "That a facility below the projected level will flood: no tide, surge, defence or drainage, and DeltaDTM is least certain at the coast.",
   "That the EGM2008 cut is PROJ's whole grid; its value at the gauge is checked against pyproj in Fieldwork's tests.",
-  "That OpenStreetMap's 194 facilities are all the facilities there are.",
+  "That the registry's 75 hospitals are every facility there: clinics and health centres are not in it.",
   "That the shift from 1993-2012 to 1995-2014 is right: it is taken from the fixture's declared arithmetic, not worked out again here from the tide gauge's record."
  ],
  "environment": {
